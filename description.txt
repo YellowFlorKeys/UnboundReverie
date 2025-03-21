@@ -1,0 +1,35 @@
+General content mod that focuses in Master mode with very powerful items and overpowered mechanics.
+Consider its use for larger Modpacks or playthroughts as it's parodies powercreep. Intended for modded difficulties
+
+
+Content (v0.3.0):
+36 Accessories (including Wings)
+15 Ammo, 5 per tier: rockets, arrows and bullets
+5 Armor sets
+10 New weapon prefixes
+3 Healing potions
+2 Grappling hooks
+6 Pickaxes-axes
+
+A new damage class with:
+
+a. Around 70 weapons
+b. Charge resource system
+c. Based on existing damage classes
+d. Turns critical chance above 100% into bonus damage (note: weapons display 0 damage until used)
+
+Mechanics (changes)
+
+True Hitbox
+Replaces vanilla Hitbox with a four-pixel wide one centered on the player. Hits on the vanilla Hitbox deal are canceled. Set in Controls the hotkey to mark it
+
+Reverie damage class
+4 types of weapons that inherit stats from all vanilla damage classes. They consume the resource on use.
+
+Note: Most items are locked to Master mode worlds
+
+Known issues:
+
+a. Rework the tile mining mechanic.
+b. Multiplayer testing.
+c. Swords are broken with CoolerVisualEffect mod.

@@ -1,0 +1,50 @@
+﻿using Terraria;
+using Terraria.Enums;
+using Terraria.ID;
+using Terraria.ModLoader;
+using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Players;
+using UnboundReverie.Content.Projectiles.MagicBolts;
+
+namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
+{
+    // ExampleStaff is a typical staff. Staffs and other shooting weapons are very similar, this example serves mainly to show what makes staffs unique from other items.
+    // Staff sprites, by convention, are angled to point up and to the right. "Item.staff[Type] = true;" is essential for correctly drawing staffs.
+    // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
+    public class FieryStaff : ReverieItem
+    {
+        public override long ReverieCost => 6000;
+        public override void SetStaticDefaults()
+        {
+            Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
+        }
+
+        public override void SetDefaults()
+        {
+            // DefaultToStaff handles setting various Item values that magic staff weapons use.
+            // Hover over DefaultToStaff in Visual Studio to read the documentation!
+            Item.DefaultToStaff(ModContent.ProjectileType<FlareBolt>(), 5, 21, 10);
+            Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
+            Item.scale = 2f;
+
+            // Customize the UseSound. DefaultToStaff sets UseSound to SoundID.Item43, but we want SoundID.Item20
+            Item.UseSound = SoundID.Item20;
+
+            // Set damage and knockBack
+            Item.SetWeaponValues(64, 9, 44);
+
+            // Set rarity and value
+            Item.SetShopValues(ItemRarityColor.LightRed4, 40000);
+            Item.masterOnly = true;
+        }
+
+        public override void AddRecipes()
+        {
+            Recipe recipe = CreateRecipe();
+            recipe.AddIngredient(ItemID.Bone, 1);
+            recipe.AddIngredient(ItemID.HellstoneBar, 1);
+            recipe.AddTile(TileID.Anvils);
+            recipe.Register();
+        }
+    }
+}

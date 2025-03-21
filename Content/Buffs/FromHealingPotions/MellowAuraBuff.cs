@@ -1,0 +1,92 @@
+﻿using Terraria;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace UnboundReverie.Content.Buffs.FromHealingPotions
+{
+    /// <summary>
+    /// Buff que incrementa la defensa y la regeneración de vida del jugador al tomar una poción.
+    /// </summary>
+    public class MellowAuraBuff : ModBuff
+    {
+        /// <summary>
+        /// Aumento en defensa y aumento del efecto de la defensa
+        /// </summary>
+        public const int MellowDefenseBonus = 10;
+        public const float MellowDefenseEffectBonus = 1.1f;
+
+        /// <summary>
+        /// Aumento en regeneración de vida. 
+        /// Se mide en unidades de 1/2 HP por segundo (20 equivale a 10 HP por segundo).
+        /// </summary>
+        public const int MellowLifeRegenBonus = 20;
+        public const int MellowLifeRegenCountBonus = 30;
+        public const int MellowLifeRegenTimeBonus = 30;
+
+        /// <summary>
+        /// Permite mostrar la descripción formateada con los bonus aplicados.
+        /// </summary>
+        public override LocalizedText Description => base.Description.WithFormatArgs(MellowDefenseBonus, MellowLifeRegenBonus);
+
+        public override void SetStaticDefaults()
+        {
+            // Al ser un buff beneficioso, no se marca como debuff.
+            // Puedes añadir otras propiedades estáticas del buff aquí si es necesario.
+            Main.persistentBuff[Type] = true; //Buff persiste tras la muerte
+        }
+
+        /// <summary>
+        /// Se ejecuta en cada actualización del buff en el jugador.
+        /// </summary>
+        public override void Update(Player player, ref int buffIndex)
+        {
+            // Otorga al jugador un incremento en defensa mientras el buff esté activo.
+            player.statDefense += MellowDefenseBonus;
+            player.DefenseEffectiveness *= MellowDefenseEffectBonus;
+
+            // Establece la bandera en el ModPlayer para que se aplique el efecto de regeneración.
+            player.GetModPlayer<MellowAuraBuffPlayer>().hasMellowPotionBuff = true;
+        }
+    }
+
+    /// <summary>
+    /// Clase ModPlayer que aplica el efecto de regeneración de vida del ModBuff.
+    /// </summary>
+    public class MellowAuraBuffPlayer : ModPlayer
+    {
+        /// <summary>
+        /// Bandera que indica si el jugador tiene activo el ModBuff.
+        /// </summary>
+        public bool hasMellowPotionBuff;
+
+        /// <summary>
+        /// Se llama al inicio de cada ciclo de actualización para reiniciar efectos temporales.
+        /// </summary>
+        public override void ResetEffects()
+        {
+            hasMellowPotionBuff = false;
+        }
+
+        /// <summary>
+        /// Incrementa la regeneración de vida del jugador cuando el buff está activo.
+        /// Nota: Player.lifeRegen se mide en unidades de 1/2 HP por segundo.
+        /// Agregar 30 equivale a aumentar en 15 HP/segundo
+        /// </summary>
+        public override void UpdateLifeRegen()
+        {
+            if (Player.lifeRegen <= 0 && hasMellowPotionBuff)
+            {
+                Player.lifeRegen = MellowAuraBuff.MellowLifeRegenBonus; //reemplaza la regeneración si está siendo afectada por daño periódico
+                Player.lifeRegenCount += MellowAuraBuff.MellowLifeRegenCountBonus;
+                Player.lifeRegenTime += MellowAuraBuff.MellowLifeRegenTimeBonus;
+            }
+
+            if (hasMellowPotionBuff)
+            {
+                Player.lifeRegen += MellowAuraBuff.MellowLifeRegenBonus;
+                Player.lifeRegenCount += MellowAuraBuff.MellowLifeRegenCountBonus;
+                Player.lifeRegenTime += MellowAuraBuff.MellowLifeRegenTimeBonus;
+            }
+        }
+    }
+}

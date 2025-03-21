@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Import tModLoader mod properties -->
+	<Import Project="..\tModLoader.targets" />
+
+	<!-- General -->
+	<PropertyGroup>
+		
+	</PropertyGroup>
+	<ItemGroup>
+	  <AdditionalFiles Remove="Content\Buffs\Minions\**" />
+	  <AdditionalFiles Remove="Content\Buffs\MountsBuffs\**" />
+	  <AdditionalFiles Remove="Content\Items\Mounts\AuraLeapingStickMount\**" />
+	  <AdditionalFiles Remove="Content\Items\Mounts\WesternPogoStick\**" />
+	  <Compile Remove="Content\Buffs\Minions\**" />
+	  <Compile Remove="Content\Buffs\MountsBuffs\**" />
+	  <Compile Remove="Content\Items\Mounts\AuraLeapingStickMount\**" />
+	  <Compile Remove="Content\Items\Mounts\WesternPogoStick\**" />
+	  <EmbeddedResource Remove="Content\Buffs\Minions\**" />
+	  <EmbeddedResource Remove="Content\Buffs\MountsBuffs\**" />
+	  <EmbeddedResource Remove="Content\Items\Mounts\AuraLeapingStickMount\**" />
+	  <EmbeddedResource Remove="Content\Items\Mounts\WesternPogoStick\**" />
+	  <None Remove="Content\Buffs\Minions\**" />
+	  <None Remove="Content\Buffs\MountsBuffs\**" />
+	  <None Remove="Content\Items\Mounts\AuraLeapingStickMount\**" />
+	  <None Remove="Content\Items\Mounts\WesternPogoStick\**" />
+	</ItemGroup>
+	<ItemGroup>
+	  <AdditionalFiles Remove="Content\Placeable\AuraShaperAltar.png" />
+	  <AdditionalFiles Remove="Content\Tiles\AuraShaperAltar.png" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Compile Remove="Common\Players\MiningEnhancer.cs" />
+	  <Compile Remove="Common\Systems\DownedBossSystem.cs" />
+	  <Compile Remove="Content\Placeable\AuraShaperAltar.cs" />
+	  <Compile Remove="Content\Tiles\AuraShaperAltar.cs" />
+	  <Compile Remove="UnboundReverie.ModCalls.cs" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Remove="Content\Placeable\AuraShaperAltar.png" />
+	  <None Remove="Content\Tiles\AuraShaperAltar.png" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Content\Items\Ammo\Oneiric\" />
+	  <Folder Include="Content\Items\Armor\PillarTier\" />
+	  <Folder Include="Content\Placeable\" />
+	  <Folder Include="Content\Tiles\" />
+	</ItemGroup>
+
+	<!-- References -->
+
+</Project>

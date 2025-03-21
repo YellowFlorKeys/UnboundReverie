@@ -1,0 +1,60 @@
+﻿using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using UnboundReverie.Common.Players;
+
+namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
+{
+    // The AutoloadEquip attribute automatically attaches an equip texture to this item.
+    // Providing the EquipType.Legs value here will result in TML expecting a X_Legs.png file to be placed next to the item's main texture.
+    [AutoloadEquip(EquipType.Legs)]
+    public class NorthernLeggings : ModItem
+    {
+        public static readonly int MoveSpeedBonus = 12;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeedBonus);
+
+        public override void SetDefaults()
+        {
+            Item.width = 18; // Width of the item
+            Item.height = 18; // Height of the item
+            Item.value = Item.sellPrice(gold: 5); // How many coins the item is worth
+            Item.rare = ItemRarityID.Orange; // The rarity of the item
+            Item.defense = 14; // The amount of defense the item will give when equipped
+            Item.masterOnly = true;
+        }
+
+        public override void UpdateEquip(Player player)
+        {
+            player.moveSpeed += MoveSpeedBonus / 100f; // Increase the movement speed of the player
+            player.runSlowdown += 0.6f;
+            var modPlayer = player.GetModPlayer<ReveriePlayer>();
+            modPlayer.MaxReverie2 += 30000;
+
+            //Immunity to slowing debuffs
+            player.buffImmune[BuffID.Slow] = true;
+            player.buffImmune[BuffID.Chilled] = true;
+            player.buffImmune[BuffID.Stoned] = true;
+            player.buffImmune[BuffID.Burning] = true;
+            player.buffImmune[BuffID.Frozen] = true;
+            player.buffImmune[BuffID.Shimmer] = true;
+            player.buffImmune[BuffID.OgreSpit] = true;
+            player.buffImmune[BuffID.Dazed] = true;
+            player.buffImmune[BuffID.WindPushed] = true;
+            player.buffImmune[BuffID.Webbed] = true;
+            player.buffImmune[BuffID.Slimed] = true;
+            player.buffImmune[BuffID.Weak] = true;
+        }
+
+        // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
+        public override void AddRecipes()
+        {
+            Recipe recipe = CreateRecipe();
+            recipe.AddIngredient(ItemID.Bone, 1);
+            recipe.AddIngredient(ItemID.FallenStar, 1);
+            recipe.AddTile(TileID.Anvils);
+            recipe.Register();
+        }
+    }
+}
