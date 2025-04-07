@@ -1,4 +1,4 @@
-# This file will automatically update with entries for new content after a build and reload.
+﻿# This file will automatically update with entries for new content after a build and reload.
 CommonItemTooltip: {
 	# It is recommended to make some common tooltips for custom damage classes
 	# You can use them by referencing {$CommonItemTooltip.PercentIncreasedReverieDamage}
