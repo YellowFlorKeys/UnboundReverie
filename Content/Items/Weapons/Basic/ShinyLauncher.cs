@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.Basic
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
     // ExampleRocketLauncher will inherit the variants specified by the Rocket Launcher weapon
     public class ShinyLauncher : ReverieItem
     {
-        public override long ReverieCost => 375;
+        public override long ReverieCost => 300; //900 per s
         public override void SetStaticDefaults()
         {
             // This line lets ExampleRocketLauncher act like a normal RocketLauncher in regard to any variant projectiles
@@ -35,14 +35,12 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 
         public override void SetDefaults()
         {
-            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 20f, hasAutoReuse: true);
+            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 8.7f, hasAutoReuse: true);
             Item.width = 27;
             Item.height = 19;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 33;
-            Item.crit = 22;
-            Item.knockBack = 5f;
+            Item.SetWeaponValues(27, 1, 22); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(silver: 60);
             Item.rare = ItemRarityID.Green;

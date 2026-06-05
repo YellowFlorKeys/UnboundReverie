@@ -1,16 +1,16 @@
-using Microsoft.Xna.Framework;
+Ôªøusing Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
 {
-    // Resumen: Buff que mantiene vivo el minion; se actualiza para reiniciar su duraciÛn
+    // Resumen: Buff que mantiene vivo el minion; se actualiza para reiniciar su duraci√≥n
     // mientras el minion existe, o se elimina si no.
     public class AuraWispBuff : ModBuff
     {
@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             int minionType = ModContent.ProjectileType<AuraWispMinion>();
             if (player.ownedProjectileCounts[minionType] > 0)
             {
-                player.buffTime[buffIndex] = 96000; // Reinicia la duraciÛn.
+                player.buffTime[buffIndex] = 96000; // Reinicia la duraci√≥n.
             }
             else
             {
@@ -36,22 +36,22 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
         }
     }
 
-    // Resumen: Arma de invocaciÛn que convoca el minion AuraWisp.
+    // Resumen: Arma de invocaci√≥n que convoca el minion AuraWisp.
     public class AuraWisp : ReverieItem
     {
         public override void SetStaticDefaults()
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true; // Permite apuntar en pantalla completa con gamepad.
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1f; // Ocupa 1 slot de invocaciÛn.
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1f; // Ocupa 1 slot de invocaci√≥n.
         }
 
         public override long ReverieCost => 500;
 
         public override void SetDefaults()
         {
-            // Valores b·sicos del arma.
-            Item.SetWeaponValues(8, 1, 20);
+            // Valores b√°sicos del arma.
+            Item.SetWeaponValues(7, 1, 25);
             Item.mana = 40;
             Item.width = 32;
             Item.height = 32;
@@ -61,21 +61,21 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             Item.SetShopValues(ItemRarityColor.Blue1, 2000);
             Item.UseSound = SoundID.Item44;
 
-            // ConfiguraciÛn para minions.
+            // Configuraci√≥n para minions.
             Item.noMelee = true;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.buffType = ModContent.BuffType<AuraWispBuff>(); // Buff que mantiene vivo el minion.
-            // No se asigna buffTime para evitar mostrar una duraciÛn en el tooltip.
+            // No se asigna buffTime para evitar mostrar una duraci√≥n en el tooltip.
             Item.shoot = ModContent.ProjectileType<AuraWispMinion>(); // Proyectil que representa el minion.
         }
 
-        // Posiciona el minion en la posiciÛn del cursor.
+        // Posiciona el minion en la posici√≥n del cursor.
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             position = Main.MouseWorld;
         }
 
-        // Invoca el minion manualmente, aplicando el buff y asignando el daÒo original.
+        // Invoca el minion manualmente, aplicando el buff y asignando el da√±o original.
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             player.AddBuff(Item.buffType, 2); // Aplica el buff para mantener el minion.
@@ -83,11 +83,11 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             Projectile proj = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, Main.myPlayer);
             proj.originalDamage = Item.damage;
 
-            // Se evita que el juego invoque autom·ticamente el proyectil adicional.
+            // Se evita que el juego invoque autom√°ticamente el proyectil adicional.
             return false;
         }
 
-        // Receta b·sica del arma.
+        // Receta b√°sica del arma.
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
@@ -98,7 +98,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
         }
     }
 
-    // Resumen: LÛgica del minion que persigue enemigos y se posiciona cerca del jugador.
+    // Resumen: L√≥gica del minion que persigue enemigos y se posiciona cerca del jugador.
     public class AuraWispMinion : ModProjectile
     {
         public override void SetStaticDefaults()
@@ -106,7 +106,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             Main.projFrames[Projectile.type] = 4; // Cantidad de frames en la hoja de sprites.
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true; // Permite el targeting con clic derecho.
             Main.projPet[Projectile.type] = true; // Marca el proyectil como mascota/minion.
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true; // Permite su invocaciÛn/reemplazo.
+            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true; // Permite su invocaci√≥n/reemplazo.
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true; // Hace que el Cultista sea resistente.
         }
 
@@ -116,7 +116,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             Projectile.height = 28;
             Projectile.tileCollide = false; // Permite atravesar tiles.
 
-            // ConfiguraciÛn del minion.
+            // Configuraci√≥n del minion.
             Projectile.friendly = true;
             Projectile.minion = true;
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
@@ -126,13 +126,13 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             Projectile.light = 0.4f;
             Projectile.extraUpdates = 2;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 30;
+            Projectile.localNPCHitCooldown = 45;
         }
 
-        // Permite que el minion interact˙e con elementos (ej. cÈsped o macetas).
+        // Permite que el minion interact√∫e con elementos (ej. c√©sped o macetas).
         public override bool? CanCutTiles() => true;
 
-        // Habilita el daÒo por contacto.
+        // Habilita el da√±o por contacto.
         public override bool MinionContactDamage() => true;
 
         public override void AI()
@@ -163,13 +163,13 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             return true;
         }
 
-        // Calcula la posiciÛn idle (cerca del jugador) y ajusta la posiciÛn del minion para evitar superposiciÛn.
+        // Calcula la posici√≥n idle (cerca del jugador) y ajusta la posici√≥n del minion para evitar superposici√≥n.
         private void GeneralBehavior(Player owner, out Vector2 vectorToIdle, out float idleDistance)
         {
             Vector2 idlePosition = owner.Center;
-            idlePosition.Y -= 48f; // PosiciÛn idle: 3 tiles por encima del jugador.
+            idlePosition.Y -= 48f; // Posici√≥n idle: 3 tiles por encima del jugador.
 
-            // Ajuste lateral seg˙n la posiciÛn del minion.
+            // Ajuste lateral seg√∫n la posici√≥n del minion.
             float offsetX = (10 + Projectile.minionPos * 40) * -owner.direction;
             idlePosition.X += offsetX;
 
@@ -184,7 +184,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
                 Projectile.netUpdate = true;
             }
 
-            // Corrige la superposiciÛn con otros minions.
+            // Corrige la superposici√≥n con otros minions.
             const float overlapSpeed = 0.04f;
             foreach (Projectile other in Main.ActiveProjectiles)
             {
@@ -197,14 +197,14 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             }
         }
 
-        // Busca el objetivo m·s cercano usando targeting manual o detecciÛn autom·tica.
+        // Busca el objetivo m√°s cercano usando targeting manual o detecci√≥n autom√°tica.
         private void SearchForTargets(Player owner, out bool foundTarget, out float distanceToTarget, out Vector2 targetCenter)
         {
             distanceToTarget = 900f;
             targetCenter = Projectile.position;
             foundTarget = false;
 
-            // Si el jugador marcÛ un objetivo, se utiliza ese.
+            // Si el jugador marc√≥ un objetivo, se utiliza ese.
             if (owner.HasMinionAttackTargetNPC)
             {
                 NPC targetNpc = Main.npc[owner.MinionAttackTargetNPC];
@@ -217,12 +217,12 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
                 }
             }
 
-            // Si no hay objetivo marcado, busca el NPC m·s cercano.
+            // Si no hay objetivo marcado, busca el NPC m√°s cercano.
             if (!foundTarget)
             {
                 foreach (NPC npc in Main.npc)
                 {
-                    if (npc.CanBeChasedBy())
+                    if (npc.CanBeChasedBy() && (npc.damage > 0 || npc.lifeMax > 9))
                     {
                         float distance = Vector2.Distance(npc.Center, Projectile.Center);
                         bool isCloser = distance < distanceToTarget;
@@ -239,7 +239,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
                 }
             }
 
-            // Define la propiedad friendly seg˙n la existencia de un objetivo.
+            // Define la propiedad friendly seg√∫n la existencia de un objetivo.
             Projectile.friendly = foundTarget;
         }
 
@@ -263,7 +263,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
             }
             else
             {
-                // Sin objetivo: regresa a la posiciÛn idle junto al jugador.
+                // Sin objetivo: regresa a la posici√≥n idle junto al jugador.
                 if (idleDistance > 600f)
                 {
                     speed = 18f;
@@ -283,18 +283,18 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
                 }
                 else if (Projectile.velocity == Vector2.Zero)
                 {
-                    // PequeÒo impulso en caso de inactividad.
+                    // Peque√±o impulso en caso de inactividad.
                     Projectile.velocity = new Vector2(-0.15f, -0.05f);
                 }
             }
         }
 
-        // Actualiza la animaciÛn y los efectos visuales (rotaciÛn y luz) del minion.
+        // Actualiza la animaci√≥n y los efectos visuales (rotaci√≥n y luz) del minion.
         private void Visuals()
         {
-            Projectile.rotation = Projectile.velocity.X * 0.05f; // InclinaciÛn seg˙n la velocidad.
+            Projectile.rotation = Projectile.velocity.X * 0.05f; // Inclinaci√≥n seg√∫n la velocidad.
 
-            // Ciclo de animaciÛn simple.
+            // Ciclo de animaci√≥n simple.
             const int frameSpeed = 5;
             if (++Projectile.frameCounter >= frameSpeed)
             {

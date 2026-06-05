@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 using System.Collections.Generic;
 using Terraria.Localization;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Globals;
 
 namespace UnboundReverie.Content.Items.Tools.PickaxesAxes
@@ -36,13 +36,13 @@ namespace UnboundReverie.Content.Items.Tools.PickaxesAxes
             Item.rare = ItemRarityID.Yellow;
             Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
-            Item.scale = 0.4f;
+            Item.scale = 1.1f;
 
             Item.pick = 209; // How strong the pickaxe is, see https://terraria.wiki.gg/wiki/Pickaxe_power for a list of common values
-            Item.axe = 60;
+            Item.axe = 120;
             Item.attackSpeedOnlyAffectsWeaponAnimation = true; // Melee speed affects how fast the tool swings for damage purposes, but not how fast it can dig
 
-            Item.GetGlobalItem<RadialPick>().miningRadius = 2;
+            Item.GetGlobalItem<RadialPick>().MiningRadius = 4;
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)

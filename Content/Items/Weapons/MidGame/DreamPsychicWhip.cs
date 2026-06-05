@@ -3,7 +3,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Buffs.TagDamages;
 using UnboundReverie.Content.Projectiles.Whips;
@@ -14,7 +14,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
     {
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(PsychoDreamTagDamage.TagDamagePercent);
-        public override long ReverieCost => 24000;
+        public override long ReverieCost => 48000; // 96000 per second
 
         public override void SetDefaults()
         {
@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(135, 9, 90);
+            Item.SetWeaponValues(222, 9, 90);
 
             Item.SetShopValues(ItemRarityColor.Pink5, 60000);
 

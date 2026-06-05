@@ -58,7 +58,9 @@ namespace UnboundReverie.Content.Projectiles.Yoyos
             Projectile.scale = 1.1f; // The scale of the projectile. Most yoyos are 1f, but a few are larger. The Kraken is the largest at 1.2f
             Projectile.extraUpdates = 5;
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
-            Projectile.localNPCHitCooldown = 10; // Tiempo de enfriamiento de daño en NPC individualmente
+            Projectile.localNPCHitCooldown = 8; // Tiempo de enfriamiento de daño en NPC individualmente
+
+            Projectile.tileCollide = false;
         }
 
         // notes for aiStyle 99: 
@@ -68,6 +70,7 @@ namespace UnboundReverie.Content.Projectiles.Yoyos
         // ai[0] is -1f once YoyosLifeTimeMultiplier is reached, when the player is stoned/frozen, when the yoyo is too far away, or the player is no longer clicking the shoot button.
         // ai[0] being negative makes the yoyo move back towards the player
         // Any AI method can be used for dust, spawning projectiles, etc specific to your yoyo.
+
 
         public override void PostAI()
         {

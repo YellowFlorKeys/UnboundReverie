@@ -8,7 +8,7 @@ using Terraria.Enums;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -63,7 +63,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Sentry
         public override void SetDefaults()
         {
             // Valores básicos del arma.
-            Item.SetWeaponValues(18, 1, 20);
+            Item.SetWeaponValues(6, 1, 20);
             Item.mana = 40;
             Item.width = 32;
             Item.height = 32;
@@ -110,7 +110,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Sentry
 
     #region Proyectil de la Sentry (Orbital)
     /// <summary>
-    /// Lógica del proyectil que representa la sentry AuraWisp.
+    /// Lógica del proyectil que representa la sentry.
     /// Ahora, en lugar de ser estacionaria, orbita alrededor del jugador y ataca a enemigos cercanos.
     /// </summary>
     public class AuraMissile : ModProjectile
@@ -190,17 +190,17 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Sentry
             float minDist = detectionRange;
             foreach (NPC npc in Main.npc)
             {
-                if (npc.CanBeChasedBy() && Vector2.Distance(npc.Center, Projectile.Center) < minDist)
+                if (npc.CanBeChasedBy() && (npc.damage > 0 || npc.lifeMax > 9) && Vector2.Distance(npc.Center, Projectile.Center) < minDist)
                 {
                     minDist = Vector2.Distance(npc.Center, Projectile.Center);
                     target = npc;
                 }
             }
 
-            // Si se detecta un enemigo, se ataca cada 30 ticks.
+            // Si se detecta un enemigo, se ataca cada 40 ticks.
             if (target != null && Main.myPlayer == Projectile.owner)
             {
-                if (Projectile.ai[0] % 30 == 0)
+                if (Projectile.ai[0] % 40 == 0)
                 {
                     // Calcula la dirección hacia el objetivo y dispara un proyectil auxiliar.
                     Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);

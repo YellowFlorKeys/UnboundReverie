@@ -58,7 +58,9 @@ namespace UnboundReverie.Content.Projectiles.Yoyos
             Projectile.scale = 1.2f; // The scale of the projectile. Most yoyos are 1f, but a few are larger. The Kraken is the largest at 1.2f
             Projectile.extraUpdates = 6;
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
-            Projectile.localNPCHitCooldown = 6; // Tiempo de enfriamiento de daño en NPC individualmente
+            Projectile.localNPCHitCooldown = 5; // Tiempo de enfriamiento de daño en NPC individualmente
+
+            Projectile.tileCollide = false;
         }
 
         // notes for aiStyle 99: 

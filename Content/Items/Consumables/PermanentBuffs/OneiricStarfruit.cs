@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Consumables.PermanentBuffs
 	internal class OneiricStarfruit : ModItem
 	{
 		public static readonly int MaxOneiricStarfruits = 10;
-		public static readonly int ManaPerCrystal = 40;
+		public static readonly int ManaPerCrystal = 50;
 
 		public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ManaPerCrystal, MaxOneiricStarfruits);
 

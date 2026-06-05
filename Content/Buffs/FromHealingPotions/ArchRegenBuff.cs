@@ -10,9 +10,12 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
     public class ArchRegenBuff : ModBuff
     {
         /// <summary>
-        /// Aumento en defensa y aumento del efecto de la defensa. Multiplicar por 3 aumenta el daño que la defensa bloquea en 200%
+        /// Aumento en defensa
         /// </summary>
         public const int ArchDefenseBonus = 100;
+        /// <summary>
+        /// Aumento del efecto de la defensa. Multiplicar por 3 aumenta el daño que la defensa bloquea en 200%
+        /// </summary>
         public const float ArchDefenseEffectBonus = 3f;
 
         /// <summary>
@@ -20,13 +23,13 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         /// Se mide en unidades de 1/2 HP por segundo (30 equivale a 15 HP por segundo).
         /// </summary>
         public const int ArchLifeRegenBonus = 100;
-        public const int ArchRegenCountBonus = 120;
-        public const int ArchRegenTimeBonus = 120;
+        public const int ArchRegenCountBonus = 900;
+        public const int ArchRegenTimeBonus = 900;
 
         /// <summary>
         /// Permite mostrar la descripción formateada con los bonus aplicados.
         /// </summary>
-        public override LocalizedText Description => base.Description.WithFormatArgs(ArchDefenseBonus, ArchLifeRegenBonus);
+        public override LocalizedText Description => base.Description.WithFormatArgs(ArchDefenseBonus, ArchLifeRegenBonus, ArchDefenseEffectBonus);
 
         public override void SetStaticDefaults()
         {
@@ -42,7 +45,7 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         {
             // Otorga al jugador un incremento en defensa mientras el buff esté activo.
             player.statDefense += ArchDefenseBonus;
-            player.DefenseEffectiveness *= ArchDefenseEffectBonus;
+            player.DefenseEffectiveness *= ArchDefenseEffectBonus / 100f;
 
             // Establece la bandera en el ModPlayer para que se aplique el efecto de regeneración.
             player.GetModPlayer<ArchRegenBuffPlayer>().hasArchRegenBuff = true;
@@ -74,9 +77,13 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         /// </summary>
         public override void UpdateLifeRegen()
         {
-            if (Player.lifeRegen <= 0 && hasArchRegenBuff)
+            if ((Player.lifeRegen <= 0 || Player.lifeRegenCount <= 0 || Player.lifeRegenTime <= 0) && hasArchRegenBuff)
             {
-                Player.lifeRegen = ArchRegenBuff.ArchLifeRegenBonus; //reemplaza la regeneración si está siendo afectada por daño periódico
+                Player.lifeRegen = ArchRegenBuff.ArchLifeRegenBonus; // Reemplaza la regeneración si está siendo afectada por daño periódico
+                Player.lifeRegenCount = ArchRegenBuff.ArchRegenCountBonus;
+                Player.lifeRegenTime = ArchRegenBuff.ArchRegenTimeBonus;
+
+                Player.lifeRegen += ArchRegenBuff.ArchLifeRegenBonus;
                 Player.lifeRegenCount += ArchRegenBuff.ArchRegenCountBonus;
                 Player.lifeRegenTime += ArchRegenBuff.ArchRegenTimeBonus;
             }

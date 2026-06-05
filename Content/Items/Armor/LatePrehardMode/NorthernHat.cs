@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -27,13 +28,27 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
             Item.width = 18;
             Item.height = 24;
             Item.value = Item.sellPrice(gold: 5);
-            Item.rare = ItemRarityID.Orange;
+            Item.rare = ItemRarityID.LightRed;
             Item.defense = 13;
             Item.masterOnly = true;
         }
         public static LocalizedText SetBonusText { get; private set; }
 
         // UpdateArmorSet allows you to give set bonuses to the armor.
+        public static readonly float ManaCostIncreasePercent = 20f;
+        public static readonly float CriticalDamageIncreasePercent = 50f;
+        public static readonly float genericPercentCritChanceUp = 30f;
+        public static readonly float genericPercentAttackRateUp = 40f;
+        public static readonly int reverieRegenUp = 150;
+
+        public static readonly object[] TooltipValues =
+            {
+            genericPercentCritChanceUp, genericPercentAttackRateUp,
+            reverieRegenUp,
+            ManaCostIncreasePercent, CriticalDamageIncreasePercent
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
         public override void UpdateArmorSet(Player player)
         {
             // This is the Setbonus tooltip:
@@ -41,29 +56,20 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
             //  Increases mana cost by 20%
             //  16% increased critical damage
             
-            player.manaCost += 0.2f; // Increases mana cost by 20%
+            player.manaCost += ManaCostIncreasePercent/100f; // Increases mana cost by 20%
             player.GetModPlayer<NorthSetBonus>().NorthSet = true;
-            player.GetModPlayer<BuffPlayer>().criticalDamageBonus += 0.333f; //  16% increased critical damage
+            player.GetModPlayer<BuffPlayer>().criticalDamageBonus += CriticalDamageIncreasePercent/100f; //  increased critical damage
         }
 
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            var tooltipLines = new TooltipLine(Mod, "SetBonus", $"{ManaCostIncreasePercent}% increased mana cost\n{CriticalDamageIncreasePercent}% increased critical damage");
+            tooltips.Add(tooltipLines);
+        }
         public override void ArmorSetShadows(Player player)
         {
-            // En lugar de utilizar las sombras integradas (que entran en conflicto con otros mods),
-            // se genera una estela de dust alrededor del jugador.
-            if (Main.rand.NextFloat() < 0.3f) // Aproximadamente un 30% de probabilidad cada frame.
-            {
-                // Los parámetros: posición, dimensiones, tipo de dust, velocidad, transparencia, escala.
-                Dust.NewDust(
-                    player.position,
-                    player.width,
-                    player.height,
-                    DustID.HallowedTorch,
-                    player.velocity.X * 0.2f,
-                    player.velocity.Y * 0.2f,
-                    150,
-                    new Color(255, 240, 120),
-                    1f);
-            }
+            player.armorEffectDrawShadow = true;
         }
         public override bool IsArmorSet(Item head, Item body, Item legs) //tier 2 armor set
         {
@@ -72,10 +78,10 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance<GenericDamageClass>() += 0.15f;
-            player.GetAttackSpeed<GenericDamageClass>() += 0.15f;
+            player.GetCritChance<GenericDamageClass>() += genericPercentCritChanceUp/100f;
+            player.GetAttackSpeed<GenericDamageClass>() += genericPercentAttackRateUp/100f;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.ReverieRegen += 100;
+            modPlayer.ReverieRegen += reverieRegenUp;
 
             //Headset immunities
             player.buffImmune[BuffID.Confused] = true;

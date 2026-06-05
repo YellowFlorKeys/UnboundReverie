@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.CustomSwings;
 
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 {
     public class StrangeEdge : ReverieItem
     {
-        public override long ReverieCost => 48000;
+        public override long ReverieCost => 291000; // 485000 per second
 
         // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
         // This is great if you want to make melee weapons with complex swing behavior
@@ -25,7 +25,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
             // Common Properties
             Item.width = 41;
             Item.height = 41;
-            Item.scale = 7.5f;
+            Item.scale = 5.8f;
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 
 
@@ -34,17 +34,18 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
             // Each attack takes a different amount of time to execute
             // Conforming to the item useTime and useAnimation makes it much harder to design
             // It does, however, affect the item tooltip, so don't leave it out.
-            Item.useTime = 15;
-            Item.useAnimation = 15;
+            Item.useTime = 36;
+            Item.useAnimation = 36;
             Item.useStyle = ItemUseStyleID.Shoot;
 
             // Weapon Properties
             Item.autoReuse = true; // This determines whether the weapon has autoswing
-            Item.SetWeaponValues(240, 11, 67); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
+            Item.SetWeaponValues(693, 11, 90); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Deals custom damage
             Item.noMelee = true;  // This makes sure the item does not deal damage from the swinging animation
             Item.noUseGraphic = true; // This makes sure the item does not get shown when the player swings his hand
             Item.ArmorPenetration = 100;
+            Item.UseSound = SoundID.Item1;
 
             // Projectile Properties
             Item.shoot = ModContent.ProjectileType<StrangeEdgeProjectile>(); // The sword as a projectile

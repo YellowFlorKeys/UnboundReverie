@@ -13,15 +13,15 @@ namespace UnboundReverie.Common.Players
 			// Default is, you guessed it, the default damage class. It doesn't scale off of any class-specific stat bonuses or universal stat bonuses.
 			// There are a number of items and projectiles that use this, such as thrown waters and the Bone Glove's bones.
 			// Generic, on the other hand, scales off of all universal stat bonuses and nothing else; it's the base damage class upon which all others that aren't Default are built.
-			if (damageClass == DamageClass.Generic | damageClass == DamageClass.Default)
+			if (damageClass == DamageClass.Generic)
 				return StatInheritanceData.Full;
 
 			return new StatInheritanceData(
-				damageInheritance: 0.5f,
-				critChanceInheritance: 10f,
-				attackSpeedInheritance: 0.2f,
-				armorPenInheritance: 100f,
-				knockbackInheritance: 0.1f
+				damageInheritance: 0.3f,
+				critChanceInheritance: 5f,
+				attackSpeedInheritance: 0.8f,
+				armorPenInheritance: 10f,
+				knockbackInheritance: 0.5f
 			);
 			// Now, what exactly did we just do, you might ask? Well, let's see here...
 			// StatInheritanceData is a struct which you'll need to return one of for any given outcome this method.
@@ -57,7 +57,7 @@ namespace UnboundReverie.Common.Players
 			// Note that unlike our stat inheritance methods up above, you do not need to account for universal bonuses in this method.
 			// For this example, we'll make our class able to activate melee- and magic-specifically effects.
 
-			//Inherits all vanilla damage classes effects
+			// Inherits all vanilla damage classes effects, like Flasks and Celestial Shell. (If you want to inherit effects from a modded damage class, use "ModContent.GetInstance<TargetDamageClassHere>()" instead of "DamageClass.XYZ").
 			if (damageClass == DamageClass.Melee)
 				return true;
 			if (damageClass == DamageClass.Ranged)
@@ -72,8 +72,8 @@ namespace UnboundReverie.Common.Players
 		public override void SetDefaultStats(Player player) {
 			// This method lets you set default statistical modifiers for your example damage class.
 			// Here, we'll make our example damage class have more critical strike chance and armor penetration than normal.
-			player.GetCritChance<ReverieDamageClass>() += 9;
-			player.GetArmorPenetration<ReverieDamageClass>() += 18;
+			player.GetCritChance<ReverieDamageClass>() += 29; // El jugador tiene 4% de base, toda arma tendrá al menos un tercio de tasa de crítico, y el resto se sumará a esta cantidad. En este caso, el jugador tendrá al menos un 33% de tasa de crítico con armas de este tipo, y el resto se sumará a esta cantidad.
+			player.GetArmorPenetration<ReverieDamageClass>() += 50;
 			// These sorts of modifiers also exist for damage (GetDamage), knockback (GetKnockback), and attack speed (GetAttackSpeed).
 			// You'll see these used all around in reference to vanilla classes and our example class here. Familiarize yourself with them.
 		}
@@ -93,5 +93,7 @@ namespace UnboundReverie.Common.Players
 			// PLEASE BE AWARE that this hook will NOT be here forever; only until an upcoming revamp to tooltips as a whole comes around.
 			// Once this happens, a better, more versatile explanation of how to pull this off will be showcased, and this hook will be removed.
 		}*/
+
+
 	}
 }

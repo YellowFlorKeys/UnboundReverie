@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.MidGame
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
     // ExampleRocketLauncher will inherit the variants specified by the Rocket Launcher weapon
     public class GlacialBlaster : ReverieItem
     {
-        public override long ReverieCost => 30000;
+        public override long ReverieCost => 60000; // 180000 per second
         public override void SetStaticDefaults()
         {
             // This line lets ExampleRocketLauncher act like a normal RocketLauncher in regard to any variant projectiles
@@ -35,13 +35,13 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
         public override void SetDefaults()
         {
-            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 52f, hasAutoReuse: true);
+            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 13f, hasAutoReuse: true);
             Item.width = 18;
             Item.height = 14;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 94;
-            Item.crit = 35;
+            Item.damage = 98;
+            Item.crit = 102;
             Item.knockBack = 5.6f;
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(gold: 9);

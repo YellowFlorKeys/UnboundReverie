@@ -1,3 +1,3 @@
-displayName = Unbound Reverie
+﻿displayName = Unbound Reverie
 author = Keys
-version = 0.4.1.0
+version = 1.0.6.1

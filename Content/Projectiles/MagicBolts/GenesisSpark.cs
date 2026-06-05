@@ -37,12 +37,12 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
         {
             Projectile.width = 40;
             Projectile.height = 40;
-            Projectile.scale = 1.2f;
+            Projectile.scale = 0.8f;
             Projectile.friendly = true;
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Projectile.penetrate = 1;
             Projectile.timeLeft = 1200;
-            Projectile.light = 0.9f; // How much light emit around the projectile
+            Projectile.light = 1.1f; // How much light emit around the projectile
             Projectile.ignoreWater = true; // Does the projectile's speed be influenced by water?
             //To do: next tier also explodes | done
             Projectile.tileCollide = false;
@@ -52,6 +52,50 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
 
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
             Projectile.localNPCHitCooldown = 4; // Tiempo de enfriamiento de daño en NPC individualmente
+        }
+
+        public void FadeInAndOut(int cycleLength, int spawnFadeTicks = 30)
+        {
+            // Parámetros ajustables
+            int minAlpha = 10;   // más visible (menor = más opaco)
+            int maxAlpha = 250;  // más transparente (mayor = más invisible)
+
+            // extraUpdates: si >0, AI() se llama extraUpdates+1 veces por tick.
+            float updatesPerTick = Projectile.extraUpdates + 1;
+
+            // Inicialización: usamos localAI[0] como contador de llamadas a AI
+            if (Projectile.localAI[0] == 0f)
+                Projectile.localAI[0] = 1f; // marca que arrancó (no 0 para distinguir)
+
+            // Incrementamos contador (lo convertiremos a "ticks" reales abajo)
+            Projectile.localAI[0] += 1f;
+
+            // Convertimos el contador de llamadas a "ticks reales"
+            float ticksSinceSpawn = Projectile.localAI[0] / updatesPerTick;
+
+            // --- Fase inicial (única): spawn fade-in ---
+            if (ticksSinceSpawn <= spawnFadeTicks)
+            {
+                float t = ticksSinceSpawn / spawnFadeTicks; // 0..1
+                                                            // Desde invisible (255) hasta minAlpha en spawnFadeTicks ticks
+                Projectile.alpha = (int)MathHelper.Lerp(255f, (float)minAlpha, t);
+                return;
+            }
+
+            // --- Ciclo indefinido ---
+            float ticksIntoCycle = (ticksSinceSpawn - spawnFadeTicks) % cycleLength;
+            float cyclePos = ticksIntoCycle / cycleLength; // 0..1 over cycle
+
+            // Triangle wave: 0 -> 1 -> 0 across cycle
+            float tri;
+            if (cyclePos <= 0.5f)
+                tri = cyclePos * 2f;        // 0 -> 1
+            else
+                tri = (1f - cyclePos) * 2f; // 1 -> 0
+
+            // Mapeamos tri (0..1..0) a alpha (maxAlpha .. minAlpha .. maxAlpha)
+            // Queremos que tri = 1 => alpha = minAlpha (más visible)
+            Projectile.alpha = (int)MathHelper.Lerp(maxAlpha, minAlpha, tri);
         }
 
         // Custom AI
@@ -65,7 +109,7 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             // In this example, a timer is used to control the fade in / out and despawn of the projectile
             Projectile.ai[0] += 1f;
 
-            FadeInAndOut();
+            FadeInAndOut(8);
 
             // Loop through the 4 animation frames, spending 5 ticks on each
             // Projectile.frame — index of current frame
@@ -126,22 +170,6 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             }
         }
 
-        // Many projectiles fade in so that when they spawn they don't overlap the gun muzzle they appear from
-        public void FadeInAndOut()
-        {
-            // If last less than 50 ticks — fade in, than more — fade out
-            if (Projectile.ai[0] <= 50f)
-            {
-                // Fade in
-                Projectile.alpha -= 25;
-                // Cap alpha before timer reaches 50 ticks
-                if (Projectile.alpha < 100)
-                    Projectile.alpha = 100;
-
-                return;
-            }
-        }
-
         // Finding the closest NPC to attack within maxDetectDistance range
         // If not found then returns null
         public NPC FindClosestNPC(float maxDetectDistance)
@@ -182,7 +210,7 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             // 5. hostile (!friendly)
             // 6. not immortal (e.g. not a target dummy)
             // 7. doesn't have solid tiles blocking a line of sight between the projectile and NPC
-            return target.CanBeChasedBy();
+            return target.CanBeChasedBy() && (target.damage > 0 || target.lifeMax > 9);
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -215,7 +243,7 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<Sparkle>(), Projectile.oldVelocity.X * 0.8f, Projectile.oldVelocity.Y * 0.8f, 0, new Color(255, 0, 0), 1.2f);
             }
 
-            SoundEngine.PlaySound(SoundID.Item89, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item100, Projectile.position);
 
             for (int j = 0; j < 2; j++)
             {

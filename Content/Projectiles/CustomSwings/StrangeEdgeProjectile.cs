@@ -24,12 +24,12 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
 
         // Definimos algunas constantes que determinan el rango angular del tajo de la espada.
         // Se usan multiplicadores para facilitar ajustes visuales.
-        private const float SWINGRANGE = 2.5f * (float)Math.PI; // Ángulo que cubre un tajo normal (450°)
-        private const float FIRSTHALFSWING = 0.45f; // Porcentaje del tajo que ocurre antes de alcanzar el ángulo objetivo (en relación a swingRange)
-        private const float SPINRANGE = 6f * (float)Math.PI; // Ángulo que cubre un tajo giratorio (1080°)
-        private const float WINDUP = 0.15f; // Cuánto retrocede la mano del jugador al iniciar el tajo (en relación a swingRange)
-        private const float UNWIND = 0.4f; // Punto en el que la espada empieza a desaparecer
-        private const float SPINTIME = 4f; // Factor de duración extra para el tajo giratorio respecto a un tajo normal
+        private const float SWINGRANGE = 0.8f * (float)Math.PI; // Ángulo que cubre un tajo normal (450°)
+        private const float FIRSTHALFSWING = 0.1f; // Porcentaje del tajo que ocurre antes de alcanzar el ángulo objetivo (en relación a swingRange)
+        private const float SPINRANGE = 1.5f * (float)Math.PI; // Ángulo que cubre un tajo giratorio (1080°)
+        private const float WINDUP = 0.1f; // Cuánto retrocede la mano del jugador al iniciar el tajo (en relación a swingRange)
+        private const float UNWIND = 0.3f; // Punto en el que la espada empieza a desaparecer
+        private const float SPINTIME = 2f; // Factor de duración extra para el tajo giratorio respecto a un tajo normal
 
         #endregion
 
@@ -82,9 +82,9 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
 
         // Funciones de tiempo para cada etapa, considerando la velocidad de ataque cuerpo a cuerpo.
         // Puedes modificarlas según las necesidades de tu proyectil.
-        private float prepTime => 8f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
-        private float execTime => 30f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
-        private float hideTime => 4f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float prepTime => 1f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float execTime => 28f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float hideTime => 0.5f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
 
         // Se usará la textura del item como textura del proyectil.
         public override string Texture => "UnboundReverie/Content/Items/Weapons/PostPlant/StrangeEdge";
@@ -116,11 +116,13 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             
             Projectile.ownerHitCheck = false; // Verifica que el propietario tenga línea de vista al objetivo. Hito Pesadilla: ignora línea de visión
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // El proyectil se considera de daño tipo Ensueño
-            //Projectile.scale = 7.5f; // Multiplicador del tamaño del proyectil
+            
 
             // Tier Pesadilla
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 3;
+            Projectile.localNPCHitCooldown = 2;
+            Projectile.alpha = 222;
+            Projectile.scale = 1.1f; // Multiplicador del tamaño del proyectil
 
         }
 
@@ -174,8 +176,8 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
         public override void AI()
         {
             // Extiende la animación de uso hasta que se termine el proyectil.
-            Owner.itemAnimation = 6;
-            Owner.itemTime = 6;
+            Owner.itemAnimation = 9;
+            Owner.itemTime = 9;
 
             // Si el jugador muere, pierde items o queda incapacitado, se elimina el proyectil.
             if (!Owner.active || Owner.dead || Owner.noItems || Owner.CCed)
@@ -297,7 +299,7 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             armPosition.Y += Owner.gfxOffY;
             Projectile.Center = armPosition; // Posiciona el proyectil en la mano.
             // Ajusta la escala del proyectil tomando en cuenta modificadores del jugador.
-            Projectile.scale = Size * 1.2f * Owner.GetAdjustedItemScale(Owner.HeldItem);
+            Projectile.scale = Size * 3f * Owner.GetAdjustedItemScale(Owner.HeldItem);
 
             // Se asigna el proyectil sostenido al jugador.
             Owner.heldProj = Projectile.whoAmI;
@@ -344,7 +346,6 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
                 if (Timer == (int)(execTime * SPINTIME * 3 / 4))
                 {
                     SoundEngine.PlaySound(SoundID.Item1);
-                    Projectile.ResetLocalNPCHitImmunity();
                 }
 
                 if (Timer >= execTime * SPINTIME)

@@ -7,6 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
+using UnboundReverie.Content.Buffs.AmmoEffects.PostSkeletron;
 
 namespace UnboundReverie.Content.Projectiles.Bullets
 {
@@ -20,8 +21,8 @@ namespace UnboundReverie.Content.Projectiles.Bullets
 
         public override void SetDefaults()
         {
-            Projectile.width = 25; // The width of projectile hitbox
-            Projectile.height = 76; // The height of projectile hitbox
+            Projectile.width = 12; // The width of projectile hitbox
+            Projectile.height = 12; // The height of projectile hitbox
             Projectile.aiStyle = 1; // The ai style of the projectile, please reference the source code of Terraria
             Projectile.friendly = true; // Can the projectile deal damage to enemies?
             Projectile.hostile = false; // Can the projectile deal damage to the player?
@@ -32,8 +33,10 @@ namespace UnboundReverie.Content.Projectiles.Bullets
             Projectile.light = 0.5f; // How much light emit around the projectile
             Projectile.ignoreWater = true; // Does the projectile's speed be influenced by water?
             Projectile.tileCollide = true; // Can the projectile collide with tiles?
-            Projectile.extraUpdates = 15; // Set to above 0 if you want the projectile to update multiple time in a frame
-            Projectile.scale = 0.3f;
+            Projectile.extraUpdates = 2; // Set to above 0 if you want the projectile to update multiple time in a frame
+            Projectile.scale = 1.2f;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 10;
 
             AIType = ProjectileID.Bullet; // Act exactly like Jester Arrow
         }
@@ -66,6 +69,10 @@ namespace UnboundReverie.Content.Projectiles.Bullets
             }
 
             return false;
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(ModContent.BuffType<EasternOutshine>(), 9600);
         }
 
         public override bool PreDraw(ref Color lightColor)

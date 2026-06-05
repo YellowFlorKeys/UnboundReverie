@@ -1,12 +1,7 @@
-﻿using System;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Localization;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Accessories.PillarTier
@@ -25,13 +20,33 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float reverieAttackRateUp = 75;
+        public static readonly float reverieDamageUp = 60;
+        public static readonly float reverieCritChanceUp = 90;
+        public static readonly int reverieArmorPierceUp = 1200;
+        public static readonly int lifeStealUp = 20;
+        public static readonly long reverieRegenMulti = 2;
+
+        public static readonly object[] TooltipValue = 
+        {
+        reverieAttackRateUp, reverieDamageUp,
+        reverieCritChanceUp, reverieArmorPierceUp, 
+        lifeStealUp, reverieRegenMulti
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValue);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed<ReverieDamageClass>() += 0.45f;
-            player.GetDamage<ReverieDamageClass>() += 0.6f;
-            player.GetCritChance<ReverieDamageClass>() += 0.3f;
-            player.GetArmorPenetration<ReverieDamageClass>() += 60;
-            player.lifeSteal += 15;
+            player.GetAttackSpeed<ReverieDamageClass>() += reverieAttackRateUp/100f;
+            player.GetDamage<ReverieDamageClass>() += reverieDamageUp/100f;
+            player.GetCritChance<ReverieDamageClass>() += reverieCritChanceUp;
+            player.GetArmorPenetration<ReverieDamageClass>() += reverieArmorPierceUp;
+            player.lifeSteal += lifeStealUp;
+
+            var modPlayer = player.GetModPlayer<ReveriePlayer>();
+            modPlayer.ReverieRegen *= reverieRegenMulti;
         }
         public override void AddRecipes()
         {

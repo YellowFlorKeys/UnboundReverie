@@ -50,7 +50,7 @@ namespace UnboundReverie.Content.Items.Consumables
 
             if (line != null)
             {
-                // Change the text to 'Heals max/2 (max/4 when quick healing) life'
+                // Change the text to 'Heals max life'
                 line.Text = Language.GetTextValue("CommonItemTooltip.RestoresLife", RestoreLifeText.Format(Main.LocalPlayer.statLifeMax2));
             }
         }

@@ -11,10 +11,18 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
     [AutoloadEquip(EquipType.Legs)]
     public class AuraLeggings : ModItem
     {
-        public static readonly int MoveSpeedBonus = 6;
+        public static readonly float moveSpeedMulti = 1.2f;
+        public static readonly float runAccelerationUp = 2f;
+        public static readonly float runSlowdownUp = 2f;
+        public static readonly int maxReverieUp = 15000;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeedBonus);
+        public static readonly object[] TooltipValues =
+            {
+            moveSpeedMulti, runAccelerationUp,
+            runSlowdownUp, maxReverieUp
+        };
 
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
         public override void SetDefaults()
         {
             Item.width = 18; // Width of the item
@@ -27,10 +35,10 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
 
         public override void UpdateEquip(Player player)
         {
-            player.moveSpeed += MoveSpeedBonus / 100f; // Increase the movement speed of the player
-            player.runSlowdown += 0.4f;
+            player.moveSpeed *= moveSpeedMulti; // Increase the movement speed of the player
+            
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.MaxReverie2 += 6000;
+            modPlayer.MaxReverie2 += maxReverieUp;
 
             //Immunity to slowing debuffs
             player.buffImmune[BuffID.Slow] = true;
@@ -48,6 +56,11 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
 
         }
 
+        public static void PostUpdateRunSpeeds(Player player)
+        {
+            player.runSlowdown += runSlowdownUp;
+            player.runAcceleration += runAccelerationUp;
+        }
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {

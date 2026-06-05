@@ -3,7 +3,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Configurations;
 
-namespace UnboundReverie.Common.GlobalProjectiles
+namespace UnboundReverie.Common.Globals
 {
     public class InfinitePierceProjectile : GlobalProjectile
     {

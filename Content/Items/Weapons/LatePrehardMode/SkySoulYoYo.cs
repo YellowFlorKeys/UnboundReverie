@@ -3,14 +3,14 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Content.Projectiles.Yoyos;
 
 namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 {
     public class SkySoulYoYo : ReverieItem
     {
-        public override long ReverieCost => 75000;
+        public override long ReverieCost => 105000;
         public override void SetStaticDefaults()
         {
             // These are all related to gamepad controls and don't seem to affect anything else
@@ -31,10 +31,9 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             Item.noUseGraphic = true; // Makes the item invisible while using it (the projectile is the visible part).
             Item.UseSound = SoundID.Item1; // The sound that will play when the item is used.
 
-            Item.damage = 77; // The amount of damage the item does to an enemy or player.
+            Item.SetWeaponValues(77, 2, 24); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // The type of damage the weapon does. MeleeNoSpeed means the item will not scale with attack speed.
-            Item.knockBack = 2.2f; // The amount of knockback the item inflicts.
-            Item.crit = 23; // The percent chance for the weapon to deal a critical strike. Defaults to 4.
+            
             Item.channel = true; // Set to true for items that require the attack button to be held out (e.g. yoyos and magic missile weapons)
             Item.rare = ItemRarityID.LightRed; // The item's rarity. This changes the color of the item's name.
             Item.value = Item.buyPrice(gold: 2); // The amount of money that the item is can be bought for.

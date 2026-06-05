@@ -30,14 +30,15 @@ namespace UnboundReverie.Content.Projectiles.Whips
             Projectile.height = 18;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
-            Projectile.tileCollide = false;
-            Projectile.ownerHitCheck = false; // Evita golpear a través de tiles sólidos.
-            Projectile.extraUpdates = 3;
-            Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 2;
 
-            Projectile.WhipSettings.Segments = 80;
-            Projectile.WhipSettings.RangeMultiplier = 5f;
+            Projectile.tileCollide = false;
+            Projectile.ownerHitCheck = false; // Golpea a través de tiles sólidos.
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 1;
+            Projectile.scale = 3f;
+
+            Projectile.WhipSettings.Segments = 540;
+            Projectile.WhipSettings.RangeMultiplier = 5.1f;
             Projectile.light = 1f;
 
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
@@ -84,19 +85,19 @@ namespace UnboundReverie.Content.Projectiles.Whips
         }
 
         // Maneja la mecánica de carga del látigo.
-        // Si se deja de mantener el canal o se alcanza el tiempo de carga (60 ticks), retorna true.
+        // Si se deja de mantener el canal o se alcanza el tiempo de carga (30 ticks), retorna true.
         // De lo contrario, aumenta progresivamente segmentos y alcance, y reinicia la animación.
         private bool HandleCharge(Player owner)
         {
-            if (!owner.channel || ChargeTime >= 60)
+            if (!owner.channel || ChargeTime >= 9)
                 return true;
 
             ChargeTime++;
 
-            if (ChargeTime % 6 == 0)
-                Projectile.WhipSettings.Segments += 8;
+            if (ChargeTime % 3 == 0)
+                Projectile.WhipSettings.Segments += 45;
 
-            Projectile.WhipSettings.RangeMultiplier += 1f / 60f;
+            Projectile.WhipSettings.RangeMultiplier += 1f / 9f;
 
             owner.itemAnimation = owner.itemAnimationMax;
             owner.itemTime = owner.itemTimeMax;
@@ -121,7 +122,7 @@ namespace UnboundReverie.Content.Projectiles.Whips
             float lerpB = Utils.GetLerpValue(0.9f, 0.7f, swingProgress, clamped: true);
 
             // Solo genera polvo durante la parte activa del swing y con probabilidad.
-            if (lerpA * lerpB > 0.5f && !Main.rand.NextBool(3))
+            if (lerpA * lerpB > 0.5f && !Main.rand.NextBool(2))
             {
                 List<Vector2> points = Projectile.WhipPointsForCollision;
                 points.Clear();
@@ -130,41 +131,31 @@ namespace UnboundReverie.Content.Projectiles.Whips
                 int pointIndex = Main.rand.Next(points.Count - 10, points.Count);
                 Rectangle spawnArea = Utils.CenteredRectangle(points[pointIndex], new Vector2(30f, 30f));
 
-                int dustType = Main.rand.NextBool(3) ? DustID.TintableDustLighted : DustID.ShadowbeamStaff;
-                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 100, Color.LightSkyBlue);
+                int dustType = Main.rand.NextBool(2) ? DustID.BlueFairy : DustID.GemAmethyst;
+                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 50, default, 2.5f);
                 dust.position = points[pointIndex];
-                dust.fadeIn = 0.3f;
+                dust.fadeIn = 0.2f;
                 Vector2 spinningPoint = points[pointIndex] - points[pointIndex - 1];
                 dust.noGravity = true;
-                dust.velocity *= 0.5f;
+                dust.velocity *= 0.6f;
                 // Ajusta la velocidad del polvo para que salga perpendicular al segmento del látigo.
                 dust.velocity += spinningPoint.RotatedBy(owner.direction * ((float)Math.PI / 2f));
-                dust.velocity *= 0.5f;
+                dust.velocity *= 0.6f;
             }
         }
 
         // Aplica diversos efectos y penalizaciones al golpear a un NPC.
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(ModContent.BuffType<CursedTagDamage>(), 1500);
-            target.AddBuff(BuffID.ShadowFlame, 1500);
-            target.AddBuff(BuffID.OnFire3, 1500);
-            target.AddBuff(BuffID.Frostburn2, 1500);
-            target.AddBuff(BuffID.Ichor, 1500);
-            target.AddBuff(BuffID.CursedInferno, 1500);
-            target.AddBuff(BuffID.WitheredArmor, 1500);
-            target.AddBuff(BuffID.WitheredWeapon, 1500);
-            target.AddBuff(BuffID.Burning, 1500);
-            target.AddBuff(BuffID.Poisoned, 1500);
-            target.AddBuff(BuffID.OnFire, 1500);
-            target.AddBuff(BuffID.Bleeding, 1500);
-            target.AddBuff(BuffID.BrokenArmor, 1500);
-            target.AddBuff(BuffID.Suffocation, 1500);
-            target.AddBuff(BuffID.Venom, 1500);
-            target.AddBuff(BuffID.Midas, 1500);
-            target.AddBuff(BuffID.Electrified, 1500);
+            target.AddBuff(ModContent.BuffType<CursedTagDamage>(), 18000);
+            target.AddBuff(BuffID.WitheredArmor, 7200);
+            target.AddBuff(BuffID.WitheredWeapon, 7200);
+            target.AddBuff(BuffID.BrokenArmor, 7200);
+            target.AddBuff(BuffID.Suffocation, 7200);
+            target.AddBuff(BuffID.Midas, 7200);
+            target.AddBuff(BuffID.Oiled, 7200);
             Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;
-            Projectile.damage = (int)(Projectile.damage * 0.94f); // Penalización de daño por múltiples golpes.
+            Projectile.damage = (int)(Projectile.damage * 0.99f); // Penalización de daño por múltiples golpes.
         }
 
         // Dibuja una línea (con textura de línea de pesca) entre todos los puntos de control

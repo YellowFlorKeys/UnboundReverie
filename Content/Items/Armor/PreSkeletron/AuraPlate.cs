@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Steamworks;
+using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -11,10 +12,19 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
     [AutoloadEquip(EquipType.Body)]
     public class AuraPlate : ModItem
     {
-        public static readonly int MaxManaIncrease = 50;
-        public static readonly int MaxMinionIncrease = 2;
+        public static readonly float genericPercentDamageUp = 20f;
+        public static readonly float reveriePercentDamageUp = 10f;
+        public static readonly int maxMinionsUp = 1;
+        public static readonly int maxTurrentsUp = 1;
+        public static readonly int maxManaUp = 50;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
+        public static readonly object[] TooltipValues =
+            {
+            genericPercentDamageUp, reveriePercentDamageUp,
+            maxMinionsUp, maxTurrentsUp, maxManaUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
@@ -37,12 +47,13 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
 
 
 
-            player.statManaMax2 += MaxManaIncrease; // Increase how many mana points the player can have by 20
-            player.maxMinions += MaxMinionIncrease; // Increase how many minions the player can have by one
+            player.statManaMax2 += maxManaUp; // Increase how many mana points the player can have
+            player.maxTurrets += maxTurrentsUp; // Increase how many turrets the player can have
+            player.maxMinions += maxMinionsUp; // Increase how many minions the player can have
 
-            player.GetDamage<GenericDamageClass>() += 0.1f;
+            player.GetDamage<GenericDamageClass>() += genericPercentDamageUp / 100f;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            player.GetDamage<ReverieDamageClass>() += 0.1f;
+            player.GetDamage<ReverieDamageClass>() += reveriePercentDamageUp / 100f;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

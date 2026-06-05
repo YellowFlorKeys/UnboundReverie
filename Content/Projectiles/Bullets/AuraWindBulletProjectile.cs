@@ -7,6 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
+using UnboundReverie.Content.Buffs.AmmoEffects.Basic;
 
 namespace UnboundReverie.Content.Projectiles.Bullets
 {
@@ -32,8 +33,10 @@ namespace UnboundReverie.Content.Projectiles.Bullets
             Projectile.light = 0.4f; // How much light emit around the projectile
             Projectile.ignoreWater = true; // Does the projectile's speed be influenced by water?
             Projectile.tileCollide = true; // Can the projectile collide with tiles?
-            Projectile.extraUpdates = 11; // Set to above 0 if you want the projectile to update multiple time in a frame
-            Projectile.scale = 1.5f;
+            Projectile.extraUpdates = 2; // Set to above 0 if you want the projectile to update multiple time in a frame
+            Projectile.scale = 1.2f;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 15;
 
 
             AIType = ProjectileID.Bullet; // Act exactly like Jester Arrow
@@ -85,7 +88,10 @@ namespace UnboundReverie.Content.Projectiles.Bullets
 
             return true;
         }
-
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(ModContent.BuffType<AuraWail>(), 3600); // Apply the AuraWail buff for 60 seconds
+        }
         public override void OnKill(int timeLeft)
         {
             // This code and the similar code above in OnTileCollide spawn dust from the tiles collided with. SoundID.Item10 is the bounce sound you hear.

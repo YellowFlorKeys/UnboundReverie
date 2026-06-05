@@ -11,8 +11,8 @@ namespace UnboundReverie.Common.Players
     public class ReverieHitbox : ModPlayer
     {
         // Factor de reducción del hitbox (por defecto y con ArchSet)
-        private const float DefaultReductionFactor = 0.2f;
-        private const float ArchSetReductionFactor = 0.1f;
+        public float DefaultReductionFactor = 0.20f;
+        public float ArchSetReductionFactor = 0.10f;
 
         public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
         {
@@ -45,7 +45,7 @@ namespace UnboundReverie.Common.Players
                 reductionFactor = ArchSetReductionFactor;
             }
 
-            // Obtiene el hitbox actual del jugador.
+            // Obtiene el hitbox actual del jugador
             Rectangle playerHitbox = Player.Hitbox;
             int newWidth = (int)(playerHitbox.Width * reductionFactor);
             int newHeight = (int)(playerHitbox.Height * reductionFactor);
@@ -65,18 +65,47 @@ namespace UnboundReverie.Common.Players
         {
             if (Keybindings.PhaseHitKeybind.JustPressed)
             {
-                // Para depuración: dibuja un destello en el centro del hitbox reducido.
+                // Calcula el factor de reducción
                 float reductionFactor = DefaultReductionFactor;
                 if (Player.GetModPlayer<ArchSetBonus>().ArchSet)
-                {
                     reductionFactor = ArchSetReductionFactor;
+
+                // Hitbox original y reducido
+                Rectangle orig = Player.Hitbox;
+                int w = (int)(orig.Width * reductionFactor);
+                int h = (int)(orig.Height * reductionFactor);
+                Rectangle reduced = new(
+                    Player.Center.ToPoint().X - w / 2,
+                    Player.Center.ToPoint().Y - h / 2, w, h);
+
+                // Define el tipo de Dust y parámetros comunes
+                int dustType = DustID.UltraBrightTorch;
+                Color dustColor = new Color(127, 0, 255);
+                float scale = 1f;
+                int alpha = 0;
+
+                // Espacio entre cada Dust (en píxeles)
+                int step = 1;
+
+                // Borde superior e inferior
+                for (int x = reduced.Left; x <= reduced.Right; x += step)
+                {
+                    Vector2 topPos = new (x, reduced.Top);
+                    Vector2 botPos = new (x, reduced.Bottom);
+                    Dust.NewDustPerfect(topPos, dustType, Vector2.Zero, alpha, dustColor, scale);
+                    Dust.NewDustPerfect(botPos, dustType, Vector2.Zero, alpha, dustColor, scale);
                 }
-                Rectangle playerHitbox = Player.Hitbox;
-                int newWidth = (int)(playerHitbox.Width * reductionFactor);
-                int newHeight = (int)(playerHitbox.Height * reductionFactor);
-                Vector2 reducedCenter = Player.Center;
-                Dust.NewDustPerfect(reducedCenter, DustID.HallowedTorch, Vector2.Zero, 30, new Color(127, 0, 255), 1f);
+
+                // Borde izquierdo y derecho (excluyendo esquinas para no duplicar)
+                for (int y = reduced.Top + step; y < reduced.Bottom; y += step)
+                {
+                    Vector2 leftPos = new (reduced.Left, y);
+                    Vector2 rightPos = new (reduced.Right, y);
+                    Dust.NewDustPerfect(leftPos, dustType, Vector2.Zero, alpha, dustColor, scale);
+                    Dust.NewDustPerfect(rightPos, dustType, Vector2.Zero, alpha, dustColor, scale);
+                }
             }
         }
+
     }
 }

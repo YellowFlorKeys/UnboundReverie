@@ -11,10 +11,19 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
     [AutoloadEquip(EquipType.Body)]
     public class ArchetypalScales : ModItem
     {
-        public static readonly int MaxManaIncrease = 500;
-        public static readonly int MaxMinionIncrease = 8;
+        public static readonly float genericDamageMulti = 1.5f;
+        public static readonly float reverieDamageMulti = 3f;
+        public static readonly int maxMinionsUp = 5;
+        public static readonly int maxTurrentsUp = 5;
+        public static readonly int maxManaUp = 500;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
+        public static readonly object[] TooltipValues =
+            {
+            genericDamageMulti, reverieDamageMulti,
+            maxMinionsUp, maxTurrentsUp, maxManaUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
@@ -22,13 +31,13 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
             Item.height = 18; // Height of the item
             Item.value = Item.sellPrice(platinum: 1); // How many coins the item is worth
             Item.rare = ItemRarityID.Red; // The rarity of the item
-            Item.defense = 75; // The amount of defense the item will give when equipped
+            Item.defense = 60; // The amount of defense the item will give when equipped
             Item.masterOnly = true;
         }
 
         public override void UpdateEquip(Player player)
         {
-            //Immunities to damage and defense debuffs | tier Hardmode
+            //Immunities to damage and defense debuffs | tier Endgame
             player.buffImmune[BuffID.OnFire] = true;
             player.buffImmune[BuffID.BrokenArmor] = true;
             player.buffImmune[BuffID.Suffocation] = true;
@@ -56,12 +65,13 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
             player.buffImmune[BuffID.TentacleSpike] = true;
             player.buffImmune[BuffID.Hunger] = true;
 
-            player.statManaMax2 += MaxManaIncrease; // Increase how many mana points the player can have by 20
-            player.maxMinions += MaxMinionIncrease; // Increase how many minions the player can have by one
+            player.statManaMax2 += maxManaUp; // Increase how many mana points the player can have
+            player.maxMinions += maxMinionsUp; // Increase how many minions the player can have
+            player.maxTurrets += maxTurrentsUp; // Increase how many turrets the player can have
 
-            player.GetDamage<GenericDamageClass>() += 0.5f;
+            player.GetDamage<GenericDamageClass>() *= genericDamageMulti;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            player.GetDamage<ReverieDamageClass>() += 0.5f;
+            player.GetDamage<ReverieDamageClass>() *= reverieDamageMulti;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

@@ -6,6 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
+using UnboundReverie.Content.Buffs.AmmoEffects.Basic;
 
 namespace UnboundReverie.Content.Projectiles.Rockets
 {
@@ -28,14 +29,16 @@ namespace UnboundReverie.Content.Projectiles.Rockets
         }
         public override void SetDefaults()
         {
-            Projectile.width = 36;
-            Projectile.height = 64;
+            Projectile.width = 20;
+            Projectile.height = 14;
             Projectile.friendly = true;
             Projectile.penetrate = -1; // Infinite penetration so that the blast can hit all enemies within its radius.
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Projectile.extraUpdates = 15;
+            Projectile.extraUpdates = 1;
 
-            Projectile.scale = 0.6f;
+            Projectile.scale = 1.4f;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 15;
 
             // Rockets use explosive AI, ProjAIStyleID.Explosive (16). You could use that instead here with the correct AIType.
             // But, using our own AI allows us to customize things like the dusts that the rocket creates.
@@ -66,7 +69,7 @@ namespace UnboundReverie.Content.Projectiles.Rockets
 
                         // Spawn fire dusts at the back of the rocket.
                         Dust fireDust = Dust.NewDustDirect(new Vector2(Projectile.position.X + 3f + posOffsetX, Projectile.position.Y + 3f + posOffsetY) - Projectile.velocity * 0.5f,
-                            Projectile.width - 8, Projectile.height - 8, DustID.Torch, 0f, 0f, 100);
+                            Projectile.width - 8, Projectile.height - 8, DustID.BlueTorch, 0f, 0f, 100);
                         fireDust.scale *= 2f + Main.rand.Next(10) * 0.1f;
                         fireDust.velocity *= 0.2f;
                         fireDust.noGravity = true;
@@ -122,6 +125,10 @@ namespace UnboundReverie.Content.Projectiles.Rockets
             Projectile.knockBack = 9f;
         }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(ModContent.BuffType<AuraStagger>(), 3600); // Apply the AuraStagger buff for 60 seconds
+        }
         public override void OnKill(int timeLeft)
         {
             // Vanilla code takes care ensuring that in For the Worthy or Get Fixed Boi worlds the blast can damage other players because
@@ -133,46 +140,46 @@ namespace UnboundReverie.Content.Projectiles.Rockets
 
             // Resize the projectile again so the explosion dust and gore spawn from the middle.
             // Rocket I: 22, Rocket III: 80, Mini Nuke Rocket: 50
-            Projectile.Resize(40, 40);
+            Projectile.Resize(111, 111);
 
             // Spawn a bunch of smoke dusts.
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 5; i++)
             {
-                Dust smokeDust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
-                smokeDust.velocity *= 1.4f;
+                Dust smokeDust = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 150, default, 1.5f);
+                smokeDust.velocity *= 1.7f;
             }
 
             // Spawn a bunch of fire dusts.
-            for (int j = 0; j < 2; j++)
+            for (int j = 0; j < 9; j++)
             {
-                Dust fireDust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                Dust fireDust = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.GemSapphire, 0f, 0f, 100, default, 3.5f);
                 fireDust.noGravity = true;
                 fireDust.velocity *= 7f;
-                fireDust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                fireDust = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.GemSapphire, 0f, 0f, 100, default, 1.5f);
                 fireDust.velocity *= 3f;
             }
 
             // Spawn a bunch of smoke gores.
-            for (int k = 0; k < 2; k++)
+            for (int k = 0; k < 5; k++)
             {
-                float speedMulti = 0.4f;
+                float speedMulti = 0.6f;
                 if (k == 1)
                 {
-                    speedMulti = 0.8f;
+                    speedMulti = 1.2f;
                 }
 
-                Gore smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.position, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
+                Gore smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.Center, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
                 smokeGore.velocity *= speedMulti;
                 smokeGore.velocity += Vector2.One;
-                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.position, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
+                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.Center, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
                 smokeGore.velocity *= speedMulti;
                 smokeGore.velocity.X -= 1f;
                 smokeGore.velocity.Y += 1f;
-                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.position, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
+                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.Center, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
                 smokeGore.velocity *= speedMulti;
                 smokeGore.velocity.X += 1f;
                 smokeGore.velocity.Y -= 1f;
-                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.position, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
+                smokeGore = Gore.NewGoreDirect(Projectile.GetSource_Death(), Projectile.Center, default, Main.rand.Next(GoreID.Smoke1, GoreID.Smoke3 + 1));
                 smokeGore.velocity *= speedMulti;
                 smokeGore.velocity -= Vector2.One;
             }

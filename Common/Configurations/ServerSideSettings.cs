@@ -16,13 +16,25 @@ namespace UnboundReverie.Common.Configurations
                                             // [Tooltip("$Some.Key")] // A tooltip is a description showed when you hover your mouse over the option. It can be used as a more in-depth explanation of the option. Like with Label, a specific key can be provided.
         [DefaultValue(false)] // This sets the configs default value.
         [ReloadRequired] // Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
-        public bool MiningEnhanceToggle; // To see the implementation of this option, see ExampleWings.cs
+        public bool MiningEnhanceToggle;
 
         [DefaultValue(false)]
-        /*[Label("Forzar penetración infinita")]
-        [Tooltip("Si está activado, todos (o la mayoría) de proyectiles tendrán penetración infinita, ignorando modificaciones de otros mods.")]*/
         public bool ForceInfinitePenetration;
-        /*[ReloadRequired]
-        public bool WeaponWithGrowingDamageToggle;*/
+
+        [DefaultValue(false)]
+        [ReloadRequired]
+        public bool AlternateParryMode;
+
+        [DefaultValue(false)]
+        public bool SpeedUpProjectiles;
+
+        [DefaultValue(false)]
+        public bool ApplyBaseHitCooldown;
+
+        [DefaultValue(false)]
+        public bool KickstartNewPlayer;
+
+        [DefaultValue(false)]
+        public bool BoundGrazeMode;
     }
 }

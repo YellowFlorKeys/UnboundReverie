@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.CustomSwings;
 
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 {
     public class IceBreaker : ReverieItem
     {
-        public override long ReverieCost => 4200;
+        public override long ReverieCost => 13800; //27600 per s
 
         // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
         // This is great if you want to make melee weapons with complex swing behavior
@@ -25,7 +25,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             // Common Properties
             Item.width = 38;
             Item.height = 38;
-            Item.scale = 5.5f;
+            Item.scale = 5.2f;
             Item.SetShopValues(ItemRarityColor.LightRed4, 40000);
 
             // Use Properties
@@ -33,16 +33,17 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             // Each attack takes a different amount of time to execute
             // Conforming to the item useTime and useAnimation makes it much harder to design
             // It does, however, affect the item tooltip, so don't leave it out.
-            Item.useTime = 18;
-            Item.useAnimation = 18;
+            Item.useTime = 30;
+            Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
 
             // Weapon Properties
             Item.autoReuse = true; // This determines whether the weapon has autoswing
-            Item.SetWeaponValues(63, 8, 24); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
+            Item.SetWeaponValues(108, 8, 33); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Deals custom damage
             Item.noMelee = true;  // This makes sure the item does not deal damage from the swinging animation
             Item.noUseGraphic = true; // This makes sure the item does not get shown when the player swings his hand
+            Item.UseSound = SoundID.Item1;
 
             // Projectile Properties
             Item.shoot = ModContent.ProjectileType<IceBreakerProjectile>(); // The sword as a projectile

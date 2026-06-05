@@ -17,7 +17,7 @@ namespace UnboundReverie.Content.Items.Tools.CatchingNets
             Projectile.aiStyle = -1; // AI personalizada
             Projectile.friendly = true; // Permite que el proyectil golpee NPCs
             Projectile.hostile = false; // Evita que dañe al jugador
-            Projectile.DamageType = DamageClass.Default; // Tipo de daño (si se usa)
+            Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Tipo de daño (si se usa)
             Projectile.penetrate = -1; // Puede penetrar sin límite (la lógica de captura se encarga de detenerlo)
             Projectile.timeLeft = 180; // Duración del proyectil (3 segundos)
             Projectile.alpha = 127; // Transparencia
@@ -25,9 +25,7 @@ namespace UnboundReverie.Content.Items.Tools.CatchingNets
             Projectile.ignoreWater = true; // Ignora la ralentización por agua
             Projectile.extraUpdates = 4; // Más actualizaciones para colisiones precisas
             Projectile.tileCollide = false;
-            Projectile.scale = 1.5f;
-
-            
+            Projectile.scale = 2f;
         }
 
         public override void SetStaticDefaults()
@@ -76,8 +74,8 @@ namespace UnboundReverie.Content.Items.Tools.CatchingNets
             {
                 NPC npc = Main.npc[i];
 
-                // Revisa si el NPC está activo y es capturable
-                if (!npc.active || npc.catchItem <= 0)
+                // Revisa si el NPC está activo y es capturable. No debe capturar PNJs vendedores.
+                if (!npc.active || npc.catchItem <= 0 || npc.townNPC)
                     continue;
 
                 // Comprueba intersección de hitboxes
@@ -136,7 +134,8 @@ namespace UnboundReverie.Content.Items.Tools.CatchingNets
             // Se considera válido si:
             // - El NPC está activo.
             // - Tiene asignado un catchItem mayor que 0 (es capturable).
-            return target.active && target.catchItem > 0;
+            // - No es un NPC de ciudad (townNPC).
+            return target.active && target.catchItem > 0 && !target.townNPC;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -154,11 +153,11 @@ namespace UnboundReverie.Content.Items.Tools.CatchingNets
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Frozen, 2700);
-            target.AddBuff(BuffID.Confused, 2700);
-            target.AddBuff(BuffID.Weak, 2700);
-            target.AddBuff(BuffID.Chilled, 2700);
-            target.AddBuff(BuffID.Slow, 2700);
+            target.AddBuff(BuffID.Frozen, 3600);
+            target.AddBuff(BuffID.Confused, 3600);
+            target.AddBuff(BuffID.Weak, 3600);
+            target.AddBuff(BuffID.Chilled, 3600);
+            target.AddBuff(BuffID.Slow, 3600);
             target.AddBuff(BuffID.WindPushed, 7200);
         }
     }

@@ -26,13 +26,13 @@ namespace UnboundReverie.Content.Items.Consumables
             Item.width = 20;
             Item.height = 26;
             Item.useStyle = ItemUseStyleID.DrinkLiquid;
-            Item.useAnimation = 8;
-            Item.useTime = 8;
+            Item.useAnimation = 6;
+            Item.useTime = 6;
             Item.useTurn = true;
             Item.UseSound = SoundID.Item3;
             Item.maxStack = Item.CommonMaxStack;
             Item.consumable = true;
-            Item.rare = ItemRarityID.LightPurple;
+            Item.rare = ItemRarityID.Pink;
             Item.value = Item.buyPrice(gold: 30);
             Item.masterOnly = true;
             Item.buffType = ModContent.BuffType<Buffs.FromHealingPotions.OneiricPsychicBuff>(); // Specify an existing buff to be applied when used.
@@ -50,14 +50,14 @@ namespace UnboundReverie.Content.Items.Consumables
 
             if (line != null)
             {
-                // Change the text to 'Heals max/2 (max/4 when quick healing) life'
-                line.Text = Language.GetTextValue("CommonItemTooltip.RestoresLife", RestoreLifeText.Format(Main.LocalPlayer.statLifeMax2 / 2));
+                // Change the text to 'Heals three quarters of max life'
+                line.Text = Language.GetTextValue("CommonItemTooltip.RestoresLife", RestoreLifeText.Format(Main.LocalPlayer.statLifeMax2*(3f/4f)));
             }
         }
 
         public override void GetHealLife(Player player, bool quickHeal, ref int healValue)
         {
-            // Make the item heal half the player's max health normally, or one fourth if used with quick heal
+            // Make the item heal three quarters or 75% of the player's max life
             healValue = player.statLifeMax2 / 2 + player.statLifeMax2/4;
         }
 

@@ -19,11 +19,11 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             Projectile.friendly = true;
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Projectile.penetrate = 6;
-            Projectile.timeLeft = 660;
-            Projectile.extraUpdates = 3;
+            Projectile.timeLeft = 240;
+            Projectile.extraUpdates = 2;
 
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
-            Projectile.localNPCHitCooldown = 27; // Tiempo de enfriamiento de daño en NPC individualmente
+            Projectile.localNPCHitCooldown = 18; // Tiempo de enfriamiento de daño en NPC individualmente
         }
 
         public override void AI()
@@ -84,7 +84,7 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             {
                 Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, ModContent.DustType<Sparkle>(), Projectile.oldVelocity.X * 0.7f, Projectile.oldVelocity.Y * 0.7f, 20, new Color(160, 160, 160), 1.1f);
             }
-            SoundEngine.PlaySound(SoundID.Item25, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item70, Projectile.position);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

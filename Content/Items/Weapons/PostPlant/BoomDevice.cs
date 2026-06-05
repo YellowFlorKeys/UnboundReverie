@@ -1,9 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.PostPlant
@@ -12,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
     // ExampleRocketLauncher will inherit the variants specified by the Rocket Launcher weapon
     public class BoomDevice : ReverieItem
     {
-        public override long ReverieCost => 60000;
+        public override long ReverieCost => 128000; //512000 per second
         public override void SetStaticDefaults()
         {
             // This line lets ExampleRocketLauncher act like a normal RocketLauncher in regard to any variant projectiles
@@ -35,14 +36,12 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
         public override void SetDefaults()
         {
-            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 23f, hasAutoReuse: true);
+            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 15, shotVelocity: 15f, hasAutoReuse: true);
             Item.width = 24;
             Item.height = 15;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 111;
-            Item.crit = 42;
-            Item.knockBack = 4f;
+            Item.SetWeaponValues(92, 4f, 120); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(gold: 25);
             Item.rare = ItemRarityID.Yellow;
@@ -52,6 +51,24 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
         {
             return new Vector2(-8f, 2f); // Moves the position of the weapon in the player's hand.
         }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            float numberProjectiles = 2; // How many projectiles to shoot.
+            float rotation = MathHelper.ToRadians(2);
+
+            position += Vector2.Normalize(velocity) * 2f;
+            // velocity *= 0.2f;  Slow the projectile down to 1/5th speed so we can see it. This is only here because this example shares ModItem.SetDefaults code with other examples. If you are making your own weapon just change Item.shootSpeed as normal.
+
+            for (int i = 0; i < numberProjectiles; i++)
+            {
+                Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1))); // Watch out for dividing by 0 if there is only 1 projectile.
+                Projectile.NewProjectile(source, position, perturbedSpeed, type, damage, knockback, player.whoAmI);
+            }
+
+            return false; // return false to stop vanilla from calling Projectile.NewProjectile.
+        }
+
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();

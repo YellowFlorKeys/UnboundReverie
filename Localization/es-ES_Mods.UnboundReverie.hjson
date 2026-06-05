@@ -2,1292 +2,1468 @@
 CommonItemTooltip: {
 	# It is recommended to make some common tooltips for custom damage classes
 	# You can use them by referencing {$CommonItemTooltip.PercentIncreasedReverieDamage}
-	# Other mods can use them by referencing {UnboundReverie.CommonItemTooltip.PercentIncreasedReverieDamage}
-	PercentIncreasedReverieDamage: "Aumenta el da�o por Ensue�o en {0}% "
-	PercentIncreasedReverieCritChance: Aumenta la tasa de crtico por Ensue�o en {0}%
-	PercentIncreasedReverieDamageCritChance: Aumenta la tasa de cr�tico y el da�o por cr�tico en {0}%
-	PercentIncreasedReverieSpeed: Aumenta la velocidad de ataque por Ensue�o en {0}%
-	PercentIncreasedReverieArmorPenetration: Aumenta la penetraci�n de defensa por Ensue�o en {0}%
-	IncreasedReverieRegen: Aumenta la regeneraci�n de Ensue�o en {0}
-	IncreasesMaxReverieBy: Aumenta el m�ximo de Ensue�o en {0}
+	# Other mods can use them by referencing {$UnboundReverie.CommonItemTooltip.PercentIncreasedReverieDamage}
+	PercentIncreasedReverieDamage: "Aumenta el daño por Ensueño en {0}% "
+	PercentIncreasedReverieCritChance: Aumenta la tasa de crítico por Ensueño en {0}%
+	PercentIncreasedReverieDamageCritChance: Aumenta la tasa de crítico y el daño por crítico por Ensueño en {0}%
+	PercentIncreasedReverieSpeed: Aumenta la velocidad de ataque por Ensueño en {0}%
+	PercentIncreasedReverieArmorPenetration: Aumenta la penetración de defensa por Ensueño en {0}%
+	IncreasedReverieRegen: Aumenta la regeneración de Ensueño en {0}
+	IncreasesMaxReverieBy: Aumenta el máximo de Ensueño en {0}
+	IncreasesLifeRegenBy: Aumenta la regeneración de vida en {0}
 }
 
 Items: {
 	AuraStick: {
-		// DisplayName: Aura Stick
-		// Tooltip: Sword of earth infused by your Aura
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Varita Aural
+		Tooltip: Hoja de Tierra imbuida con tu Aura, tu primer tipo de magia.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	AuraPotion: {
-		// RestoreLifeText: half Max
-		// DisplayName: Honey Aura Potion
-		/* Tooltip:
+		RestoreLifeText: "{0}"
+		DisplayName: Poción de Aura Melífera
+		Tooltip:
 			'''
-			Legends speak of a sweet that never decays.
-			Regens about an extra 200 HP over time
-			Buffs defense by 10
-			Buffs the effect of defense by 10%
-			''' */
+			Las leyendas hablan de una dulce poción que nunca decae.
+			Regenera aproximadamente 200 HP adicionales con el tiempo.
+			Mejora la defensa en 10.
+			Mejora el efecto de la defensa en un 10%.
+			'''
 	}
 
 	AuraSparkRuby: {
-		// DisplayName: Aura Spark Ruby
-		/* Tooltip:
+		DisplayName: Chispa de Aura Rubí
+		Tooltip:
 			'''
-			Your first Aura ascension.
-			Increases overall mobility
-			Increases Reverie based damage by 10%
-			Increases Max Reverie by 1000
-			Increases Reverie regen by 2
-			''' */
+			Tu primera ascensión de Aura. Brilla con el poder de la Tierra y el Aura.
+			Aumenta la velocidad de salto en {0}.
+			Aumenta la desaceleración al correr en {1}.
+			Multiplica la velocidad de movimiento en {2} veces.
+			Reduce el tiempo de reutilización del pico en {3}%.
+			Aumenta la regeneración de vida en {4}.
+			Aumenta la regeneración de maná en {5}.
+			Multiplica la velocidad de colocación de bloques en {6} veces.
+			Aumenta el daño basado en Ensueño en {7}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {8}%.
+			Aumenta la tasa crítica basada en Ensueño en {9}%.
+			Aumenta la velocidad de ataque de todas las armas en {10}%.
+			Aumenta el máximo de Ensueño en {11}.
+			Aumenta la regeneración de Ensueño en {12}.
+			Otorga auto swing en todas las armas.
+			'''
 	}
 
 	AuraWindWings: {
-		// DisplayName: Aura Wind Wings
-		/* Tooltip:
+		DisplayName: Alas del Viento Aural
+		Tooltip:
 			'''
-			Powerful wings infused by Aura.
-			Allows flight and slow fall
-			Increases Max Reverie by 15000
-			Increases Reverie regen by 15
-			''' */
+			Alas poderosas imbuidas de Aura.
+			Permiten volar y caer lentamente.
+			{0} segundos de tiempo de vuelo.
+			{1} de aceleración al volar.
+			Multiplicador de aceleración en el aire de {2}.
+			Aumenta el máximo de Ensueño en {3}.
+			Aumenta la regeneración de Ensueño en {4}.
+			Amplifica la gravedad al caer en {5} veces.
+			Aumenta la desaceleración al correr en {6} para un movimiento más preciso.
+			'''
 	}
 
 	BioHandcuffs: {
-		// DisplayName: Bio Bracelets
-		/* Tooltip:
+		DisplayName: Brazaletes Bióticos
+		Tooltip:
 			'''
-			Bracelets brimming with nature power.
-			Increases mobility
-			Increases mana regen
-			Increases Max mana by 50
-			''' */
+			Brazaletes rebosantes de poder natural.
+			Multiplican la velocidad de caída en {0} veces.
+			Aumentan la velocidad de movimiento en {1}%.
+			Aumentan la regeneración de maná en {2}.
+			Aumentan el máximo de maná en {3}.
+			'''
 	}
 
 	DeathNecklace: {
-		// DisplayName: Death Necklace
-		/* Tooltip:
+		DisplayName: Collar de la Muerte
+		Tooltip:
 			'''
-			A pedant that exploits unstable lifeforces.
-			Increases jump speed
-			Increases life regen
-			Increases the efficiency of mana and life regen
-			''' */
+			Un colgante que explota fuerzas vitales inestables.
+			Aumenta la altura de salto en {0}.
+			Aumenta la velocidad de salto en {1}.
+			Aumenta la regeneración de vida en {2}.
+			Mejora la eficiencia de la regeneración de vida en {3}.
+			Mejora la eficiencia de la regeneración de maná en {4}.
+			Multiplica la regeneración natural de vida en {5}%.
+			'''
 	}
 
 	EarthBuckler: {
-		// DisplayName: Earth Buckler
-		/* Tooltip:
+		DisplayName: Rodela de Tierra
+		Tooltip:
 			'''
-			The shield of novice knights.
-			Increases DR by 5%
-			Increases max life by 50
-			''' */
+			El escudo de los caballeros novatos.
+			Disminuye el tiempo de reutilización del pico en {0}%.
+			Aumenta la desaceleración al correr en {1}%.
+			Mejora la reducción de daño en {2}%.
+			Aumenta el máximo de vida en {3}.
+			'''
 	}
 
 	MetalPowerAura: {
-		// DisplayName: Metal Power Aura
-		/* Tooltip:
+		DisplayName: Aura de Poder Metálico
+		Tooltip:
 			'''
-			Your second Aura ascension.
-			Increases overall mobility
-			Increases DR by 5%
-			Increases max life by 50
-			Increases Max mana by 50
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 12%
-			Increases Max Reverie by 5000
-			Increases Reverie regen by 12
-			''' */
+			Tu segunda ascensión de Aura. Refinada con poder metálico y el resto de magias del Sur.
+			Aumenta la velocidad de salto en {0}.
+			Aumenta la altura de salto en {1}.
+			Aumenta la desaceleración al correr en {2}.
+			Multiplica la velocidad de movimiento en {3} veces.
+			Reduce el tiempo de reutilización del pico en {4}%.
+			Aumenta la regeneración de vida en {5}.
+			Mejora la eficiencia de la regeneración de vida en {6}.
+			Multiplica la regeneración natural de vida en {7} veces.
+			Aumenta el máximo de vida en {8}.
+			Aumenta la regeneración de maná en {9}.
+			Mejora la eficiencia de la regeneración de maná en {10}.
+			Aumenta el máximo de maná en {11}.
+			Multiplica la velocidad de colocación de bloques en {12} veces.
+			Aumenta el daño basado en Ensueño en {13}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {14}%.
+			Aumenta la tasa crítica basada en Ensueño en {15}%.
+			Aumenta la velocidad de ataque de todas las armas en {16}%.
+			Aumenta el máximo de Ensueño en {17}.
+			Aumenta la regeneración de Ensueño en {18}.
+			Otorga auto swing en todas las armas.
+			Otorga inmunidad a la Confusión.
+			'''
 	}
 
 	AuraHook: {
-		// DisplayName: Aura Hook
-		// Tooltip: A very fast Aura-powered hook
+		DisplayName: Garfio de Aura
+		Tooltip: Garfio potenciado por Aura, retrae a gran velocidad.
 	}
 
 	AuraShaperAltar: {
-		// DisplayName: Aura Shaper Altar
-		// Tooltip: The basic crafting station to harness the Aura
+		DisplayName: Altar del Aura Promesa
+		Tooltip:
+			'''
+			Fuente de datos de tus prometedores poderes de Ensueño. Muestra los hitos y efectos de las mecánicas del Parry y del Roce:
+			Roce: Radio {0}, Defensa {1}, Hito {2}, +Daño {3}, Rapidez {4}, Cantidad {5}
+			Bloqueo: Cantidad {6}, Hito {7}, Recurso {8}/{9}, +Recurso {10}, Impulso de Poder ×{11}, +Recurso Máximo {12}, 
+			+Aumento {13}, +Sobrecarga {14}s, Reflejo {15}, Osmosis {16}%, Daño de Sobrecarga {17}%
+			Superroce: Cantidad {18}, Hito {19}, +Daño {20}, +Crít% {21}, +Vel Atq {22}, +Defensa {23}
+			Superbloqueo: Cantidad {24}, LRecurso {25}/{26}, +Recurso {27}, Hito {28}, Daño de Sobrecarga ×{29}, 
+			+LRecurso Máximo {30}, +LSobrecarga {31}s, LReflejo {32}, LOsmosis {33}%, Poder de LSobrecarga {34}%
+			'''
 	}
 
 	AuraPickaxe: {
-		// DisplayName: Aura Pickaxe
-		// Tooltip: Your Aura makes this pickaxe mine extremely fast. (tier 1 radius)
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pico de Aura
+		Tooltip: Tu Aura ayuda a que este pico mine a gran velocidad. (radio de nivel 1)
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//tier 2
 	FieryPedant: {
-		// DisplayName: Flame Pedant
-		/* Tooltip:
+		DisplayName: Colgante Ígneo
+		Tooltip:
 			'''
-			Warm to the touch.
-			Increases movement speed
-			Increases jump height and speed
-			''' */
+			Cálido al tacto.
+			Aumenta la velocidad de movimiento en {2} veces.
+			Aumenta la altura de salto en {1} y la velocidad de salto en {0}.
+			'''
 	}
 
 	BoomBeads: {
-		// DisplayName: Boom Beads
-		/* Tooltip:
+		DisplayName: Cuentas Explosivas
+		Tooltip:
 			'''
-			Beads that boom the harm away.
-			Increases DR by 5%
-			Increases max life by 50
-			Increases mana and life regen
-			''' */
+			Cuentas que hacen explotar el daño afuera.
+			Aumentan la regeneración de vida en {0}.
+			Aumentan la regeneración de maná en {1}.
+			Mejoran la eficiencia de la regeneración de vida en {2}.
+			Mejoran la eficiencia de la regeneración de maná en {3}.
+			Aumentan el máximo de vida en {4}.
+			Mejoran la reducción de daño en {5}%.
+			'''
 	}
 
 	PlasmaCrystal: {
-		// DisplayName: Plasma Gem
-		/* Tooltip:
+		DisplayName: Gema de Plasma
+		Tooltip:
 			'''
-			Shiny gem that powers damage output.
-			Increases damage by 15%
-			Increases attack rate by 10%
-			Increases critical rate by 20%
-			''' */
+			Gema brillante que potencia el daño.
+			Aumenta la velocidad de ataque en {0}%.
+			Aumenta el daño en {1}%.
+			Aumenta la tasa crítica en {2}%.
+			'''
 	}
 
 	NukeAura: {
-		// DisplayName: Nuclear Waves Aura
-		/* Tooltip:
+		DisplayName: Aura de Ondas Nucleares
+		Tooltip:
 			'''
-			Your third Aura ascension.
-			Increases overall mobility
-			Increases DR by 10%
-			Increases max life by 100
-			Increases max mana by 100
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 27%
-			Increases damage by 15%
-			Increases Max Reverie by 30000
-			Increases Reverie regen by 75
-			''' */
+			Tu tercera ascensión de Aura. Potenciada por todos los poderes mágicos del Este: Fuego, Bomba, Nuclear y Plasma.
+			Aumenta la velocidad de salto en {0}.
+			Aumenta la altura de salto en {1}.
+			Aumenta la desaceleración al correr en {2}.
+			Multiplica la velocidad de movimiento en {3} veces.
+			Reduce el tiempo de reutilización del pico en {4}%.
+			Aumenta la regeneración de vida en {5}.
+			Mejora la eficiencia de la regeneración de vida en {6}.
+			Multiplica la regeneración natural de vida en {7} veces.
+			Aumenta el máximo de vida en {8}.
+			Mejora la reducción de daño en {9}%.
+			Aumenta la regeneración de maná en {10}.
+			Mejora la eficiencia de la regeneración de maná en {11}.
+			Aumenta el máximo de maná en {12}.
+			Multiplica la velocidad de colocación de bloques en {13} veces.
+			Aumenta el daño basado en Ensueño en {14}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {15}%.
+			Aumenta la tasa crítica basada en Ensueño en {16}%.
+			Aumenta el daño de todas las armas en {17}%.
+			Aumenta la tasa crítica de todas las armas en {18}%.
+			Aumenta la velocidad de ataque de todas las armas en {19}%.
+			Aumenta el máximo de Ensueño en {20}.
+			Aumenta la regeneración de Ensueño en {21}.
+			Otorga auto swing en todas las armas.
+			Otorga inmunidad a la Confusión.
+			'''
 	}
 
 	SouthPickaxe: {
-		// DisplayName: South Pickaxe
-		// Tooltip: Mines with the South powers Earth, Bio, Death and Metal (tier 1 radius)
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pico Austral
+		Tooltip: Mina utilizando los poderes del Sur: Tierra, Biótica, Muerte y Metal (radio de nivel 2).
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//tier 3
 	SupportCircle: {
-		// DisplayName: Support Circle
-		/* Tooltip:
+		DisplayName: Círculo de Apoyo
+		Tooltip:
 			'''
-			Round symbol of power between beginner summoners and Wind users.
-			Increases max minions and sentries by 2
-			Increases summon damage by 20%
-			''' */
+			Símbolo redondo de poder entre invocadores novatos y usuarios del Viento.
+			Aumenta el máximo de esbirros y centinelas en {0}.
+			Aumenta el daño de invocación en {2}%.
+			'''
 	}
 
 	AerialController: {
-		/* Tooltip:
+		DisplayName: Mando Aéreo
+		Tooltip:
 			'''
-			A bead that increases stability.
-			Gives immunity to lava and shimmer
-			Increases fall speed
-			''' */
-		// DisplayName: Aerial Controller
+			Una cuenta que aumenta la estabilidad.
+			Otorga inmunidad a la lava y al Fulgor.
+			Aumenta la velocidad de salto en {0} y la de caída en {1}.
+			Multiplica el alcance para colocar bloques en {2} veces.
+			Aumenta el alcance del látigo en {3}%.
+			'''
 	}
 
 	WaveStopper: {
-		// DisplayName: Wave Stopper
-		/* Tooltip:
+		DisplayName: Rompeolas
+		Tooltip:
 			'''
-			A bulwark that can stop the greatest tsunamis.
-			Increases DR by 10%
-			Increases the effectiveness of life regen
-			Gives knockback immunity
-			''' */
+			Una barrera capaz de detener los tsunamis más grandes.
+			Aumenta la regeneración de vida en {0}.
+			Mejora la reducción de daño en {1}%.
+			Aumenta el daño de espinas en {2}.
+			Multiplica la regeneración natural de vida en {3} veces.
+			Otorga inmunidad al retroceso.
+			'''
 	}
 
 	TidalAura: {
-		// DisplayName: Tidal Aura
-		/* Tooltip:
+		DisplayName: Aura de Mareas
+		Tooltip:
 			'''
-			Your fourth Aura ascension. Pulses with energy as sea waves
-			Increases overall mobility
-			Increases DR by 20%
-			Increases max life by 100
-			Increases max mana by 100
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 35%
-			Increases damage by 16%
-			Increases whip length by 50%
-			Increases Max Reverie by 75000
-			Increases Reverie regen by 160
-			Gives immunity to lava, shimmer and knockback
-			''' */
-	}
-
-	//tier 4
-	HeatDisk: {
-		// DisplayName: Heat Disk
-		/* Tooltip:
+			Tu cuarta ascensión de Aura. Inunda con los añadidos poderes mágicos del Oeste: Agua, Hielo, Sanación y Aura.
+			Aumenta la velocidad de salto en {0}. Aumenta la altura de salto en {1}.
+			Aumenta la desaceleración al correr en {2}. Multiplica la velocidad de movimiento en {3} veces.
+			Reduce el tiempo de reutilización del pico en {4}%. Aumenta la velocidad máxima de caída en {5}.
+			Multiplica el alcance para colocar bloques en {6}. Aumenta la regeneración de vida en {7}.
+			Mejora la eficiencia de la regeneración de vida en {8}. Multiplica la regeneración natural de vida en {9} veces.
+			Aumenta el máximo de vida en {10}. Mejora la reducción de daño en {11}%.
+			Aumenta el daño de espinas en {12}. Aumenta la regeneración de maná en {13}.
+			Mejora la eficiencia de la regeneración de maná en {14}. Aumenta el máximo de maná en {15}.
+			Multiplica la velocidad de colocación de bloques en {16} veces. Aumenta el daño basado en Ensueño en {17}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {18}%. Aumenta la tasa crítica basada en Ensueño en {19}%.
+			Aumenta el daño de todas las armas en {20}%. Aumenta la tasa crítica de todas las armas en {21}%.
+			Aumenta la velocidad de ataque de todas las armas en {22}%.
+			Aumenta el daño de invocación en {23}%, el máximo de esbirros en {24} y de centinelas en {25}.
+			Aumenta el alcance del látigo en {26}%. Aumenta el máximo de Ensueño en {27}.
+			Aumenta la regeneración de Ensueño en {28}. Aumenta la duración del parry en {29} ticks y reduce el cooldown del parry en {30} ticks.
+			Agrega el maná máximo actual y las espinas como daño extra en el parry. Otorga auto swing en todas las armas.
+			Otorga inmunidad a la Confusión, al retroceso, a la lava y al Fulgor.
 			'''
-			Disk dangerous to enemy's defenses.
-			Increases armor penetration by 15
-			Increases damage and critical rate by 10%
-			''' */
 	}
 
 	CardinalWings: {
-		// DisplayName: Cardinal Wings
-		/* Tooltip:
+		DisplayName: Alas Cardinales
+		Tooltip:
 			'''
-			Wings of cardinal magic users.
-			Allows flight and slow fall
-			Increases Max Reverie by 90000
-			Increases Reverie regen by 180
-			''' */
+			Alas de usuarios de magia al nivel Cardinal.
+			Permiten volar y caer lentamente.
+			{0} segundos de tiempo de vuelo.
+			{1} de aceleración al volar.
+			Multiplicador de aceleración en el aire de {2}.
+			Aumenta el máximo de Ensueño en {3}.
+			Aumenta la regeneración de Ensueño en {4}.
+			Amplifica la gravedad al caer en {5} veces.
+			Aumenta la desaceleración al correr en {6} y la aceleración en {7} veces.
+			'''
+	}
+
+	// tier 4
+	HeatDisk: {
+		DisplayName: Disco Térmico
+		Tooltip:
+			'''
+			Disco peligroso para las defensas enemigas.
+			Multiplica la penetración de armadura en {0} veces.
+			Aumenta el daño en {1}%.
+			Aumenta la tasa crítica en {2}%.
+			'''
 	}
 
 	ShadeMaker: {
-		// DisplayName: Shade Maker
-		/* Tooltip:
+		DisplayName: Esfera Umbráfila
+		Tooltip:
 			'''
-			Darkens its surroundings.
-			Increases DR by 5%
-			Increases immune time by 10%
-			Gives 50% life steal and liquid walking
-			''' */
+			Oscurece su entorno.
+			Mejora la reducción de daño en {0}%.
+			Aumenta el robo de vida en {1}%.
+			'''
 	}
 
 	LightPlate: {
-		// DisplayName: Light Plate
-		/* Tooltip:
+		DisplayName: Placa Luminosa
+		Tooltip:
 			'''
-			Shines constantly.
-			Halves mana cost
-			Increases Reverie based damage by 15%
-			Increases Reverie based critical rate by 20%
-			Increases Reverie based attack speed by 10%
-			''' */
+			Irradia un brillo constante.
+			Reduce a la mitad el costo de maná.
+			Aumenta el daño basado en Ensueño en {2}%.
+			Aumenta la tasa crítica basada en Ensueño en {1}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {0}%.
+			'''
 	}
 
 	PrismaticAura: {
-		// DisplayName: Prismatic Aura
-		/* Tooltip:
+		DisplayName: Aura Prisma
+		Tooltip:
 			'''
-			Your fifth Aura ascension. Shines with the
-			power of every Cardinal type of magic.
-			Increases overall mobility
-			Increases DR by 25%
-			Increases max life by 150
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 50%
-			Increases damage by 20%
-			Increases whip length by 100%
-			Increases Max Reverie by 270000
-			Increases Reverie regen by 540
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			''' */
+			Tu quinta ascensión de Aura. Tras incorporar el indefinido cardinal Fantasía, estalla con el poder de las 5 magias Cardinales.
+			Aumenta la velocidad de salto en {0}. Aumenta la altura de salto en {1}.
+			Aumenta la desaceleración al correr en {2}. Multiplica la velocidad de movimiento en {3} veces.
+			Reduce el tiempo de reutilización del pico en {4}%. Aumenta la velocidad máxima de caída en {5}.
+			Multiplica el alcance para colocar bloques en {6}. Aumenta la regeneración de vida en {7}.
+			Mejora la eficiencia de la regeneración de vida en {8}. Multiplica la regeneración natural de vida en {9} veces.
+			Aumenta el máximo de vida en {10}. Aumenta el robo de vida en {11}.
+			Mejora la reducción de daño en {13}%.
+			Aumenta el daño de espinas en {14}. Aumenta la regeneración de maná en {15}.
+			Mejora la eficiencia de la regeneración de maná en {16}. Aumenta el máximo de maná en {17}.
+			Multiplica la velocidad de colocación de bloques en {18} veces. Aumenta el daño basado en Ensueño en {19}%.
+			Aumenta la velocidad de ataque basada en Ensueño en {20}%. Aumenta la tasa crítica basada en Ensueño en {21}%.
+			Aumenta el daño de todas las armas en {22}%. Aumenta la tasa crítica de todas las armas en {23}%.
+			Aumenta la velocidad de ataque de todas las armas en {24}%. Multiplica la penetración de armadura en {26} veces.
+			Aumenta el daño de invocación en {25}% y el máximo de esbirros en {27} y de centinelas en {28}.
+			Aumenta el alcance del látigo en {29}%. Aumenta el máximo de Ensueño en {30}.
+			Aumenta la regeneración de Ensueño en {31}. Aumenta la duración del parry en {32} ticks y reduce el cooldown del parry en {33} ticks.
+			Agrega el maná máximo actual y las espinas como daño extra en el parry.
+			Otorga auto swing en todas las armas. Otorga inmunidad a la Confusión, al retroceso, a la lava y al Fulgor.
+			'''
 	}
 
 	//Dream tier | hardmode | tier 5
 	OneiricWings: {
-		// DisplayName: Oneiric Wings
-		/* Tooltip:
+		DisplayName: Alas Oníricas
+		Tooltip:
 			'''
-			Wings that mimic the limitless flight of Dreamworld beings.
-			Allows infinite flight and slow fall
-			Increases Max Reverie by 300000
-			Increases Reverie regen by 600
-			''' */
+			Alas que imitan el vuelo ilimitado de los seres del Mundo Onírico.
+			Permiten vuelo infinito y caída lenta
+			{0} de aceleración al volar
+			{1} multiplicador de aceleración en el aire
+			Aumentan el máximo de Ensueño en {2}
+			Aumentan la regeneración de Ensueño en {3}
+			Amplifican la gravedad al caer en {4} veces
+			Aumentan la desaceleración al correr en {5} veces
+			'''
 	}
 
 	OneiricPsychicPotion: {
-		// RestoreLifeText: 75% max
-		// DisplayName: Dreamy Healing Potion
-		/* Tooltip:
+		RestoreLifeText: "{0}"
+		DisplayName: Poción Onírica Sanadora
+		Tooltip:
 			'''
-			Your harnessed psychic powers gives it the taste of your wildest dreams.
-			Regens about an extra 600 HP over time
-			Buffs defense by 30
-			Buffs the effect of defense by 50%
-			''' */
+			Tus poderes psíquicos dominados le otorgan el sabor de tus sueños más salvajes.
+			Regenera alrededor de 600 HP adicionales con el tiempo
+			Mejora la defensa en 30
+			Mejora el efecto de la defensa en un 50%
+			'''
 	}
 
 	OneiricWaterPickaxe: {
-		// DisplayName: Dream Hydro Pickaxe
-		// Tooltip: Able to shape dream formations (tier 2 radius)
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pico Hidronírico
+		Tooltip: Capaz de moldear formaciones oníricas usando 'agua' (radio de nivel 3)
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	AuraArtifact: {
-		// DisplayName: Aura Artifact
-		/* Tooltip:
+		DisplayName: Artefacto de Aura
+		Tooltip:
 			'''
-			Empowers your Reverie.
-			Increases Reverie based damage by 25%
-			Increases Reverie based critical rate by 20%
-			Increases Reverie based attack speed by 30%
-			''' */
+			Empodera tu Ensueño.
+			Aumenta el daño basado en Ensueño en {1}%
+			Aumenta la tasa crítica basada en Ensueño en {2}%
+			Aumenta la velocidad de ataque basada en Ensueño en {0}%
+			'''
 	}
 
 	MysticCoin: {
-		// DisplayName: Mystic Coin
-		/* Tooltip:
+		DisplayName: Moneda Mística
+		Tooltip:
 			'''
-			Either costs a fortune or pure misfortune.
-			Increases damage by 35%
-			''' */
+			O vale una fortuna o pura desgracia.
+			Aumenta el daño en {0}%
+			'''
 	}
 
 	SoulBeads: {
-		// DisplayName: Soul Beads
-		/* Tooltip:
+		DisplayName: Abalorio del Alma
+		Tooltip:
 			'''
-			Makes your soul lighter.
-			Increases attack speed by 50%
-			''' */
+			Aligeran el alma.
+			Aumentan la velocidad de ataque en {0}%
+			'''
 	}
 
 	DreamcatcherAura: {
-		// DisplayName: Dreamcatcher Aura
-		/* Tooltip:
+		DisplayName: Aura Atrapasueños
+		Tooltip:
 			'''
-			Your sixth Aura ascension. Gives the power
-			to match Dreamworld beings
-			Increases overall mobility
-			Increases DR by 25%
-			Increases max life by 150
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 75%
-			Increases damage by 55%
-			Vastly increases attack speed
-			Increases whip length by 100%
-			Increases Max Reverie by 900000
-			Increases Reverie regen by 1800
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 0.5 seconds
-			Decreases parry cooldown by 10%
-			''' */
+			Tu sexta ascensión de Aura. Otorga poder a la altura de los seres del Mundo Onírico
+			Aumenta la velocidad de salto en {0}. Aumenta la altura de salto en {1}
+			Aumenta la desaceleración al correr en {2}. Aumenta la aceleración al correr en {3}
+			Aumenta la velocidad de movimiento en {4} veces. Reduce el tiempo de reutilización del pico en {5}%
+			Aumenta la velocidad de caída en {6}. Aumenta el alcance para colocar bloques en {7}
+			Aumenta la regeneración de vida en {8}. Mejora la eficiencia de la regeneración de vida en {9}
+			Multiplica la regeneración natural de vida en {10} veces. Aumenta el máximo de vida en {11}
+			Aumenta el daño de espinas en {12}. Mejora la reducción de daño en {13}%
+			Aumenta el robo de vida en {14}. Reduce el costo de maná en {15}%
+			Aumenta la regeneración de maná en {16}. Mejora la eficiencia de la regeneración de maná en {17}
+			Aumenta el máximo de maná en {18}. Multiplica la velocidad de colocación de bloques en {19} veces
+			Aumenta el alcance del látigo en {20}% Aumenta el máximo de esbirros en {21} y
+			de centinelas en {22}. Aumenta el daño de invocación en {23}%
+			Aumenta el daño basado en Ensueño en {24}% Aumenta la velocidad de ataque basada en Ensueño en {25}%
+			Aumenta la tasa crítica basada en Ensueño en {26}%. Aumenta el daño de todas las armas en {27}%
+			Aumenta la tasa crítica de todas las armas en {28}%. Aumenta la velocidad de ataque de todas las armas en {29}%
+			Multiplica la penetración de armadura en {30} veces. Aumenta el máximo de Ensueño en {31}
+			Aumenta la regeneración de Ensueño en {31}. 
+			Aumenta la duración del parry en 90 ticks y reduce el cooldown del parry en 5 ticks
+			Permite caminar sobre el agua y otorga inmunidad a la lava, al Fulgor, al retroceso y a la Confusión
+			'''
 	}
 
 	// Post Plantera | Last third of the game | Tier 6
+	// Duke Fishron's reward
 	HellWaters: {
-		// DisplayName: Hell Waters
-		/* Tooltip:
+		DisplayName: Mareas Infernales
+		Tooltip:
 			'''
-			The most eerie waters in an accessory.
-			Increases life regen by 12
-			Increases life regen efficiency
-			Increases max life by 100
-			''' */
+			Las aguas más inquietantes encapsuladas en una aleación metálica.
+			Mejora la reducción de daño en {0}%
+			Aumenta la regeneración de vida en {1}
+			Mejora la eficiencia de la regeneración de vida en {2}
+			Multiplica la regeneración natural de vida en {3} veces
+			Aumenta el máximo de vida en {4}
+			Aumenta el daño de espinas en {5}
+			'''
 	}
 
+	// Empress of Light's reward
 	ShadowLight: {
-		// DisplayName: Shadow Light
-		/* Tooltip:
+		DisplayName: Velo Penumbra
+		Tooltip:
 			'''
-			Strange light that darkens its surroundings.
-			Increases max minions and sentries by 3
-			Increases summon armor penetration by 40
-			''' */
+			Flujo de luz extraña que oscurece su entorno.
+			Aumenta el máximo de esbirros en {0} y de centinelas en {1}
+			Aumenta el daño de invocación en {2}% y la penetración de armadura en {3}
+			Multiplica la aceleración al correr en {4} veces y la desaceleración en {5} veces
+			'''
 	}
 
+	// Betsy's reward
 	DarkFlare: {
-		// DisplayName: Dark Flares
-		/* Tooltip:
+		DisplayName: Flama Dracónica
+		Tooltip:
 			'''
-			Blazing darkness.
-			Increases damage by 30%
-			Increases attack rate by 35%
-			Increases critical rate by 25%
-			''' */
+			Llamas que no requieren oxígeno, brillan para siempre.
+			Aumenta la velocidad de ataque en {0}%
+			Aumenta el daño en {1}%
+			Aumenta la tasa crítica en {2}%
+			Aumenta el robo de vida en {3}
+			'''
 	}
 
 	OneiricFirePickaxe: {
-		// DisplayName: Dream Blaze Pickaxe
-		// Tooltip: Incinerates tiles to nothingness (tier 2 radius)
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pico Pironírico
+		Tooltip: Incinera los bloques hasta dejarlos en la nada. (radio de nivel 4)
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	CardinalDreamWings: {
-		// DisplayName: Voyager Deity Wings
-		/* Tooltip:
+		DisplayName: Alas de Deidad Viajera
+		Tooltip:
 			'''
-			Wings powerful enough to travel all the 
-			unfathomable extends of the Dreamworld.
-			Allows infinite flight and slow fall
-			Increases Max Reverie by 1000000
-			Increases Reverie regen by 2000
-			Increases move slowdown for more precise movement
-			''' */
+			Alas lo suficientemente poderosas como para recorrer las insondables extensiones del Mundo Onírico.
+			Permiten vuelo infinito y caída lenta
+			{0} de aceleración al volar. {1} multiplicador de aceleración en el aire
+			Aumentan el máximo de Ensueño en {2}. Aumentan la regeneración de Ensueño en {3}
+			y la gravedad al caer en {4} veces. Multiplican la desaceleración al correr en {5}
+			Multiplican la aceleración al correr en {6} veces para un movimiento consistente
+			'''
 	}
 
 	NightmareAura: {
-		// DisplayName: Nightmare Aura
-		/* Tooltip:
+		DisplayName: Aura de Pesadilla
+		Tooltip:
 			'''
-			Your seventh Aura ascension. Stores power
-			from the dark side of the Dreamworld
-			Increases overall mobility
-			Increases DR by 40%
-			Increases max life by 250
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 90%
-			Increases damage by 75%
-			Vastly increases attack speed
-			Increases whip length by 100%
-			Increases Max Reverie by 2000000
-			Increases Reverie regen by 4000
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 1 second
-			Decreases parry cooldown by 33%
-			''' */
+			Tu séptima ascensión de Aura. Almacena el poder del lado oscuro del Mundo Onírico.
+			Aumenta la velocidad de salto en {0}. Aumenta la altura de salto en {1}
+			Multiplica la desaceleración al correr en {2}. Multiplica la aceleración al correr en {3}
+			Multiplica la velocidad de movimiento en {4} veces. Reduce el tiempo de reutilización del pico en {5}%
+			Aumenta la velocidad de caída en {6}. Aumenta el alcance para colocar bloques en {7}
+			Aumenta la regeneración de vida en {8}. Mejora la eficiencia de la regeneración de vida en {9}
+			Multiplica la regeneración natural de vida en {10} veces. Aumenta el máximo de vida en {11}
+			Aumenta el daño de espinas en {12}. Mejora la reducción de daño en {13}%
+			Aumenta el robo de vida en {14}. Reduce el costo de maná en {15}%
+			Aumenta la regeneración de maná en {16}. Mejora la eficiencia de la regeneración de maná en {17}
+			Aumenta el máximo de maná en {18}. Multiplica la velocidad de colocación de bloques en {19} veces
+			Aumenta el alcance del látigo en {20}% Aumenta el máximo de esbirros en {21} y 
+			de centinelas en {22}. Aumenta el daño de invocación en {23}%
+			Aumenta el daño basado en Ensueño en {24}% Aumenta la velocidad de ataque basada en Ensueño en {25}%
+			Aumenta la tasa crítica basada en Ensueño en {26}%. Aumenta el daño de todas las armas en {27}%
+			Aumenta la tasa crítica de todas las armas en {28}%. Aumenta la velocidad de ataque de todas las armas en {29}%
+			Multiplica la penetración de armadura en {30} veces. Aumenta el máximo de Ensueño en {31}
+			Aumenta la regeneración de Ensueño en {32}. Aumenta la duración del parry en 120 ticks y reduce el cooldown del parry en 9 ticks
+			Permite caminar sobre el agua y otorga inmunidad a la lava, al Fulgor, al retroceso y a la Confusión
+			'''
 	}
 
 	//Pillar tier | Lategame | tier 7
 	
 	VortexMauler: {
-		// DisplayName: Vortex Mauler
-		/* Tooltip:
+		DisplayName: Demoledor Vórtice
+		Tooltip:
 			'''
-			Supercharges ranged weapons to cosmic levels.
-			Increases ranged damage by 40%
-			Increases ranged attack rate by 30%
-			Increases ranged critical rate by 20%
-			Increases ranged armor penetration by 40
-			Chance to not consume ammo
-			''' */
+			Sobrecarga las armas a distancia a niveles cósmicos.
+			Aumenta el daño a distancia en {2}%
+			Aumenta la velocidad de ataque a distancia en {0}%
+			Aumenta la tasa crítica a distancia en {1}%
+			Aumenta la penetración de armadura a distancia en {3}
+			Otorga posibilidad de no consumir munición y el efecto del Carcaj Mágico
+			'''
 	}
 
 	StardustEnsemble: {
-		// DisplayName: Stardust Ensemble
-		/* Tooltip:
+		DisplayName: Conjunto de Polvareda Estelar
+		Tooltip:
 			'''
-			Empowers allies with the light of countless stars.
-			Increases summon damage by 40%
-			Increases summon attack rate by 30%
-			Increases summon critical rate by 20%
-			Increases summon armor penetration by 40
-			Increases max summons by 3
-			Increases max sentries by 3
-			''' */
+			Empodera a los aliados con la luz de innumerables estrellas.
+			Aumenta el daño de invocación en {1}%
+			Aumenta la velocidad de ataque de invocación en {0}%
+			Aumenta la tasa crítica de invocación en {2}%
+			Aumenta la penetración de armadura de invocaciones en {3}
+			Aumenta el robo de vida en {4}
+			Aumenta el máximo de invocaciones en {5}
+			Aumenta el máximo de centinelas en {6}
+			'''
 	}
 
 	SolarBasher: {
-		// DisplayName: Solar Basher
-		/* Tooltip:
+		DisplayName: Ariete Solar
+		Tooltip:
 			'''
-			Gives the strength of the sun to the user.
-			Increases melee damage by 40%
-			Increases melee attack rate by 30%
-			Increases melee critical rate by 20%
-			Increases melee armor penetration by 40
-			''' */
+			Otorga la pura fuerza del sol al usuario.
+			Aumenta el daño cuerpo a cuerpo en {1}%
+			Aumenta la velocidad de ataque cuerpo a cuerpo en {0}%
+			Aumenta la tasa crítica cuerpo a cuerpo en {2}%
+			Aumenta la penetración de armadura cuerpo a cuerpo en {3}
+			Aumenta el robo de vida en {4}
+			Otorga efectos de Yo-yo Glove y String
+			'''
 	}
 
 	NebulaStar: {
-		// DisplayName: Nebula Star
-		/* Tooltip:
+		DisplayName: Lucero Nebuloso
+		Tooltip:
 			'''
-			Traces of the universe that hone mystic powers.
-			Increases magic damage by 40%
-			Increases magic attack rate by 30%
-			Increases magic critical rate by 20%
-			Increases magic armor penetration by 40
-			Increases max mana by 100
-			Increases mana regen
-			''' */
+			Rastros del universo que afinan los poderes místicos.
+			Aumenta el daño mágico en {1}%
+			Aumenta la velocidad de ataque mágico en {0}%
+			Aumenta la tasa crítica mágica en {2}%
+			Aumenta la penetración de armadura mágica en {3}
+			Aumenta el robo de vida en {4}
+			Aumenta la regeneración de maná en {5}
+			Multiplica la eficiencia de la regeneración de maná en {6}
+			Multiplica el máximo de maná en {7}
+			Reduce el costo de maná en {8}%
+			'''
 	}
 
 	DreamPlate: {
-		// DisplayName: Dream Flair
-		/* Tooltip:
+		DisplayName: Abalorio Onírico
+		Tooltip:
 			'''
-			A mythical Reverie artifact.
-			Increases Reverie based damage by 60%
-			Increases Reverie based attack rate by 45%
-			Increases Reverie based critical rate by 30%
-			Increases Reverie based armor penetration by 60
-			''' */
+			Un mítico artefacto de Ensueño de alto nivel onírico.
+			Aumenta el daño basado en Ensueño en {1}%
+			Aumenta la velocidad de ataque basada en Ensueño en {0}%
+			Aumenta la tasa crítica basada en Ensueño en {2}%
+			Aumenta la penetración de armadura basada en Ensueño en {3}
+			Aumenta el robo de vida en {4} 
+			Multiplica la regeneración de Ensueño en {5} veces
+			'''
 	}
 
 	DreamDeityAura: {
-		// DisplayName: Dream Deity Aura
-		/* Tooltip:
+		DisplayName: Aura de Deidad Onírica
+		Tooltip:
 			'''
-			Your eighth Aura ascension. Godly powers above most
-			of what dreams and nightmares had ever shown
-			Increases overall mobility
-			Increases DR by 50%
-			Increases max life by 500
-			Increases max mana by 300
-			Vastly increases the efficiency of mana and life regen
-			Increases Reverie based damage by 250%
-			Increases damage by 125%
-			Increases attack speed by 250%
-			Increases Reverie attack speed by an extra 67%
-			Increases armor penetration by 100
-			Increases whip length by 100%
-			Increases Max Reverie by 9000000
-			Increases Reverie regen by 22500
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 2 seconds
-			Decreases parry cooldown by 40%
-			''' */
+			Tu octava ascensión de Aura. Poderes divinos por encima de casi todo lo que sueños y pesadillas han mostrado.
+			Aumenta la velocidad de salto en {0}. Aumenta la altura de salto en {1}
+			Multiplica la desaceleración al correr en {2}. Multiplica la aceleración al correr en {3}
+			Aumenta la velocidad de movimiento en {4} veces. Reduce el tiempo de reutilización del pico en {5}%
+			Aumenta la velocidad de caída en {6}. Aumenta el alcance para colocar bloques en {7}
+			Multiplica la velocidad de colocación de bloques en {8} veces. Aumenta la regeneración de vida en {9} 
+			Mejora la eficiencia de la regeneración de vida en {10}. Multiplica la regeneración natural de vida en {11} veces
+			Aumenta la regeneración de maná en {12}. Aumenta la eficiencia de la regeneración de maná en {13}
+			Aumenta el máximo de vida en {14}. Aumenta el máximo de maná en {15}
+			Mejora la reducción de daño en {16}%. Aumenta el robo de vida en {17}
+			Aumenta el daño de espinas en {18}. Aumenta el alcance del látigo en {19}%
+			Aumenta el máximo de esbirros en {20} y de centinelas en {21}. Aumenta el daño de invocación en {22}
+			Aumenta la penetración de armadura de invocaciones en {23}. Amplifica el daño basado en Ensueño en {24} veces
+			Amplifica la velocidad de ataque basada en Ensueño en {25} veces. Amplifica la tasa crítica basada en Ensueño en {26} veces
+			Amplifica el daño de todas las armas en {27} veces. Amplifica la tasa crítica de todas las armas en {28} veces
+			Amplifica la velocidad de ataque de todas las armas en {29} veces. Multiplica la penetración de armadura en {30} veces
+			Aumenta el máximo de Ensueño en {31}. Aumenta la regeneración de Ensueño en {32}, luego la multiplica por {33}
+			Aumenta la duración del parry en 150 ticks y reduce el cooldown del parry en 12 ticks.
+			Agrega el maná máximo actual, la vida máxima, las espinas y cuatro veces la defensa como daño extra en el parry.
+			Otorga auto swing en todas las armas, y efectos de Yo-yo Glove y String, Carcaj Mágico y reserva de munición.
+			Otorga inmunidad a la Confusión, al retroceso, a la lava y al Fulgor. Permite caminar sobre agua, lava, miel y Fulgor.
+			'''
 	}
 
 	FantasyDreamPickaxe: {
-		// DisplayName: Dream Fantasy Pickaxe
-		// Tooltip: Obliterates most fantastic objects (tier 3 radius)
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pico Fantasticonírico
+		Tooltip: Pulveriza la mayoría de objetos fantásticos. (radio de nivel 5)
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ArchetypalPotion: {
-		// RestoreLifeText: full
-		// DisplayName: Archetypal Potion
-		/* Tooltip:
+		RestoreLifeText: "{0}"
+		DisplayName: Poción Sanadora Arquetípica
+		Tooltip:
 			'''
-			The concept of healing imbued in a potion.
-			Regens about an extra 1500 HP over time
-			Buffs defense by 100
-			Buffs the effect of defense by 200%
-			''' */
+			El concepto de curación imbuido en una poción.
+			Regenera alrededor de 1500 HP adicionales con el tiempo.
+			Mejora la defensa en 100.
+			Mejora el efecto de la defensa en un 200%.
+			'''
 	}
 
 	ArchetypalWings: {
-		// DisplayName: Archetypal Wings
-		/* Tooltip:
+		DisplayName: Alas Arquetípicas
+		Tooltip:
 			'''
-			Purest form of flight.
-			Allows infinite flight and slow fall
-			Increases Max Reverie by 6000000
-			Increases Reverie regen by 15000
-			Vastly increases move slowdown for precise movement
-			''' */
+			La forma más pura de vuelo anterior a la existencia de las aves.
+			Permiten vuelo infinito y caída lenta.
+			{0} de aceleración al volar. {1} multiplicador de aceleración en el aire.
+			Aumentan el máximo de Ensueño en {2}. Aumentan la regeneración de Ensueño en {3}.
+			Y la gravedad al caer en {4} veces. Aumentan la desaceleración al correr en {5},
+			luego la multiplican por {6} veces. Multiplican la aceleración al correr por {7} veces.
+			'''
 	}
 
 	//Physical weapons, hooks and armor
 	
 	//Tier 1: pre-boss
 	WindAuraSword: {
-		// DisplayName: Aura Breeze Sword
-		// Tooltip: Combination of your Aura and wind powers.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Espada de la Brisa Aural
+		Tooltip: Combinación de tu Aura y poderes del viento.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Tier 2 | post EoC
 	AuraYo: {
-		// DisplayName: Aura Yo
-		// Tooltip: Agile ball infused with Aura.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Yo-Yo Áurico
+		Tooltip: Esfera ágil imbuida con Aura.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Tier 3 | Post EoW, BoC
 	BurstBlade: {
-		// DisplayName: Burst Blade
-		// Tooltip: Sword that packs explosive power.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Espada Explosiva
+		Tooltip: Espada que contiene un poder explosivo.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	FieryYoYo: {
-		// DisplayName: Fiery Yo
-		// Tooltip: Flaming sphere that incinerates on touch.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Yo-Yo Ígneo
+		Tooltip: Esfera flamígera que incinera al contacto.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	AuraHat: {
-		// DisplayName: Aura Hat
-		/* Tooltip:
+		DisplayName: Sombrero Aural
+		Tooltip:
 			'''
-			Aura infused headgear protects against the strongest tempest.
-			Increases Reverie regen by 50
-			Increases critical rate and attack speed by 10%
-			''' */
-		/* SetBonus:
+			Yelmo imbuido de Aura que protege contra las tempestades más intensas.
+			Aumenta la tasa crítica de todas las armas en un {0}% y la velocidad de ataque en un {1}%
+			Incrementa la regeneración de Ensueño en {2}
+			El conjunto de armadura otorga un aumento del daño crítico de {4}%, pero incrementa el coste de maná en un {3}%
 			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 10% but increases critical damage by 5%
-			''' */
 	}
 
 	AuraPlate: {
-		// DisplayName: Aura Breastplate
-		/* Tooltip:
+		DisplayName: Coraza Aural
+		Tooltip:
 			'''
-			Aura infused plate, impervious to regular blows.
-			Increases all damage by 10%
-			Additional 10% increase to Reverie based damage
-			''' */
+			Coraza imbuida de Aura, impenetrable a golpes comunes.
+			Aumenta todo el daño en un {0}%, y el daño basado en Ensueño en un {1}% adicional
+			Incrementa el número máximo de súbditos en {2} y de centinelas en {3}
+			Aumenta el maná máximo en {4}
+			'''
 	}
 
 	AuraLeggings: {
-		// DisplayName: Aura Leggings
-		/* Tooltip:
+		DisplayName: Grebas Aurales
+		Tooltip:
 			'''
-			Aura infused leggings offers light and comfortable protection.
-			Increases max Reverie by 6000
-			Increases move speed by 6%
-			''' */
+			Grebas imbuidas de Aura que ofrecen protección ligera y cómoda.
+			Multiplica la velocidad de movimiento por {0}
+			Incrementa la desaceleración al correr en {1} y la aceleración al correr en {2}
+			Aumenta el Ensueño máximo en {3}
+			Otorga inmunidad a ciertos efectos negativos de movilidad
+			'''
 	}
 
 	//tier 4 | Post Skeletron
 	IceBreaker: {
-		// DisplayName: Ice Breaker Blade
-		// Tooltip: Freezes and shatters opponents.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Hoja Rompehielos
+		Tooltip: Congela y destroza a los oponentes.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	SkySoulYoYo: {
-		// DisplayName: Sky Yo-Yo
-		// Tooltip: Soaring and extremely fast yo-yo.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Yo-Yo del Alma Celeste
+		Tooltip: Yo-Yo veloz que surca los cielos.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	NorthernHat: {
-		// DisplayName: Northern Hat
-		/* Tooltip:
+		DisplayName: Sombrero Boreal
+		Tooltip:
 			'''
-			A shielded hat with thunder, wind, psychic and soul powers.
-			Increases Reverie regen by 100
-			Increases critical rate and attack speed by 15%
-			''' */
-		/* SetBonus:
+			Sombrero reforzado con poderes de trueno, viento, psíquicos y del alma.
+			Aumenta la tasa crítica de todas las armas en un {0}% y la velocidad de ataque en un {1}%
+			Incrementa la regeneración de Ensueño en {2}
+			El conjunto de armadura otorga un aumento del daño crítico de {4}%, pero incrementa el coste de maná en un {3}%
 			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 20% but increases critical damage by 16%
-			''' */
 	}
 
 	NorthernPlate: {
-		// DisplayName: Northern Plate
-		/* Tooltip:
+		DisplayName: Coraza Boreal
+		Tooltip:
 			'''
-			Breastplate imbued with thunder, wind, psychic and soul powers.
-			Increases all damage by 15%
-			Additional 15% increase to Reverie based damage
-			''' */
+			Coraza imbuida con poderes de trueno, viento, psíquicos y del alma.
+			Aumenta todo el daño en un {0}%, y el daño basado en Ensueño en un {1}% adicional
+			Incrementa el número máximo de súbditos en {2} y de centinelas en {3}
+			Aumenta el maná máximo en {4}
+			Otorga inmunidad a varios efectos negativos
+			'''
 	}
 
 	NorthernLeggings: {
-		// DisplayName: Northern Leggings
-		/* Tooltip:
+		DisplayName: Grebas Boreales
+		Tooltip:
 			'''
-			Leggings coated with thunder, wind, psychic and soul powers.
-			Increases max Reverie by 30000
-			Increases move speed by 12%
-			''' */
+			Grebas reforzadas con poderes de trueno, viento, psíquicos y del alma.
+			Multiplica la velocidad de movimiento por {0}
+			Incrementa la desaceleración al correr en {1} y la aceleración al correr en {2}
+			Aumenta el Ensueño máximo en {3}
+			Otorga inmunidad a ciertos efectos negativos de movilidad
+			'''
 	}
 
 	// Tier 5 | Hardmode, Dreamworld tier
 	DreamHook: {
-		// DisplayName: Dream Hook
-		// Tooltip: Insanely fast hook, unthinkable to exist outside of dreams
+		DisplayName: Garfio Onírico
+		Tooltip: Garfio de inmensa velocidad, impensable fuera de los sueños. Solo se engancha a plataformas, atraviesa todo lo demás
 	}
 
 	DarkCleaver: {
-		// DisplayName: Dark Cleaver
-		// Tooltip: Wipes out foes with dream tier dark power.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Segador Oscuro
+		Tooltip: Aniquila enemigos con el tipo de magia oscura en nivel onírico.
+		UsesXReverie: Usa {0} de Reverie
 	}
 
 	DreamHat: {
-		// DisplayName: Dream Hat
-		/* Tooltip:
+		DisplayName: Sombrero Onírico
+		Tooltip:
 			'''
-			High durability hat common in dream tier magic users.
-			Increases Reverie regen by 200
-			Increases critical rate and attack speed by 22%
-			''' */
-		/* SetBonus:
+			Sombrero de alta durabilidad común entre los magos del nivel onírico.
+			Aumenta la tasa crítica de todas las armas en un {0}% y la velocidad de ataque en un {1}%
+			Incrementa la regeneración de Reverie en {2}
+			El conjunto de armadura incrementa el daño crítico en un {4}%, pero aumenta el coste de maná en un {3}%
 			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 40% but increases critical damage by 25%
-			''' */
+		// SetBonus: Mods.UnboundReverie.Items.DreamHat.SetBonus
 	}
 
 	DreamBreastplate: {
-		// DisplayName: Dream Breastplate
-		/* Tooltip:
+		DisplayName: Coraza Onírica
+		Tooltip:
 			'''
-			High durability breastplate common in dream tier magic users.
-			Increases all damage by 22%
-			Additional 22% increase to Reverie based damage
-			''' */
+			Coraza de alta durabilidad común entre los magos del nivel onírico.
+			Aumenta todo el daño en un {0}%, incrementa aún más el daño basado en Reverie en un {1}%
+			Aumenta el máximo de esbirros en {2} y de centinelas en {3}
+			Aumenta el maná máximo en {4}
+			Otorga inmunidad a varios defectos de estado
+			'''
 	}
 
 	DreamLeggings: {
-		// DisplayName: Dream Leggings
-		/* Tooltip:
+		DisplayName: Leotardos Oníricos
+		Tooltip:
 			'''
-			High durability pants common in dream tier magic users.
-			Increases run slowdown 
-			Increases max Reverie by 70000
-			Increases move speed by 18%
-			''' */
+			Pantalones de alta durabilidad comunes entre los magos del nivel onírico.
+			Multiplica la velocidad de movimiento por {0}
+			Incrementa la desaceleración al correr en {1} y la aceleración al correr en {2}
+			Aumenta el máximo de Reverie en {3}
+			Otorga inmunidad a algunos defectos de estado de movilidad
+			'''
 	}
 
 	//Tier 6 | Post-mechas
 	GleamYoYo: {
-		// DisplayName: Gleaming Yo-Yo
-		// Tooltip: A yo-yo that strikes enemies down with solidified light.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Yo-Yo Resplandeciente
+		Tooltip: Un yo-yo que derriba enemigos con luz solidificada.
+		UsesXReverie: Usa {0} de Reverie
 	}
 
 	//Tier 7 | Post-Plantera
 	StrangeEdge: {
-		// DisplayName: Strange Edge
-		// Tooltip: Strange sword from the nightmare realm.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Filo Místico
+		Tooltip: Espada extraña del reino de las pesadillas.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	DistortedYoYo: {
-		// DisplayName: Distorted Yo-Yo
-		// Tooltip: Legendary Yo-Yo forged with nightmares.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Yo-Yo Distorsión
+		Tooltip: Yo-Yo legendario forjado con pesadillas.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	NightmareHat: {
-		// DisplayName: Nightmare Hat
-		/* Tooltip:
+		DisplayName: Sombrero de Pesadilla
+		Tooltip:
 			'''
-			Helm durable enough to survive the harsh environment of nightmare realms.
-			Increases Reverie regen by 2500
-			Increases critical rate and attack speed by 33%
-			''' */
-		/* SetBonus:
+			Casco lo bastante duradero para sobrevivir en el entorno hostil de los reinos de pesadilla.
+			Aumenta la tasa crítica de todas las armas en un {0} y la velocidad de ataque en un {1}
+			Incrementa la regeneración de Reverie en {2}
+			El conjunto de armadura incrementa el daño crítico en un {4}%, pero aumenta el coste de maná en un {3}%
 			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 50% but increases critical damage by 50% (triple regular damage)
-			''' */
+		// SetBonus: Mods.UnboundReverie.Items.NightmareHat.SetBonus
 	}
 
 	NightmarePlate: {
-		// DisplayName: Nightmare Plate
-		/* Tooltip:
+		DisplayName: Placa de Pesadilla
+		Tooltip:
 			'''
-			Breastplate durable enough to survive the harsh environment of nightmare realms.
-			Increases all damage by 33%
-			Additional 33% increase to Reverie based damage
-			''' */
+			Coraza lo bastante duradera para sobrevivir en el entorno hostil de los reinos de pesadilla.
+			Aumenta todo el daño en un {0}, incrementa aún más el daño basado en Reverie en un {1}
+			Aumenta el máximo de esbirros en {2} y de centinelas en {3}
+			Aumenta el maná máximo en {4}
+			Otorga inmunidad a la mayoría de las desventajas de supervivencia
+			'''
 	}
 
 	NightmareLeggings: {
-		// DisplayName: Nightmare Leggings
-		/* Tooltip:
+		DisplayName: Leotardos de Pesadilla
+		Tooltip:
 			'''
-			Pants durable enough to survive the harsh environment of nightmare realms.
-			Increases run slowdown
-			Increases move speed by 24%
-
-			''' */
+			Pantalones lo bastante duraderos para sobrevivir en el entorno hostil de los reinos de pesadilla.
+			Multiplica la velocidad de movimiento por {0}
+			Incrementa la desaceleración al correr en {1} y la aceleración al correr en {2}
+			Aumenta el máximo de Reverie en {3}
+			Otorga inmunidad a algunas desventajas de movilidad
+			'''
 	}
 
 	TrueBasicSword: {
-		// DisplayName: Base Sword
-		// Tooltip: The first known sword used as forging reference
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Espada Primigenia
+		Tooltip: La primera espada conocida usada como referencia de forja
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	YoYoModel: {
-		// DisplayName: Yo-Yo Model
-		// Tooltip: Lost Yo-Yo said to be the mold of combat yoyos
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Modelo Yoyó
+		Tooltip: Yo-Yo perdido que se dice fue el molde de los yo-yos de combate
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ArchetypalCap: {
-		// DisplayName: Archetypal Cap
-		/* Tooltip:
+		DisplayName: Casquete Arquetípico
+		Tooltip:
 			'''
-			The first basis of Reverie based helms protecting your head.
-			Increases Reverie regen by 10000
-			Increases critical rate and attack speed by 50%
-			''' */
-		/* SetBonus:
+			Las primeras virtudes de los cascos basados en Ensueño protegiendo tu cabeza.
+			Aumenta la tasa crítica de todas las armas en un {0} y la velocidad de ataque en un {1}
+			Incrementa la regeneración de Reverie en {2}
+			El conjunto de armadura incrementa el daño crítico en un {4}%, pero aumenta el coste de maná en un {3}%, y
+			El set completo reduce el tamaño de la Hitbox
 			'''
-			Hold {0} to toggle shadow effects
-			Doubles mana cost but increases critical damage by 100% (quadruple normal damage)
-			''' */
+		// SetBonus: Mods.UnboundReverie.Items.ArchetypalCap.SetBonus
 	}
 
 	ArchetypalScales: {
-		// DisplayName: Archetypal Scales
-		/* Tooltip:
+		DisplayName: Escamas Arquetípicas
+		Tooltip:
 			'''
-			Scales of the space time fabric above dreams
-			Increases all damage by 50%
-			Additional 50% increase to Reverie based damage
-			Immunity to some debuffs
-			''' */
+			Escamas del tejido espacio-temporal indefinido por encima de los sueños
+			Aumenta todo el daño en un {0}, incrementa aún más el daño basado en Reverie en un {1}
+			Aumenta el máximo de esbirros en {2} y de centinelas en {3}
+			Aumenta el maná máximo en {4}
+			Otorga inmunidad a la mayoría de defectos de estado
+			'''
 	}
 
 	ArchetypalGreaves: {
-		// DisplayName: Archetypal Greaves
-		/* Tooltip:
+		DisplayName: Grebas Arquetípicas
+		Tooltip:
 			'''
-			Durability most Dreamworld smiths tried to mimic without success.
-			Increases run slowdown and max Reverie by 3000000
-			''' */
+			Durabilidad que herreros del mundo onírico intentaron imitar sin éxito.
+			Multiplica la velocidad de movimiento por {0}
+			Incrementa la desaceleración al correr en {1} y la aceleración al correr en {2}
+			Aumenta el máximo de Reverie en {3}
+			Otorga inmunidad a varios defectos de estado de movilidad
+			'''
 	}
 
 	//ranged weapons & ammo
 	BioShortbow: {
-		// DisplayName: Leaf Shortbow
-		// Tooltip: Bow with the basic power of Bio magic
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Arco Foliar
+		Tooltip: Arco que canaliza la esencia básica de la magia Bio.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	DeathSnap: {
-		// DisplayName: Death Snap
-		// Tooltip: Simple gun that relies in Death type of magic.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Chasquido Mortal
+		Tooltip: Pistola sencilla que se alimenta de la magia de la Muerte.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	AuraLightningArrow: {
-		// DisplayName: Aura Electric Arrow
-		// Tooltip: Arrow powered by the dual Aura-Electric typing. Fast as lightning
+		DisplayName: Flecha Eléctrica Aural
+		Tooltip:
+			'''
+			Flecha potenciada por la combinación de Aura y Electricidad. Tan rápida como un rayo. 
+			Daño base: {0}
+			'''
 	}
 
 	AuraWindBullet: {
-		// DisplayName: Aura Wind Bullet
-		// Tooltip: Bullet powered by the dual Aura-Wind typing. Fast as turbulences
+		DisplayName: Bala de Viento Aural
+		Tooltip:
+			'''
+			Bala impulsada por la fusión de Aura y Viento. Tan veloz como turbulencias. 
+			Daño Base: {0}
+			'''
 	}
 
 	AuraMetalRocket: {
-		// DisplayName: Aura Metal Rocket
-		// Tooltip: Rocket powered by the dual Aura-Metal typing. Fast as spaceships
+		DisplayName: Cohete Metálico Aural
+		Tooltip:
+			'''
+			Cohete propulsado por la dualidad de Aura y Metal. Tan rápido como una nave espacial.
+			Daño Base: {0}
+			'''
 	}
 
 	ShinyLauncher: {
-		// DisplayName: Shiny Launcher
-		// Tooltip: Rocket launcher powered up by light magic.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Bazuca Brillante
+		Tooltip: Lanzacohetes potenciado por la magia de la luz.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	DarkBow: {
-		// DisplayName: Dark Bow
-		// Tooltip: Powerful bow brimming with darkness.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Arco Umbrío
+		Tooltip: Arco poderoso rebosante de oscuridad.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	PlasmaShot: {
-		// DisplayName: Plasma Shot
-		// Tooltip: Rifle overheated and charged with plasma.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Tiro Plasmático
+		Tooltip: Rifle sobrecalentado y cargado con plasma.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	MellowWaterBow: {
-		// DisplayName: Mellow Water Bow
-		// Tooltip: Bow dripping water and menace.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Arco de Agua Melífera
+		Tooltip: Arco que gotea dulzura y peligro.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	MysticArk: {
-		// DisplayName: Mystic Shot
-		// Tooltip: Bow powered up by the most mysterious magic type, the mystic type.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Arca Mística
+		Tooltip: Arco potenciado por el tipo de magia más misterioso, el tipo místico.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	EasternArrow: {
-		// DisplayName: Eastern Arrow
-		// Tooltip: Arrow formed of the East magic types fire, bomb, nuclear and plasma
+		DisplayName: Flecha Oriental
+		Tooltip:
+			'''
+			Flecha formada por los tipos mágicos del Este: fuego, bomba, nuclear y plasma.
+			Daño base: {0}
+			'''
 	}
 
 	EasternBullet: {
-		// DisplayName: Eastern Bullet
-		// Tooltip: Bullet formed of the East magic types fire, bomb, nuclear and plasma
+		DisplayName: Bala Oriental
+		Tooltip:
+			'''
+			Bala formada por los tipos mágicos del Este: fuego, bomba, nuclear y plasma.
+			Daño base: {0}
+			'''
 	}
 
 	EasternRocket: {
-		// DisplayName: Eastern Rocket
-		// Tooltip: Rocket formed of the East magic types fire, bomb, nuclear and plasma
+		DisplayName: Cohete Oriental
+		Tooltip:
+			'''
+			Cohete formado por los tipos mágicos del Este: fuego, bomba, nuclear y plasma.
+			Daño base: {0}
+			'''
 	}
 
 	EarthenBuster: {
-		// DisplayName: Earthen Buster
-		// Tooltip: Launcher that can load and shoot tons of boulders
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Destructor Terrestre
+		Tooltip: Lanzador que puede cargar y disparar toneladas de rocas.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	SpikeBolt: {
-		// DisplayName: Spike Bolt
-		// Tooltip: Bow forged by electric formations in the Dreamworld.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Perno Espinoso
+		Tooltip: Arco forjado por formaciones eléctricas en el Mundo de los Sueños.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	NuclearMinigun: {
-		// DisplayName: Nuclear Minigun
-		// Tooltip: Machine gun shooting so fast it breaks gunfire down into atoms.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Metralla Nuclear
+		Tooltip: Ametralladora que dispara tan rápido que descompone el fuego en átomos.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	WindCaster: {
-		// DisplayName: Gale Caster
-		// Tooltip: Bow forged with whirlwinds able to move dreams.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Cortavientos
+		Tooltip: Arco forjado con torbellinos capaces de mover sueños.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	GlacialBlaster: {
-		// DisplayName: Glacial Blaster
-		// Tooltip: Cold to the touch. Freezes and shatters foes, turning them to snow
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Desintegrador Glacial
+		Tooltip: Frío al tacto. Congela y destroza enemigos, convirtiéndolos en nieve.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	OneiricRocket: {
-		// DisplayName: Oneiric Rocket
-		// Tooltip: Standard explosion to dream about, very dangerous. Pierces tiles and enemies
+		DisplayName: Misil Onírico
+		Tooltip:
+			'''
+			Explosión estándar para soñar, muy peligrosa. Atraviesa bloques y enemigos.
+			Daño base: {0}
+			'''
 	}
 
 	OneiricBullet: {
-		// Tooltip: Bullets that defy logic, paired best with a happy trigger. Pierces tiles and enemies
-		// DisplayName: Oneiric Bullet
+		Tooltip:
+			'''
+			Balas que desafían la lógica, ideales para un gatillo feliz. Atraviesan bloques y enemigos. 
+			Daño base: {0}
+			'''
+		DisplayName: Puya Onírica
 	}
 
 	OneiricArrow: {
-		// Tooltip: Arrows coated in nonsense and sparkles, turn your foes into sweet, sweet dust. Pierces tiles and enemies
-		// DisplayName: Oneiric Arrow
+		Tooltip:
+			'''
+			Flechas cubiertas de disparate y destellos, convierten a tus enemigos en dulce polvo. Atraviesan bloques y enemigos.
+			Daño base: {0}
+			'''
+		DisplayName: Saeta Onírica
 	}
 
 	CurtainFire: {
-		// DisplayName: Curtain Fire
-		// Tooltip: Showers bullets onto your foes.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Fuego a Cortina
+		Tooltip: Llueve balas sobre tus enemigos. Dispara 4 a 5 balas a la vez.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	BoomDevice: {
-		// DisplayName: Boom Device
-		// Tooltip: Complex weapon with the simple function of blowing everything up.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Aparato Explosivo
+		Tooltip: Arma compleja con la simple función de volarlo todo. Dispara 2 cohetes a la vez.
+		UsesXReverie: Uses {0} Reverie
 	}
 
 	NightmaresArk: {
-		// DisplayName: Nightmares Ark
-		// Tooltip: An ark that gives you shivers. Shoots several arrows at once
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Arca de Pesadillas
+		Tooltip: Un arca que da escalofríos. Dispara 3 a 4 flechas a la vez.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	NightmareRocket: {
-		// DisplayName: Nightmare Rocket
-		// Tooltip: Caution as this explosive may blow yourself up, and the launcher you're using. High critical rate
+		DisplayName: Misil de Pesadillas
+		Tooltip:
+			'''
+			Cuidado con lo que sueñas. Este cohete puede atravesar de los sueños y la realidad. Alta tasa crítica
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
 	}
 
 	NightmareBullet: {
-		// Tooltip: Bullets that puncture foes' bodies, souls and sanity. High critical rate
-		// DisplayName: Nightmare Bullet
+		Tooltip:
+			'''
+			Balas que comprometen al cuerpo, mente y alma de sus objetivos. Alta tasa crítica
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+		DisplayName: Puya de Pesadillas
 	}
 
 	NightmareArrow: {
-		// Tooltip: Eerie sharp construct of the nightmare realm, freezing to the touch. Always critically hits
-		// DisplayName: Nightmare Arrow
+		Tooltip:
+			'''
+			Aterradora formación natural del mundo de los sueños, congela al tacto. Siempre asesta críticos
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+		DisplayName: Saeta de Pesadillas
 	}
 
 	BulletHell: {
-		// DisplayName: Bullet Hell
-		// Tooltip: Deluges the battlefield with bullets.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Diluvio Balístico
+		Tooltip: Inunda el campo de batalla con balas. Dispara 6 balas a la vez
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	BigBurst: {
-		// DisplayName: Big Burst
-		// Tooltip: The very first weapon said to blow up things.
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Vasto Estallido
+		Tooltip: La primera explosión de la historia. Dispara 3 cohetes a la vez
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ArrowCaster: {
-		// DisplayName: Arrow Caster
-		// Tooltip: So amazing at shooting arrows it looks like it's casting magic
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Lanzasaetas
+		Tooltip: Tan excelente disparando flechas que parece brujería. Dispara 4 a 6 flechas a la vez.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ArchetypalRocket: {
-		// DisplayName: Archetypal Rocket
-		// Tooltip: The most explosive of all explosives. High critical rate
+		DisplayName: Bomba Arquetípica
+		Tooltip:
+			'''
+			Modela lo más explosivo de todo lo explosivo. Siempre asesta críticos
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
 	}
 
 	ArchetypalBullet: {
-		// Tooltip: Bullets shot by cosmic rangers. Always lands a critical hit
-		// DisplayName: Archetypal Bullet
+		Tooltip:
+			'''
+			Balas predilectas por Deidades Viajeras. Siempre asesta críticos
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+		DisplayName: Esfera Arquetípica
 	}
 
 	ArchetypalArrow: {
-		// Tooltip: Arrows powerful enough to pierce gods. Always lands a critical hit
-		// DisplayName: Archetypal Arrow
+		Tooltip:
+			'''
+			Flechas lo bastante formidables como para amenazar dioses. Siempre asesta críticos
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+		DisplayName: Lanza Arquetípica
 	}
 
 	//Staves and spell tomes
 	// Pre-boss
 	WaterStaff: {
-		// DisplayName: Douse Staff
-		// Tooltip: Drenches and drowns enemies. Combines Reverie and mana
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Bastón Hídrico
+		Tooltip: Empapa y anega enemigos. Mezcla maná y Ensueño.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ThunderTome: {
-		// DisplayName: Thunder Tome
-		// Tooltip: An enlightening book for sure
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Tomo de Trueno
+		Tooltip: Un libro iluminador sin dudas
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Post EoC
 	MetalStaff: {
-		// DisplayName: Demolition Staff
-		// Tooltip: Shoots magical wrecking balls
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Vara de Demolición
+		Tooltip: Dispara proyectiles de metal que rebotan y atraviesan enemigos
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	// Cardinal tier | post-Skeletron
 	SoulBindTome: {
-		// DisplayName: Soul Bind Tome
-		// Tooltip: A book whose shadow spikes target the soul
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Tomo de Confinamiento del Alma
+		Tooltip: Un libro que lanza puyas al alma.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	FieryStaff: {
-		// DisplayName: Fiery Staff
-		// Tooltip: This staff could incinerate an average mage on touch
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Bastón Ígneo
+		Tooltip: Bastón que lanza bolas de fuego abrasadoras. Mezcla maná y Ensueño.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
-	// Post-Mecha | high dream tier
+	// Post-WoF | early dream tier
 	Judgement: {
-		// DisplayName: Judgement
-		// Tooltip: Mix of dream tier dark and light magics. Punishes via holy sabers
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Tomo del Juicio
+		Tooltip: Mezcla luz y oscuridad. Castiga con espadas luminosas.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	DreamStaff: {
-		// DisplayName: Orpheus's Staff
-		// Tooltip: Mystic magic staff. Shoots ignore tiles and chase after the enemies
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Bastón de Morfeo
+		Tooltip: Báculo de tipo místico. Ignora bloques y persigue enemigos.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	// Post-Mecha | high dream tier
 	ClusterBarrage: {
-		// DisplayName: Cluster Barrage
-		// Tooltip: Quickly casts cluster bolts
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Ráfaga en Racimo
+		Tooltip: Tirotea cargas que estallan en racimos, con alta velocidad.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	HolySmite: {
-		// DisplayName: Holy Smite
-		/* Tooltip:
+		DisplayName: Fulgor Sagrado
+		Tooltip:
 			'''
-			Shoots holy mini stars encased with magical coating.
-			Mini stars ignore tiles, chase after enemies and explode on hit
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Dispara miniestrellas sagradas envueltas en magia tipo divino.
+			Los proyectiles ignoran bloques, persiguen a los enemigos y explotan al contacto.
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
-	//Post Platera tier | nightmare tier
+	//Post-Plantera tier | nightmare tier
 	
 	BreakerTome: {
-		// DisplayName: Breaker Tome
-		/* Tooltip:
+		DisplayName: Tomo Destructor
+		Tooltip:
 			'''
-			Spell tome able to break lifeforms to nothingness. Common in nightmare realms
-			Ignores a large chunk of defense
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Tomo de hechizos que lanza proyectiles de destrucción masiva. Común en los reinos de pesadilla.
+			Ignora una gran cantidad de defensa.
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	AuraCounterSpelling: {
-		// DisplayName: Aura Counterspelling Staff
-		/* Tooltip:
+		DisplayName: Cetro de Contrahechizos Aural
+		Tooltip:
 			'''
-			Forget by materials unique to nightmare realms. Targets enemies body, soul and their concept of life.
-			Ignores tiles and a large chunk of defense. Chases enemies and explodes on contact
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Forjado con ingredientes y fraguas únicos del reino de pesadilla. Apunta a la fuerza de vida, mente y alma de los objetivos.
+			Ignora bloques y una gran cantidad de defensa. Persigue a los enemigos y explota al contacto.
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
-	//Lategame tier magic weapons
+	// Lategame | Archetypal tier magic weapons
 	GenesisRod: {
-		// DisplayName: Genesis Rod
-		/* Tooltip:
+		DisplayName: Vara Génesis
+		Tooltip:
 			'''
-			Lost rod said to exist since the birth of all magic.
-			Ignores tiles and a huge amount of defense. Chases enemies and explodes on contact
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Vara perdida en el tiempo. Forjada con la esencia de la creación y destrucción previa a los sueños.
+			Ignora bloques y una gran cantidad de defensa. Persigue a los enemigos y explota al contacto.
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	FirstPulse: {
-		// DisplayName: First Dawn
-		// Tooltip: The only tome capable of shooting the primal energy of the oldest starlight
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Primer Alba
+		Tooltip: El único tomo que puede lanzar la más antigua luz de la primera estrella.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
-	//Summons and whips
+	// Summons and whips
 	AuraWhip: {
-		// DisplayName: Sky Whip
-		/* Tooltip:
+		DisplayName: Látigo Celestial
+		Tooltip:
 			'''
-			Effective both in ground and sky.
-			{0}% summon tag damage to the next minion or sentry hit
+			Efectivo en tierra y cielo.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie}
+			Mantener pulsado para mayor alcance
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	PlasmaWhip: {
-		// DisplayName: Blazing Rider Whip
-		/* Tooltip:
+		DisplayName: Látigo del Jinete Ígneo
+		Tooltip:
 			'''
-			The best to tame hellish creatures.
-			{0}% summon tag damage to the next minion or sentry hit
+			Doma todo tipo de criaturas infernales y nefastas.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Mantener pulsado para mayor alcance
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	FantasyWhip: {
-		// DisplayName: Fantasy Whip
-		/* Tooltip:
+		DisplayName: Látigo de Fantasía
+		Tooltip:
 			'''
-			Cardinal whip combining the light, dark, mystic and divine magic types.
-			{0}% summon tag damage to the next minion or sentry hit
+			Poderoso látigo forjado con el poder cardinal Fantasía: 
+			explota el poder de la luz, la oscuridad, lo divino y lo místico.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Mantener pulsado para mayor alcance
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	DreamPsychicWhip: {
-		// DisplayName: Desire Tamer Whip
-		/* Tooltip:
+		DisplayName: Cautivadora de Deseos
+		Tooltip:
 			'''
-			Able to control low tier lifeforms from the Dreamworld.
-			Inflicts some debuffs
-			{0}% summon tag damage to the next minion or sentry hit
+			Doma incluso algunas criaturas formidables del Mundo Onírico, con inmenso placer psíquico.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Mantener pulsado para mayor alcance
+			Ignora bloques
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	CursedWhip: {
-		// DisplayName: Frantic Beast Whip
-		/* Tooltip:
+		DisplayName: Pacificador Feérico
+		Tooltip:
 			'''
-			Respected by nightmare tier creatures in the Dreamworld. 
-			Inflicts several debuffs
-			{0}% summon tag damage to the next minion or sentry hit
+			Un látigo con un ilustre poder incommensurable infunde respeto por criaturas de pesadilla.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Mantener pulsado para mayor alcance
+			Ignora bloques
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ArchLash: {
-		// DisplayName: Arch Lash
-		/* Tooltip:
+		DisplayName: Archilátigo
+		Tooltip:
 			'''
-			Able to tame all beasts known so far. Inflicts most debuffs
-			{0}% summon tag damage to the next minion or sentry hit
+			Un constructo en forma de látigo usado en tiempos inmemoriales para conseguir mascotas o ganar el respeto de bestias.
+			{0}% daño por marca en los enemigos golpeados
 			{$CommonItemTooltip.Whips}
-			Hold for longer reach
-			''' */
-		// UsesXReverie: Uses {0} Reverie
+			Mantener pulsado para mayor alcance
+			Ignora bloques y fotogramas de tiempo immune
+			'''
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 1
 	AuraWisp: {
-		// DisplayName: Aura Beacon
-		// Tooltip: Summons an Aura manifestation to fight for you
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Faro Aural
+		Tooltip: Forma una forma de vida aural que te acompaña y ataca enemigos cercanos
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 2
 	ThunderSpirit: {
-		// DisplayName: Spirit Thunder Rod
-		// Tooltip: Summons lightning wisps to smite your enemies
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Pararrayos Espiritual
+		Tooltip: Atrae espíritus de trueno que te acompañan y atacan enemigos cercanos
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 3
 	EasternFae: {
-		// DisplayName: Eastern Staff
-		// Tooltip: Calls the highest East magic based lifeform in the multiverse
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Báculo Oriental
+		Tooltip: Llama a la máxima encarnación neutral de la magia cardinal del Este del multiverso.
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 4
 	OneiricWindWisp: {
-		// DisplayName: Oneiric Tempest Rod
-		// Tooltip: Summons hostile life formed by strong gales in the Dreamworld
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Cetro Tempestad
+		Tooltip: Invoca formas de vidas hostiles comunes en vendavales oníricos
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 5
 	NightmareFae: {
-		// DisplayName: Nightmare Spawn Catcher
-		// Tooltip: Brings Nightmare Fairies to break havoc in the battlefield
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Atrapapesadillas
+		Tooltip: Llama hadas de pesadillas que causan estragos en el campo de batalla
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	//Summons tier 6
 	LucidSpirit: {
-		// DisplayName: Atlas Constructor
-		// Tooltip: Summons the only lifeforms that rival Dreamworld gods
-		// UsesXReverie: Uses {0} Reverie
+		DisplayName: Constructor Atlas
+		Tooltip: Invoca los únicos seres naturales que rivalizan con deidades oníricas
+		UsesXReverie: Usa {0} de Ensueño
 	}
 
 	ErrantHook: {
-		// DisplayName: Errant Hook
-		/* Tooltip:
+		DisplayName: Gancho Errante
+		Tooltip:
 			'''
-			Hook of choice of Voyager Deities and other few high tier Dreamworld entities.
-			Quickly teleports to the location of the hook
-			If there are obstacles in between they will be ignored
-			''' */
+			Garfio predilecto por Deidades Viajeras y otros seres de enorme poder dentro del Mundo Onírico.
+			Teletransporta al punto donde impacta el garfio
+			Si hay bloques de por medio serán ignorados
+			Los enemigos que bloqueen el gancho serán heridos
+			Reinicia el ímpetu al teletransportarse
+			'''
 	}
 
 	AuraFisherPole: {
-		// DisplayName: Aura Fisher Pole
-		/* Tooltip:
+		DisplayName: Caña de Pesca Aural
+		Tooltip:
 			'''
-			Your knowledge of aura deepens enough to use Aura magic out of combat.
-			Shoots between 8 to 10 lines
-			Lines never break and can fish on lava
-			''' */
+			Tu control del Aura da beneficios incluso fuera de combate.
+			Lanza de 8 a 10 anzuelos
+			Los anzuelos nunca se rompen y pueden pescar en lava
+			'''
 	}
 
 	HoneyDreamFishingPole: {
-		// DisplayName: Honey Dream Fishing Pole
-		/* Tooltip:
+		DisplayName: Caña Melífera de Pesca
+		Tooltip:
 			'''
-			Legendary honey boosted by the mystic magic of dreams vastly eases fishing.
-			Reduces enemy spawns when held
-			Shoots 60 lines
-			Lines never break and can fish on lava
-			''' */
+			Esta miel legendaria potenciada por la mística naturaleza de los sueños trivializan la pesca.
+			Lanza 60 anzuelos
+			Los anzuelos nunca se rompen y pueden pescar en lava
+			'''
 	}
 
 	WindNet: {
-		// DisplayName: Wind Catcher
-		/* Tooltip:
-			'''
-			Catching net made of pure constant winds. 
-			50% chance to duplicate caught critters
-			''' */
+		DisplayName: Atrapavientos
+		Tooltip: Red de captura hecha con vientos incesantes. Maneja criaturas de lava
 	}
 
 	DreamTailwindCatcher: {
-		// DisplayName: Binding Tailwind
-		/* Tooltip:
+		DisplayName: Captura Afín
+		Tooltip:
 			'''
-			Catching device that controls Dreamworld gales.
-			Chases and captures critters with shot projectile
-			Hostile targets get Weak, Frozen, Confused, Chilled, Wind Pushed, Slowed and massive knockback on hit
-			''' */
+			Dispositivo de captura que aprovecha vientos oníricos.
+			Persigue y captura criaturas con proyectil disparado
+			Los objetivos hostiles en su lugar reciben Debilidad, Congelación, Helada, Empuje del Viento, Lento y masivo retroceso
+			'''
 	}
 
 	AuraLeapingStick: {
@@ -1300,117 +1476,431 @@ Items: {
 	}
 
 	WesternPogoStick: {
-		// DisplayName: Western Ram Vehicle
-		/* Tooltip:
+		DisplayName: Ariete Boreal
+		Tooltip:
 			'''
-			Car Western cardinal magicians use when they do not feel like walking nor flying by themselves
-			Jumps very high and fast
-			Travels at hilariously high speeds
-			Increases fall speed when driving
-			Nullifies fall damage
-			May ram enemies for damage
-			''' */
+			Vehículo que los magos cardinales usan cuando prefieren no volar por su propia cuenta
+			Salta muy alto y rápido
+			Se desplaza a velocidades hilarantes
+			Aumenta la velocidad de caída
+			Anula el daño por caída
+			Podría hacer daño de contacto
+			'''
 	}
 
 	OneiricStarfruit: {
-		// DisplayName: Oneiric Starfruit
-		/* Tooltip:
+		DisplayName: Carambola Onírica
+		Tooltip:
 			'''
-			Dreamworld flora blessing with extra magic capacity and delightful taste
+			Bendición de flora onírica que reboza dulzura.
 			{$CommonItemTooltip.PermanentlyIncreasesMaxManaBy}
-			Up to {1} can be used
-			''' */
+			Hasta {1} se pueden usar
+			'''
 	}
 
 	NorthernStellarFruit: {
-		// DisplayName: Northern Stellar Fruit
-		/* Tooltip:
+		DisplayName: Carambola Boreal
+		Tooltip:
 			'''
-			Cardinal crossbred flora by Northern beings in the Dreamworld. 
-			The taste is unfathomable, yet you can not help but eat more after the first bite.
+			Flora de reconocimiento cardinal cruzada por seres superiores del mundo onírico.
+			El sabor es insondable, no te deja más opción que seguir comiendo tras un solo bocado.
 			{$CommonItemTooltip.PermanentlyIncreasesMaxManaBy}
-			Up to {1} can be used
-			''' */
+			Hasta {1} se pueden usar
+			'''
 	}
 
 	OneiricHeartyBerry: {
-		// DisplayName: Oneiric Hearty Berry
-		/* Tooltip:
+		DisplayName: Vigorosa Mora Onírica
+		Tooltip:
 			'''
-			An exotic dessert for lucky Voyagers. Each one makes you feel powerful enough to lift stars
+			Exótica fruta premio de viajeros afortunados. Da la sensación de poder desbordante
 			{$CommonItemTooltip.PermanentlyIncreasesMaxLifeBy}
-			Up to {1} can be used
-			''' */
+			Hasta {1} se pueden usar
+			'''
 	}
 
 	WesternAmbrosia: {
-		// DisplayName: Western Ambrosia
-		/* Tooltip:
+		DisplayName: Ambrosía Occidental
+		Tooltip:
 			'''
-			Crossbred delicacy produced by Voyager Deities. Their stored power suffices to satiate gods
+			Delicia bien cruzada y producida por Deidades Viajeras. Contiene energía para fulminar galaxias múltiples
 			{$CommonItemTooltip.PermanentlyIncreasesMaxLifeBy}
-			Up to {1} can be used
-			''' */
+			Hasta {1} se pueden usar
+			'''
+	}
+
+	// Sentry type summons
+	AuraBomber: {
+		Tooltip: Ensambla torretas aurales para rodearte
+		DisplayName: Bombardero Aural
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	OrbitalWrecker: {
+		Tooltip: Arma esferas metálicas que tirotean tus enemigos cercanos
+		DisplayName: Demoledor Orbital
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	EasternGuard: {
+		DisplayName: Guarda Oriental
+		Tooltip: Construye una esfera cargada de poder cardinal Este para atomizar a tus enemigos
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	DreamProtector2: {
+		Tooltip: Ensambla un ser onírico que patrulla tu alrededor
+		DisplayName: Protector Onírico
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	NightmareTurret: {
+		Tooltip: Capaz de armar esferas de energía volátil que solo giran y arman estragos a tu alrededor
+		DisplayName: Torreta del Caos
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	LucidHope: {
+		DisplayName: Vigilia Lúcida
+		Tooltip: Llama seres protectores portando la máxima forma de poder del Mundo Onírico, la magia lúcida
+		UsesXReverie: Usa {0} de Ensueño
+	}
+
+	EasternGel: {
+		DisplayName: Gel Oriental
+		Tooltip:
+			'''
+			Combustible para lanzallamas. Causa Quemadura Nuclear. Lo bastante fuerte como para no quemar sin combustión
+			   Daño base: {0}
+			'''
+	}
+
+	OneiricGel: {
+		DisplayName: Gel Onírico
+		Tooltip:
+			'''
+			Poder puro para lanzallamas. Causa Quemadura Onírica.
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+	}
+
+	NightmareGel: {
+		DisplayName: Gel de Pesadilla
+		Tooltip:
+			'''
+			Gel extrañísimo que arde con la magia de las pesadillas. Causa Quemadura de Pesadilla.
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+	}
+
+	ArchGel: {
+		DisplayName: Archigel
+		Tooltip:
+			'''
+			Modelo de geles. Causa Quemadura Arquetípica.
+			   Daño base: {0}
+			Tasa crítica base: {1}%
+			'''
+	}
+
+	AuraPike: {
+		Tooltip: Pesada lanza veloz que rebota de enemigos y bloques, pero solo una vez.
+		DisplayName: Puya Aural
+	}
+
+	MeteorLance: {
+		Tooltip: Pesada lanza de meteorito que rebota de enemigos y bloques, buena contra objetivo único
+		DisplayName: Jabalina de Meteorito
+	}
+
+	NukeHalberd: {
+		Tooltip: Potente jabalina que rebota de enemigos y bloques, buena contra objetivo único
+		DisplayName: Alabarda Nuclear
+	}
+
+	WesternLance: {
+		Tooltip: Jabalina de talla cardinal que rebota de enemigos y bloques, buena contra objetivo grande
+		DisplayName: Lanza Occidental
+	}
+
+	DreamPoon: {
+		Tooltip: Arpón de sueños, atraviesa bloques hasta dar con enemigos, lenta de usar y viaja rápido
+		DisplayName: Arpón Onírico
+	}
+
+	NightHopeBastion: {
+		Tooltip: Armas refinadas con magia de pesadillas, atraviesa bloques hasta dar con enemigos y explota al contacto
+		DisplayName: Bastión de Esperanza Nocturna
+	}
+
+	ArchPillar: {
+		Tooltip: Lanza que intenta imitar la primera jabalina hecha. Veloz, ignora bloques y estalla al impacto
+		DisplayName: Archipilar
+	}
+
+	UnionSlicer: {
+		Tooltip: Inmensa espada hecha de otras también poderosas
+		DisplayName: Filo Unión
+	}
+
+	ThreadEnsemble: {
+		Tooltip: Gran yoyó hecho de otros más, tiene las cuerdas más variadas
+		DisplayName: Conjunto de Cuerdas
+	}
+
+	RainbowBlaster: {
+		Tooltip: Cañón potente hecho de otros lanzadores. Dispara varios cohetes a la vez
+		DisplayName: Bazuca Arcoíris
+	}
+
+	FireworksParty: {
+		Tooltip: Compuesta metralleta hecha de varias otras. Dispara un montón de balas a la vez
+		DisplayName: Festival Pirotécnico
+	}
+
+	CompositeBow: {
+		Tooltip: Arco poderoso hecho de varios otros. Dispara varias flechas a la vez
+		DisplayName: Arco Compuesto
+	}
+
+	LucidClarity: {
+		Tooltip: Baluarte del estado mental de los mejores magos. Sus proyectiles ignoran bloques, persiguen y estallan
+		DisplayName: Claridad Lúcida
+	}
+
+	PrismCodex: {
+		Tooltip: Biblia de tomos mágicos. Tiene la mayor tasa crítica de todas las armas de Ensueño
+		DisplayName: Códice Prisma
+	}
+
+	CompositeWings: {
+		DisplayName: Alas Compuestas
+		Tooltip:
+			'''
+			Unión de alas de Ensueño que ofrece la forma más extrema de vuelo, solo posible de controlar por los más precisos.
+			Permiten vuelo infinito y caída lenta.
+			{0} de aceleración al volar. {1} multiplicador de aceleración en el aire.
+			Aumentan el máximo de Ensueño en {2}. Aumentan la regeneración de Ensueño en {3}.
+			Y la gravedad al caer en {4} veces. Aumentan la desaceleración al correr en {5},
+			luego la multiplican por {6} veces. Multiplican la aceleración al correr por {7} veces.
+			'''
+	}
+
+	HowitzerCluster: {
+		DisplayName: Obuses en Racimo
+		Tooltip:
+			'''
+			Cetro invocador hechos de muchos otros en sinergia, invoca extrañas torretas que tirotean cualquier enemigo a la vista. 
+			Proyectiles persiguen, ignoran bloques y explotan
+			'''
+	}
+
+	FaeChimera: {
+		DisplayName: Quimera Feérica
+		Tooltip:
+			'''
+			Invoca al hada de poder superior a casi cualquier cosa que el Mundo Onírico ha podido presentar. 
+			Las hadas suelen combinarse a un ser superior, esta es la unión de todas las del Mundo Onírico junto con los reinos de pesadilla.
+			'''
+	}
+
+	Serpentine: {
+		DisplayName: Serpentina
+		Tooltip:
+			'''
+			Látigo capaz de domar la mayoría de criaturas, ya que tiene todos los látigos pacificadores en su haber
+			{0}% daño por marca en los enemigos golpeados
+			{$CommonItemTooltip.Whips}
+			Mantener pulsado para mayor alcance
+			Ignora bloques y fotogramas de tiempo immune
+			'''
+	}
+
+	SynthesisLance: {
+		DisplayName: Síntesis
+		Tooltip:
+			'''
+			Pilar poderosísimo hecho a partir de todas las jabalinas de Ensueño. 
+			Ignora bloques y estalla al impacto
+			'''
+	}
+
+	ClaritySeal: {
+		DisplayName: Sello de Claridad
+		Tooltip: Multiplica la velocidad de movimiento por {0} y aumenta la regeneración de vida en {1}. Ideal para movimiento preciso
+	}
+
+	TechnicianSeal: {
+		DisplayName: Sello del Experto
+		Tooltip: Multiplica la tasa de ataque de toda arma por {0} y multiplica sus daños en {1}. Ideal contra caídas de rendimiento
+	}
+
+	LucidSigil: {
+		DisplayName: Insignia Lúcida
+		Tooltip:
+			'''
+			Multiplica la velocidad de movimiento por {0} y aumenta la regeneración de vida en {1}
+			Multiplica la aceleración por {2} para compensar la reducción de velocidad
+			Ideal cuando la velocidad es demasiada
+			'''
+	}
+
+	AnalystSigil: {
+		DisplayName: Emblema del Analista
+		Tooltip: Multiplica la tasa de ataque de toda arma por {0} y multiplica sus daños en {1}. Ideal evitando caídas de rendimiento
+	}
+
+	CompositeRocket: {
+		Tooltip:
+			'''
+			Múltiples cohetes combinados sobre la base arquetípica del misil
+			Siempre asesta crítico e ignora bloques. Masivo radio de explosión
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			No se consume
+			'''
+		DisplayName: Ojiva Compuesta
+	}
+
+	CompositeGel: {
+		Tooltip:
+			'''
+			Muy eficiente y potente combustible que saca lo mejor de las geles anteriores sobre la base archigel
+			Ignora bloques y siempre asesta crítico. Causa todas las quemaduras de sus componentes
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			No se consume
+			'''
+		DisplayName: Gel Compuesta
+	}
+
+	CompositeBullet: {
+		Tooltip:
+			'''
+			Proyectil compuesto hecho de las esferas anteriores sobre la base de la esfera arquetípica
+			Siempre asesta crítico e ignora bloques
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			No se consume
+			'''
+		DisplayName: Bala Compuesta
+	}
+
+	CompositeArrow: {
+		Tooltip:
+			'''
+			Pilar combinado de lo mejor de las flechas anteriores junto con el pilar arquetípico
+			Ignora bloques y siempre asesta crítico
+			Daño base: {0}
+			Tasa crítica base: {1}%
+			No se consume
+			'''
+		DisplayName: Saeta Compuesta
+	}
+
+	SpringFlare: {
+		DisplayName: Fogonazo Primaveral
+		Tooltip: Lanzallamas hecho con ingredientes naturales, 100% biodegradable
+	}
+
+	LightIgnite: {
+		DisplayName: Linterna Ardiente
+		Tooltip: Linterna y peligro de incendios
+	}
+
+	EasternTorch: {
+		DisplayName: Antorcha Oriental
+		Tooltip: Lamas avivadas por el poder del Este: Fuego, Bomba, Nuclear y Plasma
+	}
+
+	HandheldFireplace: {
+		DisplayName: Fogata de Mano
+		Tooltip: Capaz de iluminar una habitación entera, cómodo a la vista
+	}
+
+	NightmareScorcher: {
+		DisplayName: Abrasadora de Pesadilla
+		Tooltip: Una de las pocas cosas capaces de iluminar una porción de los reinos de pesadillas más oscuros. Dos humeros
+	}
+
+	StarWarmth: {
+		DisplayName: Calidez Estelar
+		Tooltip: Llama primordial que se asemeja al núcleo de una estrella, de un calor aun más inmenso. Cuatro humeros
+	}
+
+	FusionFurnace: {
+		DisplayName: Fragua Fusión
+		Tooltip: Combinar todos los lanzallamas anteriores sirve de un gran horno. Cinco humeros
+	}
+
+	WeavedHook: {
+		DisplayName: Garfio Tejedestinos
+		Tooltip:
+			'''
+			Obra magna de gancho. Entretejido de garfios con velocidad cegadora.
+			Teletransporta a la ubicación del gancho
+			Obstáculos en medio serán ignorados
+			Ignora enemigos que toquen el gancho
+			Mantiene el ímpetu al teletransportarse
+			'''
 	}
 }
 
 Prefixes: {
-	Electric: {
-		// DisplayName: Electric
-		// AdditionalTooltip: Overloaded
+	Electric.DisplayName: (Conducto)
+	Earthen.DisplayName: (Gran)
+	Cold.DisplayName: (Filtro)
+	Fiery.DisplayName: (Feroz)
+	Cardinal.DisplayName: (Cardinal)
+	OneiricMetal.DisplayName: (Titán)
+	OneiricFreeze.DisplayName: (Grácil)
+	OneiricFlame.DisplayName: (Fulminante)
+	OneiricCharge.DisplayName: (Sutil)
+	OneiricCardinal.DisplayName: (Modelo)
+	Mystic.DisplayName: (Enigma)
+	Lively.DisplayName: (Vivaz)
+
+	Aural: {
+		DisplayName: (Aural)
+		// Damage2: Mods.UnboundReverie.Prefixes.Aural.Damage2
 	}
 
-	Earthen: {
-		// DisplayName: Earthen
-		// AdditionalTooltip: Heavier
+	Windy.DisplayName: (Ventoso)
+	Radiant.DisplayName: (Radiante)
+
+	Capital: {
+		DisplayName: (Versátil)
+		// Damage2: Mods.UnboundReverie.Prefixes.Capital.Damage2
 	}
 
-	Cold: {
-		// DisplayName: Cold
-		// AdditionalTooltip: Huge
+	OneiricWinds.DisplayName: (Pluma)
+	OneiricRadiance.DisplayName: (Bastión)
+	OneiricMystic.DisplayName: (Sagaz)
+
+	OneiricAura: {
+		DisplayName: (Peligro)
+		// Damage2: Mods.UnboundReverie.Prefixes.OneiricAura.Damage2
 	}
 
-	Fiery: {
-		// DisplayName: Fiery
-		// AdditionalTooltip: Flashing
+	OneiricBio.DisplayName: (Foliar)
+
+	OneiricCapital: {
+		DisplayName: (Prisma)
+		// Damage2: Mods.UnboundReverie.Prefixes.OneiricCapital.Damage2
 	}
 
-	Cardinal: {
-		// DisplayName: Cardinal
-		// AdditionalTooltip: Ascended
-	}
-
-	//Derived Prefixes
-	OneiricMetal: {
-		// DisplayName: Titanic
-		// AdditionalTooltip: Vastly heavier
-	}
-
-	OneiricFreeze: {
-		// DisplayName: Expanded
-		// AdditionalTooltip: Vastly greater
-	}
-
-	OneiricFlame: {
-		// DisplayName: Phasing
-		// AdditionalTooltip: Vastly faster
-	}
-
-	OneiricCharge: {
-		// DisplayName: Tactical
-		// AdditionalTooltip: Vastly charged
-	}
-
-	OneiricCardinal: {
-		// DisplayName: Paragon
-		// AdditionalTooltip: Transcended
-	}
-
-	// PowerTooltip: "{0:+0;-#} Power"
+	Pierce: "{0:+0;-#} penetración de armadura"
+	Damage2: "{0:+0;-#}% daño"
+	Critical: "{0:+0;-#}% crítico"
+	Speed: "{0:+0;-#}% velocidad de ataque"
+	Defense: "{0:+0;-#} defensa"
+	Move: "{0:+0;-#}% velocidad de movimiento"
 }
 
-// UI.Reverie: Reverie: {0} / {1}
-// DamageClasses.ReverieDamageClass.DisplayName: reverie damage
+UI.Reverie: Ensueño: {0} / {1}
+DamageClasses.ReverieDamageClass.DisplayName: daño por ensueño
 
 Projectiles: {
 	// AuraHookProjectile.DisplayName: Aura Hook Projectile
@@ -1466,148 +1956,383 @@ Projectiles: {
 	// IceBreakerProjectile.DisplayName: Ice Breaker Projectile
 	// DarkCleaverProjectile.DisplayName: Dark Cleaver Projectile
 	// BurstBladeProjectile.DisplayName: Burst Blade Projectile
+	// AuraMissile.DisplayName: Aura Missile
+	// DemolitionNuke.DisplayName: Demolition Nuke
+	// EasternBolt.DisplayName: Eastern Bolt
+	// DreamShot.DisplayName: Dream Shot
+	// NightmareRetaliation.DisplayName: Nightmare Retaliation
+	// LucidSymbol.DisplayName: Lucid Symbol
+	// EasternGelProjectile.DisplayName: Eastern Gel Projectile
+	// ArchGelProjectile.DisplayName: Arch Gel Projectile
+	// NightmareGelProjectile.DisplayName: Nightmare Gel Projectile
+	// OneiricGelProjectile.DisplayName: Oneiric Gel Projectile
+	// WesternLanceProjectile.DisplayName: Western Lance Projectile
+	// NukeHalbertProjectile.DisplayName: Nuke Halbert Projectile
+	// MeteorLanceProjectile.DisplayName: Meteor Lance Projectile
+	// AuraPikeProjectile.DisplayName: Aura Pike Projectile
+	// DreamPoonProjectile.DisplayName: Dream Poon Projectile
+	// NightHopeBastionProjectile.DisplayName: Night Hope Bastion Projectile
+	// ArchPillarProjectile.DisplayName: Arch Pillar Projectile
+	// ThreadEnsembleProjectile.DisplayName: Thread Ensemble Projectile
+	// UnionSlicerProjectile.DisplayName: Union Slicer Projectile
+	// PrismCodexProjectile.DisplayName: Prism Codex Projectile
+	// FirstPulseProjectile.DisplayName: First Pulse Projectile
+	// BreakerTomeProjectile.DisplayName: Breaker Tome Projectile
+	// VividSprite.DisplayName: Vivid Sprite
+	// HowitzerRounded.DisplayName: Howitzer Rounded
+	// FaeChimeraMinion.DisplayName: Fae Chimera Minion
+	// NukeHalberdProjectile.DisplayName: Nuke Halberd Projectile
+	// SynthesisLanceProjectile.DisplayName: Synthesis Lance Projectile
+	// LucidSprite.DisplayName: Lucid Sprite
+	// SerpentineProjectile.DisplayName: Serpentine Projectile
+	// CompositeRocketProjectile.DisplayName: Composite Rocket Projectile
+	// CompositeGelProjectile.DisplayName: Composite Gel Projectile
+	// CompositeBulletProjectile.DisplayName: Composite Bullet Projectile
+	// CompositeArrowProjectile.DisplayName: Composite Arrow Projectile
+	// WeavedHookProjectile.DisplayName: Weaved Hook Projectile
 }
 
 Keybinds: {
-	// ShowHitbox.DisplayName: Show Reduced Hitbox
-	// ParryHit.DisplayName: Parry Hit
-	// EnhancePick.DisplayName: Apply Mining Radius
+	ShowHitbox.DisplayName: Señalar Punto de Impacto
+	ParryHit.DisplayName: Bloqueo
+	EnhancePick.DisplayName: Activar Pico Mejorado
 }
 
 Buffs: {
 	//Tag damage debuffs
 	AuraTag: {
-		// DisplayName: Aura Tag
-		// Description: This enemy has its aura wailed
+		DisplayName: Marca Aural
+		Description: Marcado en el aura
 	}
 
 	AuraTagDamage: {
-		// DisplayName: Aura Tag Damage
-		// Description: This enemy has its aura vulnerable
+		DisplayName: Daño por Marca Aural
+		Description: Aura vulnerable
 	}
 
 	PlasmaTagDamage: {
-		// Description: Atoms sporadically desisting
-		// DisplayName: Plasma Tag Damage
+		Description: Átomos volando
+		DisplayName: Daño por Marca de Plasma
 	}
 
 	PlasmaTag: {
-		// Description: Atoms warped
-		// DisplayName: Plasma Tag
+		Description: Átomos en caos
+		DisplayName: Marca de Plasma
 	}
 
 	FantasyTagDamage: {
-		// Description: Existence fading
-		// DisplayName: Fantasy Tag Damage
+		Description: Realidad evanescente
+		DisplayName: Daño por Marca de Fantasía
 	}
 
 	FantasyTag: {
-		// Description: Existence marked
-		// DisplayName: Fantasy Tag
+		Description: Realidad ilusoria
+		DisplayName: Marca de Fantasía
 	}
 
 	PsychoDreamTagDamage: {
-		// Description: Mind distorted from the Dreamworld
-		// DisplayName: Psycho Dream Tag Damage
+		Description: Mente cuarteada desde el Mundo Onírico
+		DisplayName: Daño por Marca Psiconírica
 	}
 
 	PsychoDreamTag: {
-		// Description: Mind marked from the Dreamworld
-		// DisplayName: Psycho Dream Tag
+		Description: Mente señalada desde el Mundo Onírico
+		DisplayName: Marca Psiconírica
 	}
 
 	CursedTag: {
-		// DisplayName: Cursed Tag
-		// Description: Marked for doom
+		DisplayName: Marca Maldita
+		Description: Marcado por condena
 	}
 
 	CursedTagDamage: {
-		// DisplayName: Cursed Tag Damage
-		// Description: Doomed to death
+		DisplayName: Daño por Marca Maldita
+		Description: Condenado a muerte
 	}
 
 	ArchTag: {
-		// DisplayName: Archtag
-		// Description: Marked from inside
+		DisplayName: Archimarca
+		Description: Marcado desde dentro
 	}
 
 	ArchTagDamage: {
-		// DisplayName: Archtag Damage
-		// Description: Insides open to be exploited
+		DisplayName: Daño por Archimarca
+		Description: Adentros marcados al fuego
 	}
 
 	//Minion Buffs
 	AuraWispBuff: {
-		// DisplayName: Aura Manifestation
-		// Description: This abstract lifeform is tuned for action
+		DisplayName: Voluta Aural
+		Description: Forma de vida abstracta enfocada a la acción
 	}
 
 	ThunderSpiritBuff: {
-		// DisplayName: Thunder Spirit
-		// Description: A formation seeking energy spots to collapse in
+		DisplayName: Espíritu Trueno
+		Description: Formación buscando donde colapsar su energía
 	}
 
 	EasternFaeBuff: {
-		// DisplayName: Eastern Fairy
-		// Description: These fairies strike with nuclear energy
+		DisplayName: Hada Oriental
+		Description: Hadas que canalizan la magia cardinal del Este, no solo nuclear
 	}
 
 	OneiricWindWispBuff: {
-		// DisplayName: Tempest Wisp
-		// Description: These wisps are on a tailwind
+		DisplayName: Espíritu Tempestuoso
+		Description: Voluta onírica surcando vendavales
 	}
 
 	NightmareFaeBuff: {
-		// DisplayName: Nightmare Fairy
-		// Description: These fairies roam bloodthirsty
+		DisplayName: Hada de Pesadilla
+		Description: Estas hadas están sedientas de sangre
 	}
 
 	LucidSpiritBuff: {
-		// DisplayName: Lucid Spirit
-		// Description: Spirit showing the power of lucid dreaming
+		DisplayName: Espectro Lúcido
+		Description: Forma de vida hecha de la máxima forma base de magia onírica
 	}
 
+	// Potion Buffs
 	MellowAuraBuff: {
-		// Description: Protection from the legendary honey
-		// DisplayName: Mellow Aura
+		Description:
+			'''
+			Protección del dulce legendario. 
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Aumenta el daño bloqueado por la defensa en {2}%
+			'''
+		DisplayName: Aura Melaza
 	}
 
 	OneiricPsychicBuff: {
-		// Description: Mind, soul and body armored with oneiric magic
-		// DisplayName: Psychic Barrier
+		Description:
+			'''
+			Coraza psíquica para la mente, cuerpo y alma.
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Aumenta el daño bloqueado por la defensa en {2} veces
+			'''
+		DisplayName: Psicobarrera Onírica
 	}
 
 	ArchRegenBuff: {
-		// Description: From bottom to top, lifeforce pressing on
-		// DisplayName: Archetypal Survival
+		Description:
+			'''
+			Fuerza vital primordial que cubre de arriba abajo.
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Aumenta el daño bloqueado por la defensa en {2} veces
+			'''
+		DisplayName: Pervivir Arquetípico
 	}
 
 	AuraLeapingStickBuff: {
-		// Description: Mods.UnboundReverie.Buffs.AuraLeapingStickBuff.Description
-		// DisplayName: Aura Leaping Stick Buff
+		Description: (Desuso) Vehículo veloz que salta y anula el daño por caída
+		DisplayName: Vaina Aural Saltarina
 	}
 
 	WesternPogoStickBuff: {
-		// DisplayName: Western Pogo Stick Buff
-		// Description: Mods.UnboundReverie.Buffs.WesternPogoStickBuff.Description
+		DisplayName: Ariete Móvil Occidental
+		Description: Más rápido que un ariete y con mayor movimiento vertical. Anula daños por caída
+	}
+
+	AuraSentryBuff: {
+		DisplayName: Torreta Aural
+		Description: Forjado con Aura desde restos de guerra, amenaza hasta el Inframundo
+	}
+
+	OrbitalWreckerBuff: {
+		DisplayName: Órbita Demoledora
+		Description: Danza cíclica de pura demolición que protege al portador
+	}
+
+	EasternGuardBuff: {
+		Description: Torretas de magias Orientales que giran, giran, giran...
+		DisplayName: Guardia Oriental
+	}
+
+	DreamProtectorBuff: {
+		Description: Te protege de todo a simple vista
+		DisplayName: Protector Onírico
+	}
+
+	NightmareTurretBuff: {
+		Description: Torretas que terminan o inician el caos
+		DisplayName: Torreta de Pesadilla
+	}
+
+	LucidHopeBuff: {
+		DisplayName: Esperanza Lúcida
+		Description: Patrulla hecha del grado de magia onírica más potente, el lúcida
+	}
+
+	AuraWail: {
+		Description: Ralentizado por el Aura
+		DisplayName: Contraviento Aural
+	}
+
+	AuraStagger: {
+		Description: Debilidad por el Aura
+		DisplayName: Tambaleo Aural
+	}
+
+	AuraCharring: {
+		Description: Herido por el Aura
+		DisplayName: Ardor Aural
+	}
+
+	EasternBlazes: {
+		DisplayName: Abrasamiento Oriental
+		Description: Ardiendo en explosiones, radiación y plasma
+	}
+
+	EasternWarp: {
+		Description: Debilitado por magia Oriental
+		DisplayName: Flujo Oriental
+	}
+
+	EasternRadiance: {
+		Description: Herido por magia Oriental
+		DisplayName: Fogonazo Oriental
+	}
+
+	EasternOutshine: {
+		Description: Ralentizado por magia Oriental
+		DisplayName: Luz Oriental
+	}
+
+	OneiricCrush: {
+		Description: Debilitado por magia onírica
+		DisplayName: Crepitar Onírico
+	}
+
+	FulminousDream: {
+		Description: Herido por ráfagas
+		DisplayName: Fulminación Onírica
+	}
+
+	FleetingDream: {
+		Description: Fragmentado entre sueños y realidad, pierde velocidad
+		DisplayName: Sueño Evanescente
+	}
+
+	DreamBlaze: {
+		DisplayName: Llamarada Onírica
+		Description: Llamas etéreas abrasan a esta unidad
+	}
+
+	ChaosFlames: {
+		DisplayName: Flama del Caos
+		Description: Abrasamiento inimaginable fuera de las pesadillas
+	}
+
+	EerieHex: {
+		DisplayName: Embrujo Tétrico
+		Description: Anula la Defensa y reduce la velocidad
+	}
+
+	NightmareAssimilation: {
+		DisplayName: Asimilación a Pesadillas
+		Description: Reduce en gran medida el poder de esta unidad
+	}
+
+	NightmareBane: {
+		DisplayName: Azote de Pesadilla
+		Description: Esta unidad recibe daños masivos vía pesadillas
+	}
+
+	ArchWarmth: {
+		Description: Esta unidad experimenta calor de naturaleza primordial
+		DisplayName: Archiardor
+	}
+
+	ArchWait: {
+		Description: Esta unidad está en espera, aunque no debería
+		DisplayName: Archiespera
+	}
+
+	ArchLight: {
+		Description: Luz invisible fulmina a esta unidad
+		DisplayName: Archiluz
+	}
+
+	ArchCalm: {
+		Description: Una gran calma asola a esta unidad
+		DisplayName: Archicalma
+	}
+
+	HowitzerClusterBuff: {
+		DisplayName: Conjunto Obús
+		Description: Torreta en cúmulo armada para acción explosiva
+	}
+
+	FaeChimeraBuff: {
+		DisplayName: Quimera Feérica
+		Description: Hada quimera aterradora obstinada a protegerte
+	}
+
+	SerpentineTagDamage: {
+		Description: Vetado al festín de bestias
+		DisplayName: Daño por Marca Serpentina
+	}
+
+	SerpentineTag: {
+		Description: Marcado para un festín
+		DisplayName: Marca Serpentina
+	}
+
+	FusionSmelting: {
+		Description: Esta unidad se funde en el aire
+		DisplayName: Abrasamiento de Fusión
+	}
+
+	CompoundBolting: {
+		Description: Esta unidad se descarga en el aire
+		DisplayName: Corriente Compuesta
 	}
 }
+
+AuraGlobalBuff.RemainingTime: "[AuraGlobalBuff] Tiempo restante: {0}"
 
 Configs: {
 	ServerSideSettings: {
-		// DisplayName: Server Side Settings
-		// Headers.Toggles: Toggles Header
+		DisplayName: Lado del servidor
+		Headers.Toggles: Opciones
 
 		MiningEnhanceToggle: {
-			// Label: Mining Enhance Toggle
-			// Tooltip: When a block is destroyed, its adjacent blocks will be destroyed too (depends on the held pickaxe's "Tier Radius")
+			Label: Mejora Minera
+			Tooltip: Cuando se pique un bloque con Ensueño, sus adyacentes también serán minados (la cantidad dependerá del "radio de nivel n")
 		}
 
 		ForceInfinitePenetration: {
-			// Label: Force Infinite Pierce
-			// Tooltip: When enabled, all projectiles will have infinite penetration
+			Label: Perforación Infinita
+			Tooltip: Al estar activo todos los proyectiles penetrarán de forma indefinida
+		}
+
+		AlternateParryMode: {
+			Tooltip: Cambia el Oniriobloqueo a su estilo rápido: la duración y la recarga se reducen a pocos fotogramas, también escala sus mejoras en accesorios.
+			Label: Modo de Bloqueo Alterno
+		}
+
+		SpeedUpProjectiles: {
+			Label: Proyectiles Rápidos
+			Tooltip: Triplica la velocidad de todos los proyectiles lentos. Los rápidos solo se aceleran un poco tras un punto de referencia
+		}
+
+		ApplyBaseHitCooldown: {
+			Label: Tiempo Immune Local
+			Tooltip: Fija la recarga de golpe a todo proyectil perforante a 45 fotogramas, solo si no son menos. Permite que distintos pueden golpear sin interferirse
+		}
+
+		KickstartNewPlayer: {
+			Label: Aventón Inicial
+			Tooltip: Ofrece objetos útiles a jugadores recién creados. Aceleran la fase pre-jefe
+		}
+
+		BoundGrazeMode: {
+			Label: Modo de Roce Limitado
+			Tooltip: Desactiva todo beneficio permanente obtenido al rozar proyectiles. Los hitos solo servirán para celebrar los roces contados
 		}
 	}
 }
 
-// AuraGlobalBuff.RemainingTime: "[AuraGlobalBuff] Remaining time: {0}"
+NPCs.SimpleAuraSlime.DisplayName: Babosa Aérea Aural

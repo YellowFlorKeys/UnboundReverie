@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -34,24 +35,69 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
         {
             Projectile.width = 16;
             Projectile.height = 16;
-            Projectile.scale = 2f;
+            Projectile.scale = 0.75f;
             Projectile.friendly = true;
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Projectile.penetrate = 1;
             Projectile.timeLeft = 720;
-            Projectile.light = 0.7f; // How much light emit around the projectile
+            Projectile.light = 0.9f; // How much light emit around the projectile
             Projectile.ignoreWater = true; // Does the projectile's speed be influenced by water?
             
-            Projectile.extraUpdates = 3;
+            Projectile.extraUpdates = 2;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
             Projectile.localNPCHitCooldown = 6; // Tiempo de enfriamiento de daño en NPC individualmente
         }
 
         // Custom AI
+
+        public void FadeInAndOut(int cycleLength, int spawnFadeTicks = 30)
+        {
+            // Parámetros ajustables
+            int minAlpha = 10;   // más visible (menor = más opaco)
+            int maxAlpha = 250;  // más transparente (mayor = más invisible)
+
+            // extraUpdates: si >0, AI() se llama extraUpdates+1 veces por tick.
+            float updatesPerTick = Projectile.extraUpdates + 1;
+
+            // Inicialización: usamos localAI[0] como contador de llamadas a AI
+            if (Projectile.localAI[0] == 0f)
+                Projectile.localAI[0] = 1f; // marca que arrancó (no 0 para distinguir)
+
+            // Incrementamos contador (lo convertiremos a "ticks" reales abajo)
+            Projectile.localAI[0] += 1f;
+
+            // Convertimos el contador de llamadas a "ticks reales"
+            float ticksSinceSpawn = Projectile.localAI[0] / updatesPerTick;
+
+            // --- Fase inicial (única): spawn fade-in ---
+            if (ticksSinceSpawn <= spawnFadeTicks)
+            {
+                float t = ticksSinceSpawn / spawnFadeTicks; // 0..1
+                                                            // Desde invisible (255) hasta minAlpha en spawnFadeTicks ticks
+                Projectile.alpha = (int)MathHelper.Lerp(255f, (float)minAlpha, t);
+                return;
+            }
+
+            // --- Ciclo indefinido ---
+            float ticksIntoCycle = (ticksSinceSpawn - spawnFadeTicks) % cycleLength;
+            float cyclePos = ticksIntoCycle / cycleLength; // 0..1 over cycle
+
+            // Triangle wave: 0 -> 1 -> 0 across cycle
+            float tri;
+            if (cyclePos <= 0.5f)
+                tri = cyclePos * 2f;        // 0 -> 1
+            else
+                tri = (1f - cyclePos) * 2f; // 1 -> 0
+
+            // Mapeamos tri (0..1..0) a alpha (maxAlpha .. minAlpha .. maxAlpha)
+            // Queremos que tri = 1 => alpha = minAlpha (más visible)
+            Projectile.alpha = (int)MathHelper.Lerp(maxAlpha, minAlpha, tri);
+        }
         public override void AI()
         {
             float maxDetectRadius = 630f; // The maximum radius at which a projectile can detect a target
+            FadeInAndOut(30);
 
             // A short delay to homing behavior after being fired
             if (DelayTimer < 2)
@@ -116,17 +162,17 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             return closestNPC;
         }
 
-        public bool IsValidTarget(NPC target)
+        public static bool IsValidTarget(NPC target)
         {
             // This method checks that the NPC is:
             // 1. active (alive)
             // 2. chaseable (e.g. not a cultist archer)
-            // 3. max life bigger than 5 (e.g. not a critter)
+            // 3. max life bigger than 9 (e.g. not a modded critter)
             // 4. can take damage (e.g. moonlord core after all it's parts are downed)
             // 5. hostile (!friendly)
             // 6. not immortal (e.g. not a target dummy)
-            // 7. doesn't have solid tiles blocking a line of sight between the projectile and NPC
-            return target.CanBeChasedBy();
+
+            return target.CanBeChasedBy() && (target.damage > 0 || target.lifeMax > 9);
         }
 
         public override bool PreDraw(ref Color lightColor)// projects the afterimage
@@ -148,7 +194,7 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             {
                 Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, ModContent.DustType<Sparkle>(), Projectile.oldVelocity.X * 0.8f, Projectile.oldVelocity.Y * 0.8f, 75, new Color(255, 0, 255), 1.3f);
             }
-            SoundEngine.PlaySound(SoundID.Item25, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item26, Projectile.position);
         }
     }
 }

@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.MidGame
@@ -10,20 +10,20 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
     public class ClusterBarrage : ReverieItem
     {
-        public override long ReverieCost => 27500;
+        public override long ReverieCost => 24300; //97200
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ProjectileID.CrystalPulse, 47, 14, 16);
+            Item.DefaultToStaff(ProjectileID.CrystalPulse, 36f, 15, 30);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item9;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
-            // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(92, 12, 88);
+            // This weapon has a crit % which is added to the players default crit chance of 4%
+            Item.SetWeaponValues(75, 12f, 180);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Lime7, 90000);
         }

@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class HolySmite : ReverieItem
     {
-        public override long ReverieCost => 29000;
+        public override long ReverieCost => 51000; // 170000 per s
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<HolyStar>(), 4, 18, 20);
+            Item.DefaultToStaff(ModContent.ProjectileType<HolyStar>(), 3.5f, 18, 40);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 1f;
             Item.width = 16;
@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(96, 10, 94);
+            Item.SetWeaponValues(77, 11, 209);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Lime7, 90000);

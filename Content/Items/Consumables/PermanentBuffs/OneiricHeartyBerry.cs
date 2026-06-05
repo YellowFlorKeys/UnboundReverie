@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Consumables.PermanentBuffs
 	internal class OneiricHeartyBerry : ModItem
 	{
 		public static readonly int MaxOneiricHeartyBerries = 20;
-		public static readonly int LifePerFruit = 40;
+		public static readonly int LifePerFruit = 50;
 
 		public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LifePerFruit, MaxOneiricHeartyBerries);
 

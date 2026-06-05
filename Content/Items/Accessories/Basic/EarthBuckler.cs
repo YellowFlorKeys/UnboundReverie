@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Localization;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Accessories.Basic
@@ -24,13 +25,20 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float pickRateDown = 20f;
+        public static readonly float runSlowdownUp = 30f;
+        public static readonly float enduranceUp = 5f;
+        public static readonly int lifeMaxUp = 50;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(pickRateDown, runSlowdownUp, enduranceUp, lifeMaxUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.pickSpeed -= 0.20f;
-            player.runSlowdown += 0.3f;
+            player.pickSpeed -= pickRateDown/100f;
+            player.runSlowdown += runSlowdownUp/100f;
 
-            player.endurance += 0.05f;
-            player.statLifeMax2 += 50;
+            player.endurance += enduranceUp/100f;
+            player.statLifeMax2 += lifeMaxUp;
         }
         public override void AddRecipes()
         {

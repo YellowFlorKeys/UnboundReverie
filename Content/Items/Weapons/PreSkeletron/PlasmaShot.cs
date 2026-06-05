@@ -1,18 +1,15 @@
-﻿using UnboundReverie.Content.Projectiles;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 
 namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 {
 	public class PlasmaShot : ReverieItem
 	{
-		public override long ReverieCost => 750;
+		public override long ReverieCost => 1200; //9000
 		public override void SetDefaults()
 		{
 			// Modders can use Item.DefaultToRangedWeapon to quickly set many common properties, such as: useTime, useAnimation, useStyle, autoReuse, DamageType, shoot, shootSpeed, useAmmo, and noMelee. These are all shown individually here for teaching purposes.
@@ -44,9 +41,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.damage = 20; // Sets the item's damage. Note that projectiles shot by this weapon will use its and the used ammunition's damage added together.
-			Item.crit = 11;
-			Item.knockBack = 2f; // Sets the item's knockback. Note that projectiles shot by this weapon will use its and the used ammunition's knockback added together.
+			Item.SetWeaponValues(16, 1, 24); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 			Item.noMelee = true; // So the item's animation doesn't do damage.
 
 			// Gun Properties

@@ -11,10 +11,18 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
     [AutoloadEquip(EquipType.Legs)]
     public class DreamLeggings : ModItem
     {
-        public static readonly int MoveSpeedBonus = 18;
+        public static readonly float moveSpeedMulti = 1.8f;
+        public static readonly float runAccelerationUp = 4f;
+        public static readonly float runSlowdownUp = 4f;
+        public static readonly int maxReverieUp = 200000;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeedBonus);
+        public static readonly object[] TooltipValues =
+            {
+            moveSpeedMulti, runAccelerationUp,
+            runSlowdownUp, maxReverieUp
+        };
 
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
         public override void SetDefaults()
         {
             Item.width = 18; // Width of the item
@@ -27,10 +35,9 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
 
         public override void UpdateEquip(Player player)
         {
-            player.moveSpeed += MoveSpeedBonus / 100f; // Increase the movement speed of the player
-            player.runSlowdown += 0.8f;
+            player.moveSpeed += moveSpeedMulti; // Increase the movement speed of the player
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.MaxReverie2 += 70000;
+            modPlayer.MaxReverie2 += maxReverieUp;
 
             //Immunity to slowing debuffs
             player.buffImmune[BuffID.Slow] = true;
@@ -46,6 +53,11 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
             player.buffImmune[BuffID.Webbed] = true;
             player.buffImmune[BuffID.Slimed] = true;
             player.buffImmune[BuffID.VortexDebuff] = true;
+        }
+        public static void PostUpdateRunSpeeds(Player player)
+        {
+            player.runSlowdown += runSlowdownUp;
+            player.runAcceleration += runAccelerationUp;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

@@ -32,13 +32,14 @@ namespace UnboundReverie.Content.Projectiles.Whips
             Projectile.tileCollide = false;
             Projectile.ownerHitCheck = true; // This prevents the projectile from hitting through solid tiles.
 
-            Projectile.extraUpdates = 3;
+            Projectile.extraUpdates = 1;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 4;
+            Projectile.localNPCHitCooldown = 2;
+            Projectile.scale = 1.9f;
 
-            Projectile.WhipSettings.Segments = 40;
-            Projectile.WhipSettings.RangeMultiplier = 4.6f;
-            Projectile.light = 1f;
+            Projectile.WhipSettings.Segments = 270;
+            Projectile.WhipSettings.RangeMultiplier = 5f;
+            Projectile.light = 1.1f;
 
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
         }
@@ -106,7 +107,7 @@ namespace UnboundReverie.Content.Projectiles.Whips
                     dustType = DustID.TintableDustLighted;
 
                 // After choosing a randomized dust and a whip segment to spawn from, dust is spawned.
-                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 100, Color.LightSkyBlue);
+                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 100, default, 2.1f);
                 dust.position = points[pointIndex];
                 dust.fadeIn = 0.3f;
                 Vector2 spinningPoint = points[pointIndex] - points[pointIndex - 1];
@@ -124,18 +125,18 @@ namespace UnboundReverie.Content.Projectiles.Whips
         private bool Charge(Player owner)
         {
             // Unlike other whips, this whip updates four times per frame (Projectile.extraUpdates = 3), so 60 is equal to 0.25 seconds.
-            if (!owner.channel || ChargeTime >= 60)
+            if (!owner.channel || ChargeTime >= 28)
             {
                 return true; // finished charging
             }
 
             ChargeTime++;
 
-            if (ChargeTime % 6 == 0) // more segments per 6 ticks of charge.
+            if (ChargeTime % 4 == 0) // more segments per 6 ticks of charge.
                 Projectile.WhipSettings.Segments+=4;
 
             // Increase range up to 2x for full charge. And damage by 50%
-            Projectile.WhipSettings.RangeMultiplier += 1 / 60f;
+            Projectile.WhipSettings.RangeMultiplier += 1 / 28;
 
             // Reset the animation and item timer while charging.
             owner.itemAnimation = owner.itemAnimationMax;
@@ -146,8 +147,10 @@ namespace UnboundReverie.Content.Projectiles.Whips
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(ModContent.BuffType<FantasyTagDamage>(), 900);
-            target.AddBuff(BuffID.ShadowFlame, 900);
+            target.AddBuff(ModContent.BuffType<FantasyTagDamage>(), 1800);
+            target.AddBuff(BuffID.ShadowFlame, 1500);
+            target.AddBuff(BuffID.OnFire, 1500);
+            target.AddBuff(BuffID.Frostburn, 1500);
             Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;
             Projectile.damage = (int)(Projectile.damage * 0.9f); // Multihit penalty. Decrease the damage the more enemies the whip hits.
         }

@@ -1,16 +1,16 @@
-using Microsoft.Xna.Framework;
+Ôªøusing Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
 {
-    // Resumen: Buff que mantiene vivo el minion ThunderSpirit. Se reinicia la duraciÛn
+    // Resumen: Buff que mantiene vivo el minion ThunderSpirit. Se reinicia la duraci√≥n
     // si el minion existe o se elimina si no.
     public class ThunderSpiritBuff : ModBuff
     {
@@ -25,7 +25,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             int minionType = ModContent.ProjectileType<ThunderSpiritMinion>();
             if (player.ownedProjectileCounts[minionType] > 0)
             {
-                player.buffTime[buffIndex] = 96000; // Reinicia la duraciÛn del buff.
+                player.buffTime[buffIndex] = 96000; // Reinicia la duraci√≥n del buff.
             }
             else
             {
@@ -35,22 +35,22 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
         }
     }
 
-    // Resumen: Arma de invocaciÛn que convoca al minion ThunderSpirit.
+    // Resumen: Arma de invocaci√≥n que convoca al minion ThunderSpirit.
     public class ThunderSpirit : ReverieItem
     {
         public override void SetStaticDefaults()
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true; // Permite apuntar en pantalla completa con gamepad.
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1f; // Ocupa 1 slot de invocaciÛn.
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 2f; // Ocupa 2 ranuras de invocaci√≥n. | Debug: Necesita de CanUseItem() para funcionar correctamente.
         }
 
         public override long ReverieCost => 2250;
 
         public override void SetDefaults()
         {
-            // ConfiguraciÛn b·sica del arma.
-            Item.SetWeaponValues(12, 1, 20);
+            // Configuraci√≥n b√°sica del arma.
+            Item.SetWeaponValues(9, 1, 40);
             Item.mana = 60;
             Item.width = 32;
             Item.height = 32;
@@ -60,11 +60,11 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             Item.SetShopValues(ItemRarityColor.Orange3, 20000);
             Item.UseSound = SoundID.Item44;
 
-            // ConfiguraciÛn para minions.
+            // Configuraci√≥n para minions.
             Item.noMelee = true;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.buffType = ModContent.BuffType<ThunderSpiritBuff>(); // Buff que mantiene vivo el minion.
-            // No se asigna buffTime para evitar mostrar duraciÛn en el tooltip.
+            // No se asigna buffTime para evitar mostrar duraci√≥n en el tooltip.
             Item.shoot = ModContent.ProjectileType<ThunderSpiritMinion>(); // Proyectil que representa al minion.
         }
 
@@ -74,7 +74,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             position = Main.MouseWorld;
         }
 
-        // Invoca el minion aplicando el buff y asignando el daÒo original.
+        // Invoca el minion aplicando el buff y asignando el da√±o original.
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             player.AddBuff(Item.buffType, 2); // Aplica el buff para mantener vivo el minion.
@@ -83,7 +83,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             return false; // Se evita que el juego invoque un proyectil extra.
         }
 
-        // Receta b·sica del arma.
+        // Receta b√°sica del arma.
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
@@ -92,9 +92,17 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             recipe.AddTile(TileID.Anvils);
             recipe.Register();
         }
+
+        public override bool CanUseItem(Player player)
+        {
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<ThunderSpiritMinion>()] >= player.maxMinions / 2)
+                return false; // Consume 2 ranuras de invocaci√≥n, as√≠ que limita a la mitad del m√°ximo permitido.
+
+            return base.CanUseItem(player);
+        }
     }
 
-    // Resumen: LÛgica del minion ThunderSpirit. Persigue enemigos en un rango,
+    // Resumen: L√≥gica del minion ThunderSpirit. Persigue enemigos en un rango,
     // se posiciona cerca del jugador y ataca al hacer contacto.
     public class ThunderSpiritMinion : ModProjectile
     {
@@ -113,8 +121,8 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             Projectile.height = 28;
             Projectile.tileCollide = false; // Permite atravesar tiles.
 
-            // ConfiguraciÛn del minion.
-            Projectile.friendly = true; // Permite daÒo por contacto.
+            // Configuraci√≥n del minion.
+            Projectile.friendly = true; // Permite da√±o por contacto.
             Projectile.minion = true;   // Declara el proyectil como minion.
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Projectile.minionSlots = 1f;
@@ -125,10 +133,10 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             Projectile.localNPCHitCooldown = 30;
         }
 
-        // Permite que el minion interact˙e con elementos (ej. cÈsped o macetas).
+        // Permite que el minion interact√∫e con elementos (ej. c√©sped o macetas).
         public override bool? CanCutTiles() => true;
 
-        // Habilita el daÒo por contacto.
+        // Habilita el da√±o por contacto.
         public override bool MinionContactDamage() => true;
 
         public override void AI()
@@ -156,13 +164,13 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             return true;
         }
 
-        // Calcula la posiciÛn "idle" cerca del jugador y corrige la superposiciÛn con otros minions.
+        // Calcula la posici√≥n "idle" cerca del jugador y corrige la superposici√≥n con otros minions.
         private void GeneralBehavior(Player owner, out Vector2 vectorToIdle, out float idleDistance)
         {
             Vector2 idlePos = owner.Center;
-            idlePos.Y -= 48f; // PosiciÛn: 3 tiles arriba del jugador.
+            idlePos.Y -= 48f; // Posici√≥n: 3 tiles arriba del jugador.
             float offsetX = (10 + Projectile.minionPos * 40) * -owner.direction;
-            idlePos.X += offsetX; // Coloca el minion detr·s del jugador.
+            idlePos.X += offsetX; // Coloca el minion detr√°s del jugador.
 
             vectorToIdle = idlePos - Projectile.Center;
             idleDistance = vectorToIdle.Length();
@@ -175,7 +183,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
                 Projectile.netUpdate = true;
             }
 
-            // Corrige la superposiciÛn con otros minions.
+            // Corrige la superposici√≥n con otros minions.
             const float overlapVelocity = 0.04f;
             foreach (Projectile other in Main.ActiveProjectiles)
             {
@@ -188,7 +196,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             }
         }
 
-        // Busca el NPC objetivo m·s cercano, usando targeting manual o detecciÛn autom·tica.
+        // Busca el NPC objetivo m√°s cercano, usando targeting manual o detecci√≥n autom√°tica.
         private void SearchForTargets(Player owner, out bool foundTarget, out float distanceToTarget, out Vector2 targetCenter)
         {
             distanceToTarget = 1000f;
@@ -208,17 +216,17 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
                 }
             }
 
-            // Si no hay objetivo marcado, busca el NPC m·s cercano.
+            // Si no hay objetivo marcado, busca el NPC m√°s cercano.
             if (!foundTarget)
             {
                 foreach (NPC npc in Main.npc)
                 {
-                    if (npc.CanBeChasedBy())
+                    if (npc.CanBeChasedBy() && (npc.damage > 0 || npc.lifeMax > 9))
                     {
                         float dist = Vector2.Distance(npc.Center, Projectile.Center);
                         bool isCloser = dist < distanceToTarget;
                         bool hasLineOfSight = Collision.CanHitLine(Projectile.position, Projectile.width, Projectile.height, npc.position, npc.width, npc.height);
-                        bool nearWall = dist < 100f; // Permite atacar aunque no haya lÌnea de vista en cortas distancias.
+                        bool nearWall = dist < 100f; // Permite atacar aunque no haya l√≠nea de vista en cortas distancias.
 
                         if (isCloser && (hasLineOfSight || nearWall))
                         {
@@ -230,7 +238,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
                 }
             }
 
-            // Ajusta la propiedad "friendly" seg˙n la existencia de un objetivo.
+            // Ajusta la propiedad "friendly" seg√∫n la existencia de un objetivo.
             Projectile.friendly = foundTarget;
         }
 
@@ -254,7 +262,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
             }
             else
             {
-                // Sin objetivo: regresa a la posiciÛn idle junto al jugador.
+                // Sin objetivo: regresa a la posici√≥n idle junto al jugador.
                 if (idleDistance > 600f)
                 {
                     speed = 21f;
@@ -274,16 +282,16 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
                 }
                 else if (Projectile.velocity == Vector2.Zero)
                 {
-                    // PequeÒo impulso si est· inactivo.
+                    // Peque√±o impulso si est√° inactivo.
                     Projectile.velocity = new Vector2(-0.15f, -0.05f);
                 }
             }
         }
 
-        // Actualiza la animaciÛn, rotaciÛn y luz del minion.
+        // Actualiza la animaci√≥n, rotaci√≥n y luz del minion.
         private void Visuals()
         {
-            Projectile.rotation = Projectile.velocity.X * 0.05f; // InclinaciÛn seg˙n la velocidad.
+            Projectile.rotation = Projectile.velocity.X * 0.05f; // Inclinaci√≥n seg√∫n la velocidad.
 
             const int frameSpeed = 5;
             if (++Projectile.frameCounter >= frameSpeed)

@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Consumables.PermanentBuffs
 	internal class WesternAmbrosia : ModItem
 	{
 		public static readonly int MaxWesternAmbrosias = 20;
-		public static readonly int LifePerFruit = 75;
+		public static readonly int LifePerFruit = 200;
 
 		public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LifePerFruit, MaxWesternAmbrosias);
 

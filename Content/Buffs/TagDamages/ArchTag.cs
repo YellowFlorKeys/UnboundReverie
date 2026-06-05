@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Buffs.TagDamages
 
     public class ArchTagDamage : ModBuff
     {
-        public static readonly int TagDamagePercent = 150;
+        public static readonly int TagDamagePercent = 300;
         public static readonly float TagDamageMultiplier = TagDamagePercent / 100f;
 
         public override void SetStaticDefaults()

@@ -1,8 +1,8 @@
-﻿# This file will automatically update with entries for new content after a build and reload.
+# This file will automatically update with entries for new content after a build and reload.
 CommonItemTooltip: {
 	# It is recommended to make some common tooltips for custom damage classes
 	# You can use them by referencing {$CommonItemTooltip.PercentIncreasedReverieDamage}
-	# Other mods can use them by referencing {UnboundReverie.CommonItemTooltip.PercentIncreasedReverieDamage}
+	# Other mods can use them by referencing {$UnboundReverie.CommonItemTooltip.PercentIncreasedReverieDamage}
 	PercentIncreasedReverieDamage: "{0}% increased Reverie damage"
 	PercentIncreasedReverieCritChance: "{0}% increased Reverie critical strike chance"
 	PercentIncreasedReverieDamageCritChance: "{0}% increased Reverie damage and critical strike chance"
@@ -10,17 +10,18 @@ CommonItemTooltip: {
 	PercentIncreasedReverieArmorPenetration: "{0}% increased Reverie armor penetration"
 	IncreasedReverieRegen: Increases Reverie regen by {0}
 	IncreasesMaxReverieBy: Increases maximum Reverie by {0}
+	IncreasesLifeRegenBy: Increases life regen by {0}
 }
 
 Items: {
 	AuraStick: {
 		DisplayName: Aura Stick
-		Tooltip: Sword of earth infused by your Aura
+		Tooltip: Sword of earth infused by your Aura, your first 'magic type'
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	AuraPotion: {
-		RestoreLifeText: half Max
+		RestoreLifeText: "{0}"
 		DisplayName: Honey Aura Potion
 		Tooltip:
 			'''
@@ -35,11 +36,21 @@ Items: {
 		DisplayName: Aura Spark Ruby
 		Tooltip:
 			'''
-			Your first Aura ascension.
-			Increases overall mobility
-			Increases Reverie based damage by 10%
-			Increases Max Reverie by 1000
-			Increases Reverie regen by 2
+			Your first Aura ascension. Shines with the power of the earth
+			Increases jump speed by {0}
+			Increases run slowdown by {1}
+			Increases move speed by {2} times
+			Decreases pickaxe use cooldown by {3}%
+			Increases life regen by {4}
+			Increases mana regen by {5}
+			Multiplies tile placing speed by {6} times
+			Increases Reverie based damage by {7}%
+			Increases Reverie based attack speed by {8}%
+			Increases Reverie based critical rate by {9}%
+			Increases all weapons attack speed by {10}%
+			Increases Max Reverie by {11}
+			Increases Reverie regen by {12}
+			Gives auto swing to all weapons
 			'''
 	}
 
@@ -49,8 +60,13 @@ Items: {
 			'''
 			Powerful wings infused by Aura.
 			Allows flight and slow fall
-			Increases Max Reverie by 15000
-			Increases Reverie regen by 15
+			{0} seconds of fly time
+			{1} Acceleration when flying
+			{2} Airborne acceleration multiplier
+			Increases Max Reverie by {3}
+			Increases Reverie regen by {4}
+			Amplifies gravity when falling by {5} times
+			Increases run slowdown by {6} for more precise movement
 			'''
 	}
 
@@ -59,9 +75,10 @@ Items: {
 		Tooltip:
 			'''
 			Bracelets brimming with nature power.
-			Increases mobility
-			Increases mana regen
-			Increases Max mana by 50
+			Multiplies fall speed by {0} times
+			Increases move speed by {1}%
+			Increases mana regen by {2}
+			Increases Max mana by {3}
 			'''
 	}
 
@@ -70,9 +87,12 @@ Items: {
 		Tooltip:
 			'''
 			A pedant that exploits unstable lifeforces.
-			Increases jump speed
-			Increases life regen
-			Increases the efficiency of mana and life regen
+			Increases jump height by {0}
+			Increases jump speed by {1}
+			Increases life regen by {2}
+			Increases life regen efficiency by {3}
+			Increases mana regen efficiency by {4}
+			Multiplies natural life regen by {5}%
 			'''
 	}
 
@@ -81,8 +101,10 @@ Items: {
 		Tooltip:
 			'''
 			The shield of novice knights.
-			Increases DR by 5%
-			Increases max life by 50
+			Decreases pickaxe use cooldown by {0}%
+			Increases run slowdown by {1}%
+			Increases damage reduction by {2}%
+			Increases max life by {3}
 			'''
 	}
 
@@ -90,15 +112,28 @@ Items: {
 		DisplayName: Metal Power Aura
 		Tooltip:
 			'''
-			Your second Aura ascension.
-			Increases overall mobility
-			Increases DR by 5%
-			Increases max life by 50
-			Increases Max mana by 50
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 12%
-			Increases Max Reverie by 5000
-			Increases Reverie regen by 12
+			Your second Aura ascension. Refined with metal power
+			Increases jump speed by {0}
+			Increases jump height by {1}
+			Increases run slowdown by {2}
+			Increases move speed by {3} times
+			Decreases pickaxe use cooldown by {4}%
+			Increases life regen by {5}
+			Increases life regen efficiency by {6}
+			Multiplies natural life regen by {7} times
+			Increases max life by {8}
+			Increases mana regen by {9}
+			Increases mana regen efficiency by {10}
+			Increases max mana by {11}
+			Multiplies tile placing speed by {12} times
+			Increases Reverie based damage by {13}%
+			Increases Reverie based attack speed by {14}%
+			Increases Reverie based critical rate by {15}%
+			Increases all weapons attack speed by {16}%
+			Increases Max Reverie by {17}
+			Increases Reverie regen by {18}
+			Gives auto swing to all weapons
+			Gives immunity to Confusion
 			'''
 	}
 
@@ -108,8 +143,17 @@ Items: {
 	}
 
 	AuraShaperAltar: {
-		DisplayName: Aura Shaper Altar
-		Tooltip: The basic crafting station to harness the Aura
+		DisplayName: Aura Stalwart's Altar
+		Tooltip:
+			'''
+			Source of info about Aura powers. Shows how much graze-Reverie you withstand and your parry gains.
+			Graze: Radius {0}, +Defense {1}, Tier {2}, +Damage {3}, +Attack Speed {4}, Count {5}
+			Parry: Count {6}, Milestone {7}, Resource {8}/{9}, Resource per Parry {10}, Damage Buff ×{11}, 
+			+MaxRes {12}, +Gain {13}, +Overdrive duration {14}s, Reflect {15}, Osmosis {16}%, Overdrive Force {17}%
+			Lucid Graze: Count {18}, Tier {19}, +Damage {20}, +Crit% {21}, +Attack Speed {22}, +Defense {23}
+			Lucid Parry: Count {24}, Resource {25}/{26}, Resource per Parry {27}, Tier {28}, Damage Buff ×{29}, 
+			+Max Super Resource {30}, +LOverdrive duration {31}s, LReflect {32}, LOsmosis {33}%, LOverdrive Force {34}%
+			'''
 	}
 
 	AuraPickaxe: {
@@ -124,8 +168,8 @@ Items: {
 		Tooltip:
 			'''
 			Warm to the touch.
-			Increases movement speed
-			Increases jump height and speed
+			Increases movement speed by {2} times
+			Increases jump height by {1} and speed by {0}
 			'''
 	}
 
@@ -134,9 +178,12 @@ Items: {
 		Tooltip:
 			'''
 			Beads that boom the harm away.
-			Increases DR by 5%
-			Increases max life by 50
-			Increases mana and life regen
+			Increases life regen by {0}
+			Increases mana regen by {1}
+			Increases life regen efficiency by {2}
+			Increases mana regen efficiency by {3}
+			Increases max life by {4}
+			Increases damage reduction by {5}%
 			'''
 	}
 
@@ -145,9 +192,9 @@ Items: {
 		Tooltip:
 			'''
 			Shiny gem that powers damage output.
-			Increases damage by 15%
-			Increases attack rate by 10%
-			Increases critical rate by 20%
+			Increases attack rate by {0}%
+			Increases damage by {1}%
+			Increases critical rate by {2}%
 			'''
 	}
 
@@ -155,22 +202,38 @@ Items: {
 		DisplayName: Nuclear Waves Aura
 		Tooltip:
 			'''
-			Your third Aura ascension.
-			Increases overall mobility
-			Increases DR by 10%
-			Increases max life by 100
-			Increases max mana by 100
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 27%
-			Increases damage by 15%
-			Increases Max Reverie by 30000
-			Increases Reverie regen by 75
+			Your third Aura ascension. Empowered by all the Eastern magical powers
+			Fire, Bomb, Nuclear and Plasma.
+			Increases jump speed by {0}
+			Increases jump height by {1}
+			Increases run slowdown by {2}
+			Increases move speed by {3} times
+			Decreases pickaxe use cooldown by {4}%
+			Increases life regen by {5}
+			Increases life regen efficiency by {6}
+			Multiplies natural life regen by {7} times
+			Increases max life by {8}
+			Increases damage reduction by {9}%
+			Increases mana regen by {10}
+			Increases mana regen efficiency by {11}
+			Increases max mana by {12}
+			Multiplies tile placing speed by {13} times
+			Increases Reverie based damage by {14}%
+			Increases Reverie based attack speed by {15}%
+			Increases Reverie based critical rate by {16}%
+			Increases all weapons damage by {17}%
+			Increases all weapons critical rate by {18}%
+			Increases all weapons attack speed by {19}%
+			Increases Max Reverie by {20}
+			Increases Reverie regen by {21}
+			Gives auto swing to all weapons
+			Gives immunity to Confusion
 			'''
 	}
 
 	SouthPickaxe: {
 		DisplayName: South Pickaxe
-		Tooltip: Mines with the South powers Earth, Bio, Death and Metal (tier 1 radius)
+		Tooltip: Mines with the South powers Earth, Bio, Death and Metal (tier 2 radius)
 		UsesXReverie: Uses {0} Reverie
 	}
 
@@ -179,29 +242,33 @@ Items: {
 		DisplayName: Support Circle
 		Tooltip:
 			'''
-			Round symbol of power between beginner summoners and Wind users.
-			Increases max minions and sentries by 2
-			Increases summon damage by 20%
+			Round symbol of might between beginner summoners and Wind users.
+			Increases max minions and sentries by {0}
+			Increases summon damage by {2}%
 			'''
 	}
 
 	AerialController: {
+		DisplayName: Aerial Controller
 		Tooltip:
 			'''
 			A bead that increases stability.
 			Gives immunity to lava and shimmer
-			Increases fall speed
+			Increases jump speed by {0} and fall speed by {1}
+			Increases block placement range by {2} times
+			Increases whip range by {3}%
 			'''
-		DisplayName: Aerial Controller
 	}
 
 	WaveStopper: {
 		DisplayName: Wave Stopper
 		Tooltip:
 			'''
-			A bulwark that can stop the greatest tsunamis.
-			Increases DR by 10%
-			Increases the effectiveness of life regen
+			A bulwark capable of stopping the greatest tsunamis.
+			Increases life regen by {0}
+			Increases damage reduction by {1}%
+			Increases thorns damage by {2}
+			Increases natural life regen by {3} times
 			Gives knockback immunity
 			'''
 	}
@@ -210,29 +277,26 @@ Items: {
 		DisplayName: Tidal Aura
 		Tooltip:
 			'''
-			Your fourth Aura ascension. Pulses with energy as sea waves
-			Increases overall mobility
-			Increases DR by 20%
-			Increases max life by 100
-			Increases max mana by 100
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 35%
-			Increases damage by 16%
-			Increases whip length by 50%
-			Increases Max Reverie by 75000
-			Increases Reverie regen by 160
-			Gives immunity to lava, shimmer and knockback
-			'''
-	}
-
-	//tier 4
-	HeatDisk: {
-		DisplayName: Heat Disk
-		Tooltip:
-			'''
-			Disk dangerous to enemy's defenses.
-			Increases armor penetration by 15
-			Increases damage and critical rate by 10%
+			Your fourth Aura ascension. Floods with the Western magic powers
+			Water, Ice, Healing and Aura.
+			Increases jump speed by {0}. Increases jump height by {1}
+			Increases run slowdown by {2}. Increases move speed by {3} times
+			Decreases pickaxe use cooldown by {4}%. Increases max fall speed by {5}
+			Increases tile placement range by {6}. Increases life regen by {7}
+			Increases life regen efficiency by {8}. Multiplies natural life regen by {9} times
+			Increases max life by {10}. Increases damage reduction by {11}%
+			Increases thorns damage by {12}. Increases mana regen by {13}
+			Increases mana regen efficiency by {14}. Increases max mana by {15}
+			Multiplies tile placing speed by {16} times. Increases Reverie based damage by {17}%
+			Increases Reverie based attack speed by {18}%. Increases Reverie based critical rate by {19}%
+			Increases all weapons damage by {20}%. Increases all weapons critical rate by {21}%
+			Increases all weapons attack speed by {22}%. Increases summon damage by {23}%, max minions by {24} and sentries by {25}
+			Increases whip length by {26}%. Increases Max Reverie by {27}
+			Increases Reverie regen by {28}.
+			Increases Parry duration by {29} ticks and decreases Parry cooldown by {30} ticks
+			Adds current max mana and thorns into extra Parry damage
+			Gives auto swing to all weapons
+			Gives immunity to Confusion, knockback, lava and Shimmer
 			'''
 	}
 
@@ -240,10 +304,27 @@ Items: {
 		DisplayName: Cardinal Wings
 		Tooltip:
 			'''
-			Wings of cardinal magic users.
+			Wings of cardinal tier magic users.
 			Allows flight and slow fall
-			Increases Max Reverie by 90000
-			Increases Reverie regen by 180
+			{0} seconds of fly time
+			{1} Acceleration when flying
+			{2} Airborne acceleration multiplier
+			Increases Max Reverie by {3}
+			Increases Reverie regen by {4}
+			Amplifies gravity when falling by {5} times
+			Increases run slowdown by {6} and run acceleration by {7} times
+			'''
+	}
+
+	// tier 4
+	HeatDisk: {
+		DisplayName: Heat Disk
+		Tooltip:
+			'''
+			Disk dangerous to enemy's defenses.
+			Multiplies armor penetration by {0} times
+			Increases damage by {1}%
+			Increases critical rate by {2}%
 			'''
 	}
 
@@ -252,9 +333,8 @@ Items: {
 		Tooltip:
 			'''
 			Darkens its surroundings.
-			Increases DR by 5%
-			Increases immune time by 10%
-			Gives 50% life steal and liquid walking
+			Increases damage reduction by {0}%
+			Increases life steal by {1}%
 			'''
 	}
 
@@ -263,10 +343,10 @@ Items: {
 		Tooltip:
 			'''
 			Shines constantly.
-			Halves mana cost
-			Increases Reverie based damage by 15%
-			Increases Reverie based critical rate by 20%
-			Increases Reverie based attack speed by 10%
+			Halves mana costs
+			Increases Reverie based damage by {2}%
+			Increases Reverie based critical rate by {1}%
+			Increases Reverie based attack speed by {0}%
 			'''
 	}
 
@@ -274,20 +354,25 @@ Items: {
 		DisplayName: Prismatic Aura
 		Tooltip:
 			'''
-			Your fifth Aura ascension. Shines with the
-			power of every Cardinal type of magic.
-			Increases overall mobility
-			Increases DR by 25%
-			Increases max life by 150
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 50%
-			Increases damage by 20%
-			Increases whip length by 100%
-			Increases Max Reverie by 270000
-			Increases Reverie regen by 540
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
+			Your fifth Aura ascension. After adding the undefined Fantasy cardinal, 
+			bursts with the power of every Cardinal magic type.
+			Increases jump speed by {0}. Increases jump height by {1}
+			Increases run slowdown by {2}. Increases move speed by {3} times
+			Decreases pickaxe use cooldown by {4}%. Increases max fall speed by {5}
+			Increases tile placement range by {6}. Increases life regen by {7}
+			Increases life regen efficiency by {8}. Multiplies natural life regen by {9} times
+			Increases max life by {10}. Increases life steal by {11} Increases damage reduction by {13}%
+			Increases thorns damage by {14}. Increases mana regen by {15}
+			Increases mana regen efficiency by {16}. Increases max mana by {17}. Multiplies tile placing speed by {18} times
+			Increases Reverie based damage by {19}%. Increases Reverie based attack speed by {20}%
+			Increases Reverie based critical rate by {21}%. Increases all weapons damage by {22}%
+			Increases all weapons critical rate by {23}%. Increases all weapons attack speed by {24}%
+			Multiplies armor penetration by {26} times. Increases summon damage by {25}% and max minions by {27} and sentries by {28}
+			Increases whip length by {29}%. Increases Max Reverie by {30}. Increases Reverie regen by {31}
+			Increases Parry duration by {32} ticks and decreases Parry cooldown by {33} ticks. Increases dream parry charge by {34} points (to 15 per parry).
+			Adds current max mana and thorns into extra Parry damage
+			Gives auto swing to all weapons
+			Gives immunity to Confusion, knockback, lava and Shimmer
 			'''
 	}
 
@@ -298,13 +383,17 @@ Items: {
 			'''
 			Wings that mimic the limitless flight of Dreamworld beings.
 			Allows infinite flight and slow fall
-			Increases Max Reverie by 300000
-			Increases Reverie regen by 600
+			{0} Acceleration when flying
+			{1} Airborne acceleration multiplier
+			Increases Max Reverie by {2}
+			Increases Reverie regen by {3}
+			Amplifies gravity when falling by {4} times
+			Increases run slowdown by {5} times
 			'''
 	}
 
 	OneiricPsychicPotion: {
-		RestoreLifeText: 75% max
+		RestoreLifeText: "{0}"
 		DisplayName: Dreamy Healing Potion
 		Tooltip:
 			'''
@@ -317,7 +406,7 @@ Items: {
 
 	OneiricWaterPickaxe: {
 		DisplayName: Dream Hydro Pickaxe
-		Tooltip: Able to shape dream formations (tier 2 radius)
+		Tooltip: Able to shape dream formations, using 'water' (tier 3 radius)
 		UsesXReverie: Uses {0} Reverie
 	}
 
@@ -326,9 +415,9 @@ Items: {
 		Tooltip:
 			'''
 			Empowers your Reverie.
-			Increases Reverie based damage by 25%
-			Increases Reverie based critical rate by 20%
-			Increases Reverie based attack speed by 30%
+			Increases Reverie based damage by {1}%
+			Increases Reverie based critical rate by {2}%
+			Increases Reverie based attack speed by {0}%
 			'''
 	}
 
@@ -337,7 +426,7 @@ Items: {
 		Tooltip:
 			'''
 			Either costs a fortune or pure misfortune.
-			Increases damage by 35%
+			Increases damage by {0}%
 			'''
 	}
 
@@ -346,7 +435,7 @@ Items: {
 		Tooltip:
 			'''
 			Makes your soul lighter.
-			Increases attack speed by 50%
+			Increases attack speed by {0}%
 			'''
 	}
 
@@ -354,62 +443,73 @@ Items: {
 		DisplayName: Dreamcatcher Aura
 		Tooltip:
 			'''
-			Your sixth Aura ascension. Gives the power
-			to match Dreamworld beings
-			Increases overall mobility
-			Increases DR by 25%
-			Increases max life by 150
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 75%
-			Increases damage by 55%
-			Vastly increases attack speed
-			Increases whip length by 100%
-			Increases Max Reverie by 900000
-			Increases Reverie regen by 1800
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 0.5 seconds
-			Decreases parry cooldown by 10%
+			Your sixth Aura ascension. Gives power matching Dreamworld beings
+			Your sixth Aura ascension. Gives power matching Dreamworld beings
+			Increases jump speed by {0}. Increases jump height by {1}
+			Increases run slowdown by {2}. Increases run acceleration by {3}
+			Increases move speed by {4} times. Decreases pickaxe use cooldown by {5}%
+			Increases fall speed by {6}. Increases tile placement range by {7}
+			Increases life regen by {8}. Increases life regen efficiency by {9}
+			Multiplies natural life regen by {10} times. Increases max life by {11}
+			Increases thorns damage by {12}. Increases damage reduction by {13}%
+			Increases life steal by {14}. Decreases mana cost by {15}%
+			Increases mana regen by {16}. Increases mana regen efficiency by {17}
+			Increases max mana by {18}. Multiplies tile placing speed by {19} times
+			Increases whip range by {20}% Increases max minions by {21} 
+			and sentries by {22}. Increases summon damage by {23}%
+			Increases Reverie based damage by {24}% Increases Reverie based attack speed by {25}%
+			Increases Reverie based critical rate by {26}%. Increases all weapons damage by {27}%
+			Increases all weapons critical rate by {28}%. Increases all weapons attack speed by {29}%
+			Multiplies armor penetration by {30} times. Increases max Reverie by {31}
+			Increases Reverie regen by {32}. Increases Parry duration by 90 ticks and decreases Parry cooldown by 5 ticks
+			Allows water walking and gives immunity to lava, Shimmer, knockback and Confusion
 			'''
 	}
 
 	// Post Plantera | Last third of the game | Tier 6
+	// Duke Fishron's reward
 	HellWaters: {
-		DisplayName: Hell Waters
+		DisplayName: Hellish Tides
 		Tooltip:
 			'''
-			The most eerie waters in an accessory.
-			Increases life regen by 12
-			Increases life regen efficiency
-			Increases max life by 100
+			The most eerie waters encased in a metal alloy.
+			Increases damage reduction by {0}%
+			Increases life regen by {1}
+			Increases life regen efficiency by {2}
+			Multiplies natural life regen by {3} times
+			Increases max life by {4}
+			Increases thorns damage by {5}
 			'''
 	}
 
+	// Empress of Light's reward
 	ShadowLight: {
-		DisplayName: Shadow Light
+		DisplayName: Shadow Flash
 		Tooltip:
 			'''
-			Strange light that darkens its surroundings.
-			Increases max minions and sentries by 3
-			Increases summon armor penetration by 40
+			Strange light veil that darkens its surroundings.
+			Increases max minions by {0} and sentries by {1}
+			Increases summon damage by {2}% and armor penetration by {3}
+			Multiplies run acceleration by {4} times and run slowdown by {5} times
 			'''
 	}
 
+	// Betsy's reward
 	DarkFlare: {
-		DisplayName: Dark Flares
+		DisplayName: Umbra Flares
 		Tooltip:
 			'''
 			Blazing darkness.
-			Increases damage by 30%
-			Increases attack rate by 35%
-			Increases critical rate by 25%
+			Increases attack rate by {0}%
+			Increases damage by {1}%
+			Increases critical rate by {2}%
+			Increases life steal by {3}
 			'''
 	}
 
 	OneiricFirePickaxe: {
 		DisplayName: Dream Blaze Pickaxe
-		Tooltip: Incinerates tiles to nothingness (tier 2 radius)
+		Tooltip: Incinerates tiles to nothingness (tier 4 radius)
 		UsesXReverie: Uses {0} Reverie
 	}
 
@@ -417,12 +517,12 @@ Items: {
 		DisplayName: Voyager Deity Wings
 		Tooltip:
 			'''
-			Wings powerful enough to travel all the 
-			unfathomable extends of the Dreamworld.
+			Wings powerful enough to travel all the unfathomable extends of the Dreamworld.
 			Allows infinite flight and slow fall
-			Increases Max Reverie by 1000000
-			Increases Reverie regen by 2000
-			Increases move slowdown for more precise movement
+			{0} Acceleration when flying. {1} Airborne acceleration multiplier
+			Increases Max Reverie by {2}. Increases Reverie regen by {3}
+			and gravity when falling by {4} times. Multiplies run slowdown by {5}
+			Multiplies run acceleration by {6} times for consistent movement
 			'''
 	}
 
@@ -430,23 +530,25 @@ Items: {
 		DisplayName: Nightmare Aura
 		Tooltip:
 			'''
-			Your seventh Aura ascension. Stores power
-			from the dark side of the Dreamworld
-			Increases overall mobility
-			Increases DR by 40%
-			Increases max life by 250
-			Increases max mana by 150
-			Increases the efficiency of mana and life regen
-			Increases Reverie based damage by 90%
-			Increases damage by 75%
-			Vastly increases attack speed
-			Increases whip length by 100%
-			Increases Max Reverie by 2000000
-			Increases Reverie regen by 4000
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 1 second
-			Decreases parry cooldown by 33%
+			Your seventh Aura ascension. Stores power from the dark side of the Dreamworld
+			Increases jump speed by {0}. Increases jump height by {1}
+			Multiplies run slowdown by {2}. Multiplies run acceleration by {3}
+			Increases move speed by {4} times. Decreases pickaxe use cooldown by {5}%
+			Increases fall speed by {6}. Increases tile placement range by {7}
+			Increases life regen by {8}. Increases life regen efficiency by {9}
+			Multiplies natural life regen by {10} times. Increases max life by {11}
+			Increases thorns damage by {12}. Increases damage reduction by {13}%
+			Increases life steal by {14}. Decreases mana cost by {15}%
+			Increases mana regen by {16}. Increases mana regen efficiency by {17}
+			Increases max mana by {18}. Multiplies tile placing speed by {19} times. 
+			Increases whip range by {20}% Increases max minions by {21} 
+			and sentries by {22}. Increases summon damage by {23}%
+			Increases Reverie based damage by {24}% Increases Reverie based attack speed by {25}%
+			Increases Reverie based critical rate by {26}%. Increases all weapons damage by {27}%
+			Increases all weapons critical rate by {28}%. Increases all weapons attack speed by {29}%
+			Multiplies armor penetration by {30} times. Increases max Reverie by {31}
+			Increases Reverie regen by {32}. Increases Parry duration by {33} ticks and decreases Parry cooldown by {34} ticks
+			Allows water walking and gives immunity to lava, Shimmer, knockback and Confusion
 			'''
 	}
 
@@ -457,11 +559,11 @@ Items: {
 		Tooltip:
 			'''
 			Supercharges ranged weapons to cosmic levels.
-			Increases ranged damage by 40%
-			Increases ranged attack rate by 30%
-			Increases ranged critical rate by 20%
-			Increases ranged armor penetration by 40
-			Chance to not consume ammo
+			Increases ranged damage by {2}%
+			Increases ranged attack rate by {0}%
+			Increases ranged critical rate by {1}%
+			Increases ranged armor penetration by {3}
+			Gives chances to not consume ammo and Magic Quiver effect
 			'''
 	}
 
@@ -470,12 +572,13 @@ Items: {
 		Tooltip:
 			'''
 			Empowers allies with the light of countless stars.
-			Increases summon damage by 40%
-			Increases summon attack rate by 30%
-			Increases summon critical rate by 20%
-			Increases summon armor penetration by 40
-			Increases max summons by 3
-			Increases max sentries by 3
+			Increases summon damage by {1}%
+			Increases summon attack rate by {0}%
+			Increases summon critical rate by {2}%
+			Increases summon armor penetration by {3}
+			Increases life steal by {4}
+			Increases max summons by {5}
+			Increases max sentries by {6}
 			'''
 	}
 
@@ -483,11 +586,13 @@ Items: {
 		DisplayName: Solar Basher
 		Tooltip:
 			'''
-			Gives the strength of the sun to the user.
-			Increases melee damage by 40%
-			Increases melee attack rate by 30%
-			Increases melee critical rate by 20%
-			Increases melee armor penetration by 40
+			Gives the sheer strength of the sun to the user.
+			Increases melee damage by {1}%
+			Increases melee attack rate by {0}%
+			Increases melee critical rate by {2}%
+			Increases melee armor penetration by {3}
+			Increases life steal by {4}
+			Gives yo-yo Glove and String effects
 			'''
 	}
 
@@ -496,12 +601,15 @@ Items: {
 		Tooltip:
 			'''
 			Traces of the universe that hone mystic powers.
-			Increases magic damage by 40%
-			Increases magic attack rate by 30%
-			Increases magic critical rate by 20%
-			Increases magic armor penetration by 40
-			Increases max mana by 100
-			Increases mana regen
+			Increases magic damage by {1}%
+			Increases magic attack rate by {0}%
+			Increases magic critical rate by {2}%
+			Increases magic armor penetration by {3}
+			Increases life steal by {4}
+			Increases mana regen by {5}
+			Multiplies mana regen efficiency by {6}
+			Multiplies max mana by {7}
+			Reduced mana cost by {8}%
 			'''
 	}
 
@@ -509,11 +617,13 @@ Items: {
 		DisplayName: Dream Flair
 		Tooltip:
 			'''
-			A mythical Reverie artifact.
-			Increases Reverie based damage by 60%
-			Increases Reverie based attack rate by 45%
-			Increases Reverie based critical rate by 30%
-			Increases Reverie based armor penetration by 60
+			A mythical dream tier Reverie artifact.
+			Increases Reverie based damage by {1}%
+			Increases Reverie based attack rate by {0}%
+			Increases Reverie based critical rate by {2}%
+			Increases Reverie based armor penetration by {3}
+			Increases life steal by {4} 
+			Multiplies Reverie regen by {5} times
 			'''
 	}
 
@@ -521,31 +631,33 @@ Items: {
 		DisplayName: Dream Deity Aura
 		Tooltip:
 			'''
-			Your eighth Aura ascension. Godly powers above most
-			of what dreams and nightmares had ever shown
-			Increases overall mobility
-			Increases DR by 50%
-			Increases max life by 500
-			Increases max mana by 300
-			Vastly increases the efficiency of mana and life regen
-			Increases Reverie based damage by 250%
-			Increases damage by 125%
-			Increases attack speed by 250%
-			Increases Reverie attack speed by an extra 67%
-			Increases armor penetration by 100
-			Increases whip length by 100%
-			Increases Max Reverie by 9000000
-			Increases Reverie regen by 22500
-			Gives water walking and immunity to lava, shimmer 
-			and knockback
-			Increases parry duration by 2 seconds
-			Decreases parry cooldown by 40%
+			Your eighth Aura ascension. Godly powers above most of what dreams and nightmares had ever shown
+			Increases jump speed by {0}. Increases jump height by {1}
+			Multiplies run slowdown by {2}. multiplies run acceleration by {3}
+			Increases move speed by {4} times. Decreases pickaxe use cooldown by {5}%
+			Increases fall speed by {6}. Increases tile placement range by {7}
+			Multiplies tile placing speed by {8} times. Increases life regen by {9} 
+			Increases life regen efficiency by {10}. Multiplies natural life regen by {11} times
+			Decreases mana cost by {12}% Increases mana regen by {13}. 
+			Increases mana regen efficiency by {14}. Increases max life by {15}. Increases max mana by {16}. 
+			Increases damage reduction by {17}%. Increases life steal by {18}
+			Increases thorns damage by {19}. Increases whip range by {20}%
+			Increases max minions by {21} and sentries by {21}. Increases summon damage by {22}%
+			Increases summon armor penetration by {23}%. Amplifies Reverie based damage by {24} times
+			Amplifies Reverie based attack rate by {25} times. Amplifies Reverie based critical rate by {26} times
+			Amplifies all weapons damage by {27} times. Amplifies all weapons critical rate by {28} times
+			Amplifies all weapons attack speed by {29} times. Multiplies all armor penetration by {30} times
+			Increases Max Reverie by {31}. Increases Reverie regen by {32}, then multiplies it by {33}
+			Increases Parry duration by 150 ticks and decreases Parry cooldown by 12 ticks.
+			Adds current max mana, max life, thorns and four times the defense into extra Parry damage
+			Gives auto swing to all weapons, and yo-yo Glove, String, Magic Quiver and ammo reservation chance effects
+			Gives immunity to Confusion, knockback, lava and Shimmer. Allows water, lava, honey and Shimmer walking
 			'''
 	}
 
 	FantasyDreamPickaxe: {
 		DisplayName: Dream Fantasy Pickaxe
-		Tooltip: Obliterates most fantastic objects (tier 3 radius)
+		Tooltip: Obliterates most fantastic objects (tier 5 radius)
 		UsesXReverie: Uses {0} Reverie
 	}
 
@@ -565,11 +677,12 @@ Items: {
 		DisplayName: Archetypal Wings
 		Tooltip:
 			'''
-			Purest form of flight.
+			Purest form of flight prior the existence of birds.
 			Allows infinite flight and slow fall
-			Increases Max Reverie by 6000000
-			Increases Reverie regen by 15000
-			Vastly increases move slowdown for precise movement
+			{0} Acceleration when flying. {1} Airborne acceleration multiplier
+			Increases Max Reverie by {2}. Increases Reverie regen by {3}
+			and gravity when falling by {4} times. Increases run slowdown by {5} 
+			then multiplies it by {6} times. Multiplies run acceleration by {7} times
 			'''
 	}
 
@@ -607,13 +720,8 @@ Items: {
 		Tooltip:
 			'''
 			Aura infused headgear protects against the strongest tempest.
-			Increases Reverie regen by 50
-			Increases critical rate and attack speed by 10%
-			'''
-		SetBonus:
-			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 10% but increases critical damage by 5%
+			Increases all weapons critical rate by {0}% and attack speed by {1}%
+			Increases Reverie regen by {2}
 			'''
 	}
 
@@ -622,8 +730,9 @@ Items: {
 		Tooltip:
 			'''
 			Aura infused plate, impervious to regular blows.
-			Increases all damage by 10%
-			Additional 10% increase to Reverie based damage
+			Increases all damage by {0}%, further increases Reverie based damage by {1}%
+			Increases max minions by {2} and sentries by {3}
+			Increases max mana by {4}
 			'''
 	}
 
@@ -632,8 +741,10 @@ Items: {
 		Tooltip:
 			'''
 			Aura infused leggings offers light and comfortable protection.
-			Increases max Reverie by 6000
-			Increases move speed by 6%
+			Multiplies move speed by {0} times
+			Increases run slowdown by {1} and run acceleration by {2}
+			Increases max Reverie by {3}
+			Gives immunity to some mobility debuffs
 			'''
 	}
 
@@ -655,13 +766,8 @@ Items: {
 		Tooltip:
 			'''
 			A shielded hat with thunder, wind, psychic and soul powers.
-			Increases Reverie regen by 100
-			Increases critical rate and attack speed by 15%
-			'''
-		SetBonus:
-			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 20% but increases critical damage by 16%
+			Increases all weapons critical rate by {0}% and attack speed by {1}%
+			Increases Reverie regen by {2}
 			'''
 	}
 
@@ -670,8 +776,10 @@ Items: {
 		Tooltip:
 			'''
 			Breastplate imbued with thunder, wind, psychic and soul powers.
-			Increases all damage by 15%
-			Additional 15% increase to Reverie based damage
+			Increases all damage by {0}%, further increases Reverie based damage by {1}%
+			Increases max minions by {2} and sentries by {3}
+			Increases max mana by {4}
+			Immunity to several debuffs
 			'''
 	}
 
@@ -680,8 +788,10 @@ Items: {
 		Tooltip:
 			'''
 			Leggings coated with thunder, wind, psychic and soul powers.
-			Increases max Reverie by 30000
-			Increases move speed by 12%
+			Multiplies move speed by {0} times
+			Increases run slowdown by {1} and run acceleration by {2}
+			Increases max Reverie by {3}
+			Gives immunity to some mobility debuffs
 			'''
 	}
 
@@ -702,14 +812,10 @@ Items: {
 		Tooltip:
 			'''
 			High durability hat common in dream tier magic users.
-			Increases Reverie regen by 200
-			Increases critical rate and attack speed by 22%
+			Increases all weapons critical rate by {0}% and attack speed by {1}%
+			Increases Reverie regen by {2}
 			'''
-		SetBonus:
-			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 40% but increases critical damage by 25%
-			'''
+		SetBonus: Mods.UnboundReverie.Items.DreamHat.SetBonus
 	}
 
 	DreamBreastplate: {
@@ -717,8 +823,10 @@ Items: {
 		Tooltip:
 			'''
 			High durability breastplate common in dream tier magic users.
-			Increases all damage by 22%
-			Additional 22% increase to Reverie based damage
+			Increases all damage by {0}%, further increases Reverie based damage by {1}%
+			Increases max minions by {2} and sentries by {3}
+			Increases max mana by {4}
+			immunity to several debuffs
 			'''
 	}
 
@@ -727,9 +835,10 @@ Items: {
 		Tooltip:
 			'''
 			High durability pants common in dream tier magic users.
-			Increases run slowdown 
-			Increases max Reverie by 70000
-			Increases move speed by 18%
+			Multiplies move speed by {0} times
+			Increases run slowdown by {1} and run acceleration by {2}
+			Increases max Reverie by {3}
+			Gives immunity to some mobility debuffs
 			'''
 	}
 
@@ -758,14 +867,11 @@ Items: {
 		Tooltip:
 			'''
 			Helm durable enough to survive the harsh environment of nightmare realms.
-			Increases Reverie regen by 2500
-			Increases critical rate and attack speed by 33%
+			Increases all weapons critical rate by {0}% and attack speed by {1}%
+			Increases Reverie regen by {2}
+			Set Bonus: Increases critical damage by {3}% but mana costs by {4}%
 			'''
-		SetBonus:
-			'''
-			Hold {0} to toggle shadow effects
-			Increases mana cost by 50% but increases critical damage by 50% (triple regular damage)
-			'''
+		SetBonus: Mods.UnboundReverie.Items.NightmareHat.SetBonus
 	}
 
 	NightmarePlate: {
@@ -773,8 +879,10 @@ Items: {
 		Tooltip:
 			'''
 			Breastplate durable enough to survive the harsh environment of nightmare realms.
-			Increases all damage by 33%
-			Additional 33% increase to Reverie based damage
+			Increases all damage by {0}%, further increases Reverie based damage by {1}%
+			Increases max minions by {2} and sentries by {3}
+			Increases max mana by {4}
+			immunity to most debuffs
 			'''
 	}
 
@@ -783,9 +891,10 @@ Items: {
 		Tooltip:
 			'''
 			Pants durable enough to survive the harsh environment of nightmare realms.
-			Increases run slowdown
-			Increases move speed by 24%
-
+			Multiplies move speed by {0} times
+			Increases run slowdown by {1} and run acceleration by {2}
+			Increases max Reverie by {3}
+			Gives immunity to some mobility debuffs
 			'''
 	}
 
@@ -797,33 +906,31 @@ Items: {
 
 	YoYoModel: {
 		DisplayName: Yo-Yo Model
-		Tooltip: Lost Yo-Yo said to be the mold of combat yoyos
+		Tooltip: Lost yo-yo said to be the mold of combat yo-yos
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	ArchetypalCap: {
-		DisplayName: Archetypal Cap
+		DisplayName: Archetypal Skullcap
 		Tooltip:
 			'''
-			The first basis of Reverie based helms protecting your head.
-			Increases Reverie regen by 10000
-			Increases critical rate and attack speed by 50%
+			The first virtues of Reverie based helms protecting your head.
+			Increases all weapons critical rate by {0}% and attack speed by {1}%
+			Increases Reverie regen by {2}
+			Armor Set reduces Hitbox size
 			'''
-		SetBonus:
-			'''
-			Hold {0} to toggle shadow effects
-			Doubles mana cost but increases critical damage by 100% (quadruple normal damage)
-			'''
+		SetBonus: Mods.UnboundReverie.Items.ArchetypalCap.SetBonus
 	}
 
 	ArchetypalScales: {
 		DisplayName: Archetypal Scales
 		Tooltip:
 			'''
-			Scales of the space time fabric above dreams
-			Increases all damage by 50%
-			Additional 50% increase to Reverie based damage
-			Immunity to some debuffs
+			Scales of the undefined space time fabric above dreams
+			Increases all damage by {0}%, further increases Reverie based damage by {1}%
+			Increases max minions by {2} and sentries by {3}
+			Increases max mana by {4}
+			Immunity to most debuffs
 			'''
 	}
 
@@ -832,7 +939,10 @@ Items: {
 		Tooltip:
 			'''
 			Durability most Dreamworld smiths tried to mimic without success.
-			Increases run slowdown and max Reverie by 3000000
+			Multiplies move speed by {0} times
+			Increases run slowdown by {1} and run acceleration by {2}
+			Increases max Reverie by {3}
+			Gives immunity to some mobility debuffs
 			'''
 	}
 
@@ -851,17 +961,29 @@ Items: {
 
 	AuraLightningArrow: {
 		DisplayName: Aura Electric Arrow
-		Tooltip: Arrow powered by the dual Aura-Electric typing. Fast as lightning
+		Tooltip:
+			'''
+			Arrow powered by the dual Aura-Electric typing. Fast as lightning
+			Base damage: {0}
+			'''
 	}
 
 	AuraWindBullet: {
 		DisplayName: Aura Wind Bullet
-		Tooltip: Bullet powered by the dual Aura-Wind typing. Fast as turbulences
+		Tooltip:
+			'''
+			Bullet powered by the dual Aura-Wind typing. Fast as turbulences
+			Base damage: {0}
+			'''
 	}
 
 	AuraMetalRocket: {
 		DisplayName: Aura Metal Rocket
-		Tooltip: Rocket powered by the dual Aura-Metal typing. Fast as spaceships
+		Tooltip:
+			'''
+			Rocket powered by the dual Aura-Metal typing. Fast as spaceships
+			Base damage: {0}
+			'''
 	}
 
 	ShinyLauncher: {
@@ -896,17 +1018,29 @@ Items: {
 
 	EasternArrow: {
 		DisplayName: Eastern Arrow
-		Tooltip: Arrow formed of the East magic types fire, bomb, nuclear and plasma
+		Tooltip:
+			'''
+			Arrow formed of the East magic types fire, bomb, nuclear and plasma
+			Base damage: {0}
+			'''
 	}
 
 	EasternBullet: {
 		DisplayName: Eastern Bullet
-		Tooltip: Bullet formed of the East magic types fire, bomb, nuclear and plasma
+		Tooltip:
+			'''
+			Bullet formed of the East magic types fire, bomb, nuclear and plasma
+			Base damage: {0}
+			'''
 	}
 
 	EasternRocket: {
 		DisplayName: Eastern Rocket
-		Tooltip: Rocket formed of the East magic types fire, bomb, nuclear and plasma
+		Tooltip:
+			'''
+			Rocket formed of the East magic types fire, bomb, nuclear and plasma
+			Base damage: {0}
+			'''
 	}
 
 	EarthenBuster: {
@@ -941,82 +1075,124 @@ Items: {
 
 	OneiricRocket: {
 		DisplayName: Oneiric Rocket
-		Tooltip: Standard explosion to dream about, very dangerous. Pierces tiles and enemies
+		Tooltip:
+			'''
+			The standard explosion to dream about, very dangerous. Pierces tiles and enemies
+			Base damage: {0}
+			'''
 	}
 
 	OneiricBullet: {
-		Tooltip: Bullets that defy logic, paired best with a happy trigger. Pierces tiles and enemies
+		Tooltip:
+			'''
+			Bullets that defy logic, paired best with a happy trigger. Pierces tiles and enemies.
+			Base damage: {0}
+			'''
 		DisplayName: Oneiric Bullet
 	}
 
 	OneiricArrow: {
-		Tooltip: Arrows coated in nonsense and sparkles, turn your foes into sweet, sweet dust. Pierces tiles and enemies
+		Tooltip:
+			'''
+			Arrows coated in nonsense and sparkles, turn your foes into sweet, sweet dust. Pierces tiles and enemies
+			Base damage: {0}
+			'''
 		DisplayName: Oneiric Arrow
 	}
 
 	CurtainFire: {
-		DisplayName: Curtain Fire
-		Tooltip: Showers bullets onto your foes.
+		DisplayName: Carpet Fire
+		Tooltip: Showers bullets onto your foes. Shoots 3 to 5 bullets at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	BoomDevice: {
 		DisplayName: Boom Device
-		Tooltip: Complex weapon with the simple function of blowing everything up.
+		Tooltip: Complex weapon with the simple function of blowing everything up. Shoots 2 rockets at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	NightmaresArk: {
 		DisplayName: Nightmares Ark
-		Tooltip: An ark that gives you shivers. Shoots several arrows at once
+		Tooltip: An ark that gives you shivers. Shoots 3 to 4 arrows at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	NightmareRocket: {
 		DisplayName: Nightmare Rocket
-		Tooltip: Caution as this explosive may blow yourself up, and the launcher you're using. High critical rate
+		Tooltip:
+			'''
+			This explosive could blow yourself up, and the launcher you're using. High critical rate
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 	}
 
 	NightmareBullet: {
-		Tooltip: Bullets that puncture foes' bodies, souls and sanity. High critical rate
+		Tooltip:
+			'''
+			Bullets that puncture foes' bodies, souls and sanity. High critical rate
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 		DisplayName: Nightmare Bullet
 	}
 
 	NightmareArrow: {
-		Tooltip: Eerie sharp construct of the nightmare realm, freezing to the touch. Always critically hits
+		Tooltip:
+			'''
+			Eerie sharp construct of the nightmare realm, freezing to the touch. Always lands a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 		DisplayName: Nightmare Arrow
 	}
 
 	BulletHell: {
 		DisplayName: Bullet Hell
-		Tooltip: Deluges the battlefield with bullets.
+		Tooltip: Deluges the battlefield with bullets. Shoots 6 bullets at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	BigBurst: {
 		DisplayName: Big Burst
-		Tooltip: The very first weapon said to blow up things.
+		Tooltip: The very first weapon said to blow up things. Shoots 3 rockets at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	ArrowCaster: {
 		DisplayName: Arrow Caster
-		Tooltip: So amazing at shooting arrows it looks like it's casting magic
+		Tooltip: So amazing at shooting arrows it looks like trickery. Shoots 4 to 6 arrows at once
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	ArchetypalRocket: {
 		DisplayName: Archetypal Rocket
-		Tooltip: The most explosive of all explosives. High critical rate
+		Tooltip:
+			'''
+			The most explosive of all explosives. Always lands a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 	}
 
 	ArchetypalBullet: {
-		Tooltip: Bullets shot by cosmic rangers. Always lands a critical hit
+		Tooltip:
+			'''
+			Bullets shot by cosmic rangers. Always land a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 		DisplayName: Archetypal Bullet
 	}
 
 	ArchetypalArrow: {
-		Tooltip: Arrows powerful enough to pierce gods. Always lands a critical hit
+		Tooltip:
+			'''
+			Arrows powerful enough to pierce gods. Always land a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
 		DisplayName: Archetypal Arrow
 	}
 
@@ -1054,15 +1230,15 @@ Items: {
 		UsesXReverie: Uses {0} Reverie
 	}
 
-	// Post-Mecha | high dream tier
+	// Post-WoF | early dream tier
 	Judgement: {
-		DisplayName: Judgement
+		DisplayName: Judgment Tome
 		Tooltip: Mix of dream tier dark and light magics. Punishes via holy sabers
 		UsesXReverie: Uses {0} Reverie
 	}
 
 	DreamStaff: {
-		DisplayName: Orpheus's Staff
+		DisplayName: Morpheus's Staff
 		Tooltip: Mystic magic staff. Shoots ignore tiles and chase after the enemies
 		UsesXReverie: Uses {0} Reverie
 	}
@@ -1084,7 +1260,7 @@ Items: {
 		UsesXReverie: Uses {0} Reverie
 	}
 
-	//Post Platera tier | nightmare tier
+	//Post-Plantera tier | nightmare tier
 	
 	BreakerTome: {
 		DisplayName: Breaker Tome
@@ -1100,13 +1276,13 @@ Items: {
 		DisplayName: Aura Counterspelling Staff
 		Tooltip:
 			'''
-			Forget by materials unique to nightmare realms. Targets enemies body, soul and their concept of life.
+			Forged by materials unique to nightmare realms. Targets enemies body, soul and their concept of life.
 			Ignores tiles and a large chunk of defense. Chases enemies and explodes on contact
 			'''
 		UsesXReverie: Uses {0} Reverie
 	}
 
-	//Lategame tier magic weapons
+	// Lategame | Archetypal tier magic weapons
 	GenesisRod: {
 		DisplayName: Genesis Rod
 		Tooltip:
@@ -1119,11 +1295,11 @@ Items: {
 
 	FirstPulse: {
 		DisplayName: First Dawn
-		Tooltip: The only tome capable of shooting the primal energy of the oldest starlight
+		Tooltip: The only tome capable of shooting the primal energy from the oldest starlight
 		UsesXReverie: Uses {0} Reverie
 	}
 
-	//Summons and whips
+	// Summons and whips
 	AuraWhip: {
 		DisplayName: Sky Whip
 		Tooltip:
@@ -1140,7 +1316,7 @@ Items: {
 		DisplayName: Blazing Rider Whip
 		Tooltip:
 			'''
-			The best to tame hellish creatures.
+			The best tool to tame hellish creatures.
 			{0}% summon tag damage to the next minion or sentry hit
 			{$CommonItemTooltip.Whips}
 			Hold for longer reach
@@ -1169,6 +1345,7 @@ Items: {
 			{0}% summon tag damage to the next minion or sentry hit
 			{$CommonItemTooltip.Whips}
 			Hold for longer reach
+			Ignores line of sight, attacking through tiles
 			'''
 		UsesXReverie: Uses {0} Reverie
 	}
@@ -1182,6 +1359,7 @@ Items: {
 			{0}% summon tag damage to the next minion or sentry hit
 			{$CommonItemTooltip.Whips}
 			Hold for longer reach
+			Ignores line of sight, attacking through tiles
 			'''
 		UsesXReverie: Uses {0} Reverie
 	}
@@ -1190,10 +1368,11 @@ Items: {
 		DisplayName: Arch Lash
 		Tooltip:
 			'''
-			Able to tame all beasts known so far. Inflicts most debuffs
+			Able to tame all beasts known so far. Inflicts most debuffs, including Daybroken
 			{0}% summon tag damage to the next minion or sentry hit
 			{$CommonItemTooltip.Whips}
 			Hold for longer reach
+			Ignores line of sight, attacking through tiles
 			'''
 		UsesXReverie: Uses {0} Reverie
 	}
@@ -1244,9 +1423,11 @@ Items: {
 		DisplayName: Errant Hook
 		Tooltip:
 			'''
-			Hook of choice of Voyager Deities and other few high tier Dreamworld entities.
+			Hook of choice for Voyager Deities and other few high tier Dreamworld entities.
 			Quickly teleports to the location of the hook
 			If there are obstacles in between they will be ignored
+			Enemies can block the teleportation and take damage instead
+			Resets velocity on teleportation
 			'''
 	}
 
@@ -1264,8 +1445,7 @@ Items: {
 		DisplayName: Honey Dream Fishing Pole
 		Tooltip:
 			'''
-			Legendary honey boosted by the mystic magic of dreams vastly eases fishing.
-			Reduces enemy spawns when held
+			The legendary honey boosted by the mystic nature of dreams vastly eases fishing.
 			Shoots 60 lines
 			Lines never break and can fish on lava
 			'''
@@ -1276,7 +1456,7 @@ Items: {
 		Tooltip:
 			'''
 			Catching net made of pure constant winds. 
-			50% chance to duplicate caught critters
+			Duplicates caught critters
 			'''
 	}
 
@@ -1286,7 +1466,7 @@ Items: {
 			'''
 			Catching device that controls Dreamworld gales.
 			Chases and captures critters with shot projectile
-			Hostile targets get Weak, Frozen, Confused, Chilled, Wind Pushed, Slowed and massive knockback on hit
+			Hostile targets instead get Weak, Frozen, Confused, Chilled, Wind Pushed, Slowed and massive knockback on hit
 			'''
 	}
 
@@ -1308,7 +1488,7 @@ Items: {
 			Travels at hilariously high speeds
 			Increases fall speed when driving
 			Nullifies fall damage
-			May ram enemies for damage
+			May deal contact damage
 			'''
 	}
 
@@ -1352,61 +1532,362 @@ Items: {
 			Up to {1} can be used
 			'''
 	}
+
+	// Sentry type summons
+	AuraBomber: {
+		Tooltip: Ensambles aura turrets to surround you
+		DisplayName: Aura Bomber
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	OrbitalWrecker: {
+		Tooltip: Builds metal spheres to shoot down all your foes
+		DisplayName: Orbital Wrecker
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	EasternGuard: {
+		DisplayName: Eastern Warden
+		Tooltip: Constructs a cardinal power tier sphere to atomize all enemies for you
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	DreamProtector2: {
+		Tooltip: Ensambles a patrolling oneiric being to bring your enemies back to nothingness
+		DisplayName: Dream Defender
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	NightmareTurret: {
+		Tooltip: Builds abstract formations that only can spin and break havoc to your pleasure
+		DisplayName: Chaos Turret
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	LucidHope: {
+		DisplayName: Lucid Enforcer
+		Tooltip: The primal hope of the highest form of the Dream World's magic, the lucid magic
+		UsesXReverie: Uses {0} Reverie
+	}
+
+	EasternGel: {
+		DisplayName: Eastern Gel
+		Tooltip:
+			'''
+			Gel strong enough to lit opponents on Eastern flames without burning itself
+			Base damage: {0}
+			'''
+	}
+
+	OneiricGel: {
+		DisplayName: Oneiric Gel
+		Tooltip:
+			'''
+			Strange gel that empowers flamethrowers and lits foes aflame
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
+	}
+
+	NightmareGel: {
+		DisplayName: Nightmare Gel
+		Tooltip:
+			'''
+			Alluring gel that is hard to obtain and harness, lits foes in dangerous flames
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
+	}
+
+	ArchGel: {
+		DisplayName: Arch Gel
+		Tooltip:
+			'''
+			Model of all gels, used to empower flamethrowers and lit foes aflame
+			Base damage: {0}
+			Base critical rate: {1}%
+			'''
+	}
+
+	AuraPike: {
+		Tooltip: Javelin infused with your Aura, very fast but low pierce. Good against single targets
+		DisplayName: Aura Pike
+	}
+
+	MeteorLance: {
+		Tooltip: Lance able to pierce the skies as a meteor. Good against single targets
+		DisplayName: Meteor Lance
+	}
+
+	NukeHalberd: {
+		Tooltip: Javelin pulsing with searing radiation
+		DisplayName: Nuke Halberd
+	}
+
+	WesternLance: {
+		Tooltip: Javelin with West cardinal powers: water, ice, healing and aura. Good vs single targets
+		DisplayName: Western Lance
+	}
+
+	DreamPoon: {
+		Tooltip: Fast javelin with low pierce. Ignores tiles and very good vs single targets
+		DisplayName: Dreampoon
+	}
+
+	NightHopeBastion: {
+		Tooltip: Fast lance able to dominate all beings in the Nightmare Realm but fairies and some gods. Ignores tiles and explodes on impact
+		DisplayName: Chaos Piercer
+	}
+
+	ArchPillar: {
+		Tooltip: The rough attempt at mimicking the first javelin made. Fast, ignores tiles and explodes
+		DisplayName: Arch Pillar
+	}
+
+	UnionSlicer: {
+		Tooltip: Union of the best swords made through the journey, comically big result
+		DisplayName: Union Slicer
+	}
+
+	ThreadEnsemble: {
+		Tooltip: Yo-yo composed of every Reverie based one, the most varied threads
+		DisplayName: Thread Ensemble
+	}
+
+	RainbowBlaster: {
+		Tooltip: Cannon made of several other launchers. Shots several rockets at once
+		DisplayName: Rainbow Blaster
+	}
+
+	FireworksParty: {
+		Tooltip: Gun of guns, shoots a lot of bullets at once
+		DisplayName: Fireworks Party
+	}
+
+	CompositeBow: {
+		Tooltip: The most composite of all bows, as several bows fused to unison to make it, shoots several arrows at once
+		DisplayName: Composite Bow
+	}
+
+	LucidClarity: {
+		Tooltip: Scepter portraying the mental clarity of the highest magicians. Shots home in and explode on impact
+		DisplayName: Lucid Clarity
+	}
+
+	PrismCodex: {
+		Tooltip: Compendium of several tomes, shoots very powerful magic bolts. Highest crit chance of all Reverie weapons
+		DisplayName: Prism Codex
+	}
+
+	CompositeWings: {
+		DisplayName: Composite Wings
+		Tooltip:
+			'''
+			Insane and powerful form of flight, only the most powerful can take advantage of it.
+			Allows infinite flight and slow fall
+			{0} Acceleration when flying. {1} Airborne acceleration multiplier
+			Increases Max Reverie by {2}. Increases Reverie regen by {3}
+			and gravity when falling by {4} times. Increases run slowdown by {5} 
+			then multiplies it by {6} times. Multiplies run acceleration by {7} times
+			'''
+	}
+
+	HowitzerCluster: {
+		DisplayName: Howitzer Cluster
+		Tooltip: Wand that summons compound turrets made of several spinning ones. Projectiles homes, ignores tiles and explodes
+	}
+
+	FaeChimera: {
+		DisplayName: Fae Chimera
+		Tooltip: Summons fairies of extreme power above most gods in the Dream World, as these fairies can combine themselves into a higher form
+	}
+
+	Serpentine: {
+		DisplayName: Serpentine
+		Tooltip:
+			'''
+			Whip able to tame most beings in existence, as it has all pacifier whips united in
+			{0}% summon tag damage to the next minion or sentry hit
+			{$CommonItemTooltip.Whips}
+			Hold for longer reach
+			Ignores line of sight, attacking through tiles
+			'''
+	}
+
+	SynthesisLance: {
+		DisplayName: Synthesis
+		Tooltip: A very powerful pillar made with the top of Reverie javelins. Ignores tiles and explodes on impact
+	}
+
+	ClaritySeal: {
+		DisplayName: Clarity Seal
+		Tooltip: Multiplies move speed by {0} times and increases life regen by {1}. Good when the speed is too much to handle
+	}
+
+	TechnicianSeal: {
+		DisplayName: Technician Seal
+		Tooltip: Reduces all weapons attack speed by {0} times but increases damage by {1} times. Good to avoid fps drops
+	}
+
+	LucidSigil: {
+		DisplayName: Lucid Sigil
+		Tooltip:
+			'''
+			Multiplies move speed by {0} and increases life regen by {1}
+			Multiplies run acceleration by {2} to make up for the speed control
+			'''
+	}
+
+	AnalystSigil: {
+		DisplayName: Analyst Sigil
+		Tooltip: Reduces all weapons attack speed by {0} times but increases damage by {1} times. Good to prevent fps drops
+	}
+
+	CompositeRocket: {
+		Tooltip:
+			'''
+			The combination of several rockets that build upon the archetypal missile. 
+			Always critically hits and ignores tiles. Massive burst radius
+			Base Damage: {0}
+			Base critical rate: {1}%
+			Not consumable
+			'''
+		DisplayName: Composite Nuke
+	}
+
+	CompositeGel: {
+		Tooltip:
+			'''
+			The most efficient and powerful gel you have made thanks to piling the best of the previous ones upon the archetypal model
+			Passes through tiles and always scores a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			Not consumable
+			'''
+		DisplayName: Composite Gel
+	}
+
+	CompositeBullet: {
+		Tooltip:
+			'''
+			Compound bullet made of the best parts of your several rounds
+			Always scores a critical hit and ignores tiles
+			Base damage: {0}
+			Base critical rate: {1}%
+			Not consumable
+			'''
+		DisplayName: Composite Bullet
+	}
+
+	CompositeArrow: {
+		Tooltip:
+			'''
+			Pillar combining several of the best parts of the previous arrows made along the way
+			Ignores tiles and always scores a critical hit
+			Base damage: {0}
+			Base critical rate: {1}%
+			Not consumable
+			'''
+		DisplayName: Composite Arrow
+	}
+
+	SpringFlare: {
+		DisplayName: Spring Flare
+		Tooltip: Flamethrower made from natural ingredients, 100% biodegradable
+	}
+
+	LightIgnite: {
+		DisplayName: Burning Flashlight
+		Tooltip: Lantern able to cause serious burns
+	}
+
+	EasternTorch: {
+		DisplayName: Eastern Torch
+		Tooltip: Flames shot by the powers of East: Fire, Bomb, Nuclear and Plasma
+	}
+
+	HandheldFireplace: {
+		DisplayName: Handheld Fireplace
+		Tooltip: Able to light an entire room, cozy to the sight
+	}
+
+	NightmareScorcher: {
+		DisplayName: Nightmare Scorcher
+		Tooltip: Few of the things able to produce useful light in the darkest nightmare realms. 3 funnels
+	}
+
+	StarWarmth: {
+		DisplayName: Star Warmth
+		Tooltip: Primal fire similar to the core as an star, and even hotter than it. 4 funnels
+	}
+
+	FusionFurnace: {
+		DisplayName: Fusion Furnace
+		Tooltip: Combining all previous flamethrowers makes for a great furnace. 5 funnels
+	}
+
+	WeavedHook: {
+		DisplayName: Weaver Hook
+		Tooltip:
+			'''
+			Excellent work of a woven hook, superb combination of hooks with blinding speed.
+			Quickly teleports to the location of the hook
+			If there are obstacles in between they will be ignored
+			Ignores foes
+			Maintains velocity when teleporting
+			'''
+	}
 }
 
 Prefixes: {
-	Electric: {
-		DisplayName: Electric
-		AdditionalTooltip: Overloaded
+	Electric.DisplayName: Electric
+	Earthen.DisplayName: Earthen
+	Cold.DisplayName: Fluid
+	Fiery.DisplayName: Fiery
+	Cardinal.DisplayName: Cardinal
+	OneiricMetal.DisplayName: Titanic
+	OneiricFreeze.DisplayName: Graceful
+	OneiricFlame.DisplayName: Phasing
+	OneiricCharge.DisplayName: Tactical
+	OneiricCardinal.DisplayName: Paragon
+	Mystic.DisplayName: Mystic
+	Lively.DisplayName: Lively
+
+	Aural: {
+		DisplayName: Aural
+		Damage2: Mods.UnboundReverie.Prefixes.Aural.Damage2
 	}
 
-	Earthen: {
-		DisplayName: Earthen
-		AdditionalTooltip: Heavier
+	Windy.DisplayName: Windy
+	Radiant.DisplayName: Radiant
+
+	Capital: {
+		DisplayName: Versatile
+		Damage2: Mods.UnboundReverie.Prefixes.Capital.Damage2
 	}
 
-	Cold: {
-		DisplayName: Cold
-		AdditionalTooltip: Huge
+	OneiricWinds.DisplayName: Frivolous
+	OneiricRadiance.DisplayName: Stalwart
+	OneiricMystic.DisplayName: Accurate
+
+	OneiricAura: {
+		DisplayName: Hazard
+		Damage2: Mods.UnboundReverie.Prefixes.OneiricAura.Damage2
 	}
 
-	Fiery: {
-		DisplayName: Fiery
-		AdditionalTooltip: Flashing
+	OneiricBio.DisplayName: Lush
+
+	OneiricCapital: {
+		DisplayName: Prismatic
+		Damage2: Mods.UnboundReverie.Prefixes.OneiricCapital.Damage2
 	}
 
-	Cardinal: {
-		DisplayName: Cardinal
-		AdditionalTooltip: Ascended
-	}
-
-	//Derived Prefixes
-	OneiricMetal: {
-		DisplayName: Titanic
-		AdditionalTooltip: Vastly heavier
-	}
-
-	OneiricFreeze: {
-		DisplayName: Expanded
-		AdditionalTooltip: Vastly greater
-	}
-
-	OneiricFlame: {
-		DisplayName: Phasing
-		AdditionalTooltip: Vastly faster
-	}
-
-	OneiricCharge: {
-		DisplayName: Tactical
-		AdditionalTooltip: Vastly charged
-	}
-
-	OneiricCardinal: {
-		DisplayName: Paragon
-		AdditionalTooltip: Transcended
-	}
-
-	PowerTooltip: "{0:+0;-#} Power"
+	Pierce: "{0:+0;-#} armor penetration"
+	Damage2: "{0:+0;-#}% damage"
+	Critical: "{0:+0;-#}% critical strike chance"
+	Speed: "{0:+0;-#}% Attack speed"
+	Defense: "{0:+0;-#} defense"
+	Move: "{0:+0;-#}% movement speed"
 }
 
 UI.Reverie: Reverie: {0} / {1}
@@ -1466,10 +1947,44 @@ Projectiles: {
 	IceBreakerProjectile.DisplayName: Ice Breaker Projectile
 	DarkCleaverProjectile.DisplayName: Dark Cleaver Projectile
 	BurstBladeProjectile.DisplayName: Burst Blade Projectile
+	AuraMissile.DisplayName: Aura Missile
+	DemolitionNuke.DisplayName: Demolition Nuke
+	EasternBolt.DisplayName: Eastern Bolt
+	DreamShot.DisplayName: Dream Shot
+	NightmareRetaliation.DisplayName: Nightmare Retaliation
+	LucidSymbol.DisplayName: Lucid Symbol
+	EasternGelProjectile.DisplayName: Eastern Gel Projectile
+	ArchGelProjectile.DisplayName: Arch Gel Projectile
+	NightmareGelProjectile.DisplayName: Nightmare Gel Projectile
+	OneiricGelProjectile.DisplayName: Oneiric Gel Projectile
+	WesternLanceProjectile.DisplayName: Western Lance Projectile
+	NukeHalbertProjectile.DisplayName: Nuke Halbert Projectile
+	MeteorLanceProjectile.DisplayName: Meteor Lance Projectile
+	AuraPikeProjectile.DisplayName: Aura Pike Projectile
+	DreamPoonProjectile.DisplayName: Dream Poon Projectile
+	NightHopeBastionProjectile.DisplayName: Night Hope Bastion Projectile
+	ArchPillarProjectile.DisplayName: Arch Pillar Projectile
+	ThreadEnsembleProjectile.DisplayName: Thread Ensemble Projectile
+	UnionSlicerProjectile.DisplayName: Union Slicer Projectile
+	PrismCodexProjectile.DisplayName: Prism Codex Projectile
+	FirstPulseProjectile.DisplayName: First Pulse Projectile
+	BreakerTomeProjectile.DisplayName: Breaker Tome Projectile
+	VividSprite.DisplayName: Vivid Sprite
+	HowitzerRounded.DisplayName: Howitzer Rounded
+	FaeChimeraMinion.DisplayName: Fae Chimera Minion
+	NukeHalberdProjectile.DisplayName: Nuke Halberd Projectile
+	SynthesisLanceProjectile.DisplayName: Synthesis Lance Projectile
+	LucidSprite.DisplayName: Lucid Sprite
+	SerpentineProjectile.DisplayName: Serpentine Projectile
+	CompositeRocketProjectile.DisplayName: Composite Rocket Projectile
+	CompositeGelProjectile.DisplayName: Composite Gel Projectile
+	CompositeBulletProjectile.DisplayName: Composite Bullet Projectile
+	CompositeArrowProjectile.DisplayName: Composite Arrow Projectile
+	WeavedHookProjectile.DisplayName: Weaved Hook Projectile
 }
 
 Keybinds: {
-	ShowHitbox.DisplayName: Show Reduced Hitbox
+	ShowHitbox.DisplayName: Show Reduced Hitbox Size
 	ParryHit.DisplayName: Parry Hit
 	EnhancePick.DisplayName: Apply Mining Radius
 }
@@ -1487,7 +2002,7 @@ Buffs: {
 	}
 
 	PlasmaTagDamage: {
-		Description: Atoms sporadically desisting
+		Description: Atoms in havoc
 		DisplayName: Plasma Tag Damage
 	}
 
@@ -1507,12 +2022,12 @@ Buffs: {
 	}
 
 	PsychoDreamTagDamage: {
-		Description: Mind distorted from the Dreamworld
+		Description: Mind distorted with reverie
 		DisplayName: Psycho Dream Tag Damage
 	}
 
 	PsychoDreamTag: {
-		Description: Mind marked from the Dreamworld
+		Description: Mind marked with reverie
 		DisplayName: Psycho Dream Tag
 	}
 
@@ -1533,7 +2048,7 @@ Buffs: {
 
 	ArchTagDamage: {
 		DisplayName: Archtag Damage
-		Description: Insides open to be exploited
+		Description: Insides open to fire
 	}
 
 	//Minion Buffs
@@ -1549,7 +2064,7 @@ Buffs: {
 
 	EasternFaeBuff: {
 		DisplayName: Eastern Fairy
-		Description: These fairies strike with nuclear energy
+		Description: These fairies strike with more than just nuclear energy
 	}
 
 	OneiricWindWispBuff: {
@@ -1567,36 +2082,212 @@ Buffs: {
 		Description: Spirit showing the power of lucid dreaming
 	}
 
+	// Potion Buffs
 	MellowAuraBuff: {
-		Description: Protection from the legendary honey
+		Description:
+			'''
+			Protection from the legendary honey. 
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Increases the damage defense blocks to {2}%
+			'''
 		DisplayName: Mellow Aura
 	}
 
 	OneiricPsychicBuff: {
-		Description: Mind, soul and body armored with oneiric magic
+		Description:
+			'''
+			Mind, soul and body armored with oneiric magic. 
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Increases the damage defense blocks by {2} times
+			'''
 		DisplayName: Psychic Barrier
 	}
 
 	ArchRegenBuff: {
-		Description: From bottom to top, lifeforce pressing on
+		Description:
+			'''
+			From bottom to top, lifeforce pressing on.
+			{$CommonItemTooltip.IncreasesDefenseBy}
+			{$CommonItemTooltip.IncreasesLifeRegenBy@1}
+			Increases the damage defense blocks by {2} times
+			'''
 		DisplayName: Archetypal Survival
 	}
 
 	AuraLeapingStickBuff: {
-		Description: Mods.UnboundReverie.Buffs.AuraLeapingStickBuff.Description
-		DisplayName: Aura Leaping Stick Buff
+		Description: (Unused) Very fast vehicle that can jump high and nullify fall damage
+		DisplayName: Aura Leaping Vessel
 	}
 
 	WesternPogoStickBuff: {
-		DisplayName: Western Pogo Stick Buff
-		Description: Mods.UnboundReverie.Buffs.WesternPogoStickBuff.Description
+		DisplayName: Western Ram Vehicle
+		Description: Faster than a ram, jumps higher than a ram, and can fall harder than a ram. Hard to control, but worth it
+	}
+
+	AuraSentryBuff: {
+		DisplayName: Aura Turret
+		Description: Forged with countless warfare remnants, this sentry threatens even hell itself
+	}
+
+	OrbitalWreckerBuff: {
+		DisplayName: Wrecking Orbit
+		Description: Hectic chaotic dance of pure demolition. Threatens even after its wielder death
+	}
+
+	EasternGuardBuff: {
+		Description: Eastern forces that spin, spin, spin...
+		DisplayName: Eastern Guard Buff
+	}
+
+	DreamProtectorBuff: {
+		Description: Targeting anything at any line of sight
+		DisplayName: Dream Protector Buff
+	}
+
+	NightmareTurretBuff: {
+		Description: Turrets that set up or finish off chaos
+		DisplayName: Nightmare Turret Buff
+	}
+
+	LucidHopeBuff: {
+		DisplayName: Lucid Hope Buff
+		Description: Guardian made of the highest form of magic, the lucid magic
+	}
+
+	AuraWail: {
+		Description: Slowed by Aura
+		DisplayName: Aura Wail
+	}
+
+	AuraStagger: {
+		Description: Weakened by Aura
+		DisplayName: Aura Stagger
+	}
+
+	AuraCharring: {
+		Description: Hurt by Aura
+		DisplayName: Aura Charring
+	}
+
+	EasternBlazes: {
+		DisplayName: Eastern Blazes
+		Description: Burning with fire, explosives, nuclear energy and ionic radiation
+	}
+
+	EasternWarp: {
+		Description: Weakened by Eastern magic
+		DisplayName: Eastern Warp
+	}
+
+	EasternRadiance: {
+		Description: Hurt by Eastern magic
+		DisplayName: Eastern Radiance
+	}
+
+	EasternOutshine: {
+		Description: Slowed by Eastern magic
+		DisplayName: Eastern Outshine
+	}
+
+	OneiricCrush: {
+		Description: Weakened by Eastern magic
+		DisplayName: Oneiric Crush
+	}
+
+	FulminousDream: {
+		Description: Hurt by the fulminous dream magic
+		DisplayName: Fulminous Dream
+	}
+
+	FleetingDream: {
+		Description: Spitted between dreams and space, this unit is slowed down
+		DisplayName: Fleeting Dream
+	}
+
+	DreamBlaze: {
+		DisplayName: Dream Blaze
+		Description: Ethereal flames compels this unit
+	}
+
+	ChaosFlames: {
+		DisplayName: Chaos Flames
+		Description: Unfathomable burning made of chaos fire
+	}
+
+	EerieHex: {
+		DisplayName: Eerie Hex
+		Description: Nightmare curse, disables defense and impairs move speed
+	}
+
+	NightmareAssimilation: {
+		DisplayName: Nightmare Assimilation
+		Description: Massively weakens this unit
+	}
+
+	NightmareBane: {
+		DisplayName: Nightmare Bane
+		Description: This unit is taking massive damage from nightmares
+	}
+
+	ArchWarmth: {
+		Description: This unit is facing warmth of an archetypal nature
+		DisplayName: Arch Warmth
+	}
+
+	ArchWait: {
+		Description: This unit is waiting although it is not supposed to
+		DisplayName: Arch Wait
+	}
+
+	ArchLight: {
+		Description: Invisible light fulminates this unit
+		DisplayName: Arch Light
+	}
+
+	ArchCalm: {
+		Description: The earnest calm lays over this unit
+		DisplayName: Arch Calm
+	}
+
+	HowitzerClusterBuff: {
+		DisplayName: Howitzer Cluster Buff
+		Description: Turret cluster ready to demolish everything
+	}
+
+	FaeChimeraBuff: {
+		DisplayName: Fae Chimera Buff
+		Description: Fairy chimera aggressive to protect you at all costs
+	}
+
+	SerpentineTagDamage: {
+		Description: Vulnerable to all types of magic
+		DisplayName: Serpentine Tag Damage
+	}
+
+	SerpentineTag: {
+		Description: Market by all types of magic
+		DisplayName: Serpentine Tag
+	}
+
+	FusionSmelting: {
+		Description: Mods.UnboundReverie.Buffs.FusionSmelting.Description
+		DisplayName: Fusion Smelting
+	}
+
+	CompoundBolting: {
+		Description: Mods.UnboundReverie.Buffs.CompoundBolting.Description
+		DisplayName: Compound Bolting
 	}
 }
 
+AuraGlobalBuff.RemainingTime: "[AuraGlobalBuff] Remaining time: {0}"
+
 Configs: {
 	ServerSideSettings: {
-		DisplayName: Server Side Settings
-		Headers.Toggles: Toggles Header
+		DisplayName: Server Side
+		Headers.Toggles: Toggles
 
 		MiningEnhanceToggle: {
 			Label: Mining Enhance Toggle
@@ -1605,9 +2296,34 @@ Configs: {
 
 		ForceInfinitePenetration: {
 			Label: Force Infinite Pierce
-			Tooltip: When enabled, all projectiles will have infinite penetration
+			Tooltip: When enabled most projectiles will have infinite penetration
+		}
+
+		AlternateParryMode: {
+			Tooltip: Changes parry's both durations and cooldowns to fewer Ticks. This also scales down the accessory upgrades. The Quick Mode
+			Label: Alternate Parry Mode
+		}
+
+		SpeedUpProjectiles: {
+			Label: Quicken Projectiles
+			Tooltip: Increases the speed of slower Player's projectiles by a lot, faster projectiles are only slightly sped up
+		}
+
+		ApplyBaseHitCooldown: {
+			Label: Apply Local Hit Cooldown
+			Tooltip: Applies a base cooldown to all Player's piercing projectiles so the global NPC hit cooldown no longer messes up high attack speed builds
+		}
+
+		KickstartNewPlayer: {
+			Label: Kickstart New Player
+			Tooltip: Gives new players some starting items to make the pre-boss phase shorter
+		}
+
+		BoundGrazeMode: {
+			Label: Bounded Graze Mode
+			Tooltip: Disables all permanent buffs gained from grazing. The Tiers would only serve to celebrate the grazes achieved
 		}
 	}
 }
 
-AuraGlobalBuff.RemainingTime: "[AuraGlobalBuff] Remaining time: {0}"
+NPCs.SimpleAuraSlime.DisplayName: Flying Aura Slime

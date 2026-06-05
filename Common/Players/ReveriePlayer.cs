@@ -1,15 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace UnboundReverie.Common.Players
 {
@@ -20,7 +14,13 @@ namespace UnboundReverie.Common.Players
         public long Reverie; // Current value of our example resource
         public const long DefaultMaxReverie = 0; // Default maximum value of example resource
         public long MaxReverie; // Buffer variable that is used to reset maximum resource to default value in ResetDefaults().
+        /// <summary>
+        /// The maximum amount of Reverie resource.
+        /// </summary>
         public long MaxReverie2; // Maximum amount of our example resource. We will change that variable to increase maximum amount of our resource
+        /// <summary>
+        /// The rate at which the resource regenerates. Regenerates once per frame, so 60 per second.
+        /// </summary>
         public long ReverieRegen; // By changing that variable we can increase/decrease regeneration rate of our resource
         //internal int ReverieRegenTimer = 0; // A variable that is required for our timer
         public bool ReverieMagnet = false;
@@ -49,6 +49,9 @@ namespace UnboundReverie.Common.Players
         }
 
         // We need this to ensure that regeneration rate and maximum amount are reset to default values after increasing when conditions are no longer satisfied (e.g. we unequip an accessory that increases our resource)
+        /// <summary>
+        /// Resets regeneration rate and maximum amount to their default values.
+        /// </summary>
         private void ResetVariables()
         {
             ReverieRegen = 1;
@@ -69,11 +72,6 @@ namespace UnboundReverie.Common.Players
         // Lets do all our logic for the custom resource here, such as limiting it, increasing it and so on.
         private void UpdateResource()
         {
-            // For our resource lets make it regen slowly over time to keep it simple, let's use exampleResourceRegenTimer to count up to whatever value we want, then increase currentResource.
-            //ReverieRegenTimer++;  Increase it by 60 per second, or 1 per tick.
-            // A simple timer that goes up to 1 second, increases the Reverie by 1 and then resets back to 0.
-            //if (ReverieRegenTimer > 60 / ReverieRegen)
-
             Reverie += ReverieRegen;
 
             // Limit Reverie from going over the limit imposed by ReverieMax.
@@ -83,7 +81,7 @@ namespace UnboundReverie.Common.Players
             {
                 MaxReverieReached = true;
 
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 3; i++)
                 {
                     Dust.NewDust(Player.position, Player.width, Player.height, DustID.WaterCandle,
                                  Main.rand.NextFloat(-2f, 2f), Main.rand.NextFloat(-2f, 2f), 20,
@@ -106,7 +104,10 @@ namespace UnboundReverie.Common.Players
             }
         }
 
-        // HealReverie will increase the actual Reverie stat, then HealReverieEffect spawns a CombatText visual and SendReverieeEffectMessage/HandleReverieeEffectMessage handle syncing that visual to other players.
+        /// <summary>
+        /// HealReverie will increase the actual Reverie stat, then HealReverieEffect spawns a CombatText visual and SendReverieeEffectMessage/HandleReverieeEffectMessage handle syncing that visual to other players.
+        /// </summary>
+        /// <param name="healAmount"></param>
         public void HealReverie(int healAmount)
         {
             Reverie = Math.Clamp(Reverie + healAmount, 0, MaxReverie2);
@@ -151,13 +152,13 @@ namespace UnboundReverie.Common.Players
         public static void SendReverieEffectMessage(int whoAmI, int healAmount)
         {
             // Definir un tipo de mensaje personalizado usando un número constante
-            const byte ExampleReverieMessageType = 1;
+            const byte ReverieMessageType = 1;
 
             // Crear un paquete de red
             ModPacket packet = ModContent.GetInstance<UnboundReverie>().GetPacket();
 
             // En lugar de usar UnboundReverie.MessageType, se usa el identificador numérico definido
-            packet.Write(ExampleReverieMessageType); // Se usa un byte constante para identificar el tipo de mensaje
+            packet.Write(ReverieMessageType); // Se usa un byte constante para identificar el tipo de mensaje
             packet.Write((byte)whoAmI); // Se escribe el ID del jugador
             packet.Write(healAmount); // Se escribe la cantidad de curación
 

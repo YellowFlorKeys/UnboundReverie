@@ -1,28 +1,36 @@
 ﻿using Terraria.DataStructures;
 using Terraria.ModLoader;
 using Terraria;
+using UnboundReverie.Common.Players.SetBonuses;
+using Microsoft.Xna.Framework;
 
 namespace UnboundReverie.Common.Players
 {
     public class BuffPlayer : ModPlayer
     {
-        //Other stuff
+        /// <summary>
+        /// Bonus de daño crítico que se aplica al jugador.
+        /// </summary>
         public float criticalDamageBonus;
-        //Buffs to the player
+
+
+        // Buffs to the player
         public override void ModifyLuck(ref float luck)
         {
-            if (Player.statLifeMax2 >= 1300 && Main.hardMode)
+            Player.luck += 3;
+
+            if (Player.statLifeMax2 >= 1500 && Main.hardMode)
             {
-                Player.luck += 1;
-                Player.luck *= 5f;
+                Player.luck += 3;
+                Player.luck *= 1.5f;
                 Player.dontHurtCritters = true;
                 return;
             }
 
             if (Main.hardMode)
             {
-                Player.luck += 1;
-                Player.luck *= 2f;
+                Player.luck += 2;
+                Player.luck *= 1.2f;
                 Player.dontHurtCritters = true;
             }
         }
@@ -42,42 +50,68 @@ namespace UnboundReverie.Common.Players
         public override void ModifyMaxStats(out StatModifier health, out StatModifier mana)
         {
             base.ModifyMaxStats(out health, out mana);
-            // Inicializamos las estadísticas con sus valores base por defecto.
+            // Inicializa las estadísticas con sus valores base por defecto.
             health = StatModifier.Default;
             mana = StatModifier.Default;
 
-
+            if (Player.GetModPlayer<ArchSetBonus>().ArchSet == true)
+            {
+                mana.Base += 500;
+                health.Base += 500;
+            }
 
         }
-
+        /// <summary>
+        /// Modifica el alcance de los bloques que el jugador puede alcanzar.
+        /// </summary>
+        /// <param name="settings"></param>
         public static void ModifyTileReachCheckSettings(ref TileReachCheckSettings settings)
         {
-            // Aumentamos el alcance de bloques:
-            settings.TileRangeMultiplier = 20;
+            // Multiplica el alcance de bloques viente veces:
+            settings.TileRangeMultiplier = 25;
 
-            // Opcionalmente, forzar valores específicos para alcance horizontal o vertical:
+            // Forzar valores específicos para alcance horizontal o vertical también es una opción:
             // settings.OverrideXReach = 30;
             // settings.OverrideYReach = 30;
         }
+        /// <summary>
+        /// Modifica el daño por golpe crítico del jugador.
+        /// </summary>
+        /// <param name="target"></param> NPC objetivo
+        /// <param name="modifiers"></param> Modificadores de daño
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.CritDamage += criticalDamageBonus;
         }
 
+        /// <summary>
+        /// Restablece los efectos de los modificadores de daño.
+        /// </summary>
         public override void ResetEffects()
         {
             criticalDamageBonus = 0;
         }
 
-        public void ModifyItemGrabRange(GlobalItem item, ref int grabRange)
+        public override void NaturalLifeRegen(ref float regen)
         {
-            grabRange += 510;
+            regen *= Player.statLifeMax2 / 100; // Aumenta la regeneración de vida en función de la vida máxima, útil para dificultades altas
+
+            if (regen <= 0)
+            {
+                regen = 0;
+                regen += Player.statLifeMax2 / 100; // Aumenta la regeneración de vida en función de la vida máxima, menor cuando la regeneración es negativa
+            }
         }
 
-        /*public bool GrabStyle(GlobalItem item, Player player)
+        public override void PostUpdateEquips()
         {
-        TO-DO: change style 
-        return true;
-        }*/
+            Player.GetDamage<DefaultDamageClass>() += Player.statLifeMax2/500; // Aumenta el daño de armas que no se pueden clasificar, útil con armas de mods
+        }
+
+        public override void PostUpdate()
+        {
+            Player.maxFallSpeed += 9;
+            Player.jumpSpeed += 9;
+        }
     }
 }

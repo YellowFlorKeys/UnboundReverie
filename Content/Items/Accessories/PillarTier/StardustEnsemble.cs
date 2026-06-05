@@ -24,16 +24,32 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float attackSpeedUp = 80;
+        public static readonly float damageUp = 100;
+        public static readonly float critChanceUp = 60;
+        public static readonly int armorPierceUp = 200;
+        public static readonly int lifeStealUp = 20;
+        public static readonly int maxMinionsUp = 3;
+        public static readonly int maxTurretsUp = 9;
+
+        public static readonly object[] TooltipValue =
+        {
+            attackSpeedUp, damageUp, critChanceUp, armorPierceUp, 
+            lifeStealUp, maxMinionsUp, maxTurretsUp
+        };
+
+        public override Terraria.Localization.LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValue);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed<SummonDamageClass>() += 0.3f;
-            player.GetDamage<SummonDamageClass>() += 0.4f;
-            player.GetCritChance<SummonDamageClass>() += 0.2f;
-            player.GetArmorPenetration<SummonDamageClass>() += 40;
-            player.lifeSteal += 10;
+            player.GetAttackSpeed<SummonDamageClass>() += attackSpeedUp/100f;
+            player.GetDamage<SummonDamageClass>() += damageUp/100f;
+            player.GetCritChance<SummonDamageClass>() += critChanceUp;
+            player.GetArmorPenetration<SummonDamageClass>() += armorPierceUp;
+            player.lifeSteal += lifeStealUp;
 
-            player.maxMinions += 3;
-            player.maxTurrets += 3;
+            player.maxMinions += maxMinionsUp;
+            player.maxTurrets += maxTurretsUp;
         }
         public override void AddRecipes()
         {

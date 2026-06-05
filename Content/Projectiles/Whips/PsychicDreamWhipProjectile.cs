@@ -30,14 +30,15 @@ namespace UnboundReverie.Content.Projectiles.Whips
             Projectile.height = 18;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
+
             Projectile.tileCollide = false;
             Projectile.ownerHitCheck = false; // Golpea a través de tiles sólidos.
-            Projectile.extraUpdates = 3;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 3;
+            Projectile.localNPCHitCooldown = 1;
+            Projectile.scale = 2.4f;
 
-            Projectile.WhipSettings.Segments = 70;
-            Projectile.WhipSettings.RangeMultiplier = 5f;
+            Projectile.WhipSettings.Segments = 420;
+            Projectile.WhipSettings.RangeMultiplier = 5.1f;
             Projectile.light = 1f;
 
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
@@ -88,15 +89,15 @@ namespace UnboundReverie.Content.Projectiles.Whips
         // De lo contrario, aumenta progresivamente segmentos y alcance, y reinicia la animación.
         private bool HandleCharge(Player owner)
         {
-            if (!owner.channel || ChargeTime >= 60)
+            if (!owner.channel || ChargeTime >= 15)
                 return true;
 
             ChargeTime++;
 
-            if (ChargeTime % 6 == 0)
-                Projectile.WhipSettings.Segments += 7;
+            if (ChargeTime % 5 == 0)
+                Projectile.WhipSettings.Segments += 25;
 
-            Projectile.WhipSettings.RangeMultiplier += 1f / 60f;
+            Projectile.WhipSettings.RangeMultiplier += 1f / 15f;
 
             owner.itemAnimation = owner.itemAnimationMax;
             owner.itemTime = owner.itemTimeMax;
@@ -121,7 +122,7 @@ namespace UnboundReverie.Content.Projectiles.Whips
             float lerpB = Utils.GetLerpValue(0.9f, 0.7f, swingProgress, clamped: true);
 
             // Solo genera polvo durante la parte activa del swing y con probabilidad.
-            if (lerpA * lerpB > 0.5f && !Main.rand.NextBool(3))
+            if (lerpA * lerpB > 0.5f && !Main.rand.NextBool(2))
             {
                 List<Vector2> points = Projectile.WhipPointsForCollision;
                 points.Clear();
@@ -130,8 +131,8 @@ namespace UnboundReverie.Content.Projectiles.Whips
                 int pointIndex = Main.rand.Next(points.Count - 10, points.Count);
                 Rectangle spawnArea = Utils.CenteredRectangle(points[pointIndex], new Vector2(30f, 30f));
 
-                int dustType = Main.rand.NextBool(3) ? DustID.TintableDustLighted : DustID.ShadowbeamStaff;
-                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 100, Color.LightSkyBlue);
+                int dustType = Main.rand.NextBool(2) ? DustID.PinkTorch : DustID.CrystalSerpent_Pink;
+                Dust dust = Dust.NewDustDirect(spawnArea.TopLeft(), spawnArea.Width, spawnArea.Height, dustType, 0f, 0f, 50, Color.HotPink, 2.7f);
                 dust.position = points[pointIndex];
                 dust.fadeIn = 0.3f;
                 Vector2 spinningPoint = points[pointIndex] - points[pointIndex - 1];
@@ -146,12 +147,15 @@ namespace UnboundReverie.Content.Projectiles.Whips
         // Aplica diversos efectos y penalizaciones al golpear a un NPC.
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(ModContent.BuffType<PsychoDreamTagDamage>(), 1200);
-            target.AddBuff(BuffID.ShadowFlame, 1200);
-            target.AddBuff(BuffID.OnFire3, 1200);
-            target.AddBuff(BuffID.Frostburn2, 1200);
-            target.AddBuff(BuffID.Ichor, 1200);
-            target.AddBuff(BuffID.CursedInferno, 1200);
+            target.AddBuff(ModContent.BuffType<PsychoDreamTagDamage>(), 12000);
+            target.AddBuff(BuffID.ShadowFlame, 2400);
+            target.AddBuff(BuffID.OnFire3, 2400);
+            target.AddBuff(BuffID.Frostburn2, 2400);
+            target.AddBuff(BuffID.Ichor, 2400);
+            target.AddBuff(BuffID.CursedInferno, 2400);
+            target.AddBuff(BuffID.OnFire, 2400);
+            target.AddBuff(BuffID.Frostburn, 2400);
+            target.AddBuff(BuffID.Oiled, 2400);
             Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;
             Projectile.damage = (int)(Projectile.damage * 0.92f); // Penalización de daño por múltiples golpes.
         }

@@ -24,12 +24,12 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
 
         // Definimos algunas constantes que determinan el rango angular del tajo de la espada.
         // Se usan multiplicadores para facilitar ajustes visuales.
-        private const float SWINGRANGE = 1.67f * (float)Math.PI; // Ángulo que cubre un tajo normal (300°)
-        private const float FIRSTHALFSWING = 0.45f; // Porcentaje del tajo que ocurre antes de alcanzar el ángulo objetivo (en relación a swingRange)
-        private const float SPINRANGE = 3f * (float)Math.PI; // Ángulo que cubre un tajo giratorio (540°)
+        private const float SWINGRANGE = 0.75f * (float)Math.PI; // Ángulo que cubre un tajo normal
+        private const float FIRSTHALFSWING = 0.2f; // Porcentaje del tajo que ocurre antes de alcanzar el ángulo objetivo (en relación a swingRange)
+        private const float SPINRANGE = 1.5f * (float)Math.PI; // Ángulo que cubre un tajo giratorio
         private const float WINDUP = 0.15f; // Cuánto retrocede la mano del jugador al iniciar el tajo (en relación a swingRange)
         private const float UNWIND = 0.4f; // Punto en el que la espada empieza a desaparecer
-        private const float SPINTIME = 4f; // Factor de duración extra para el tajo giratorio respecto a un tajo normal
+        private const float SPINTIME = 2f; // Factor de duración extra para el tajo giratorio respecto a un tajo normal
 
         #endregion
 
@@ -82,9 +82,9 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
 
         // Funciones de tiempo para cada etapa, considerando la velocidad de ataque cuerpo a cuerpo.
         // Puedes modificarlas según las necesidades de tu proyectil.
-        private float prepTime => 4f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
-        private float execTime => 15f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
-        private float hideTime => 8f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float PrepTime => 1f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float ExecTime => 12f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
+        private float HideTime => 2f / Owner.GetTotalAttackSpeed(Projectile.DamageType);
 
         // Se usará la textura del item como textura del proyectil.
         public override string Texture => "UnboundReverie/Content/Items/Weapons/Basic/WindAuraSword";
@@ -118,9 +118,9 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // El proyectil se considera de daño tipo Ensueño
             //Projectile.scale = 4f; // Multiplicador del tamaño del proyectil
 
-            // Tier Onírica
+            // Tier básica
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 12;
+            Projectile.localNPCHitCooldown = 4;
 
         }
 
@@ -297,7 +297,7 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             armPosition.Y += Owner.gfxOffY;
             Projectile.Center = armPosition; // Posiciona el proyectil en la mano.
             // Ajusta la escala del proyectil tomando en cuenta modificadores del jugador.
-            Projectile.scale = Size * 1.2f * Owner.GetAdjustedItemScale(Owner.HeldItem);
+            Projectile.scale = Size * 2f * Owner.GetAdjustedItemScale(Owner.HeldItem);
 
             // Se asigna el proyectil sostenido al jugador.
             Owner.heldProj = Projectile.whoAmI;
@@ -311,11 +311,11 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
         private void PrepareStrike()
         {
             // Calcula el progreso de la rotación en función del tiempo de preparación.
-            Progress = WINDUP * SWINGRANGE * (1f - Timer / prepTime);
+            Progress = WINDUP * SWINGRANGE * (1f - Timer / PrepTime);
             // La espada incrementa su tamaño suavemente hasta llegar a su tamaño máximo.
-            Size = MathHelper.SmoothStep(0, 1, Timer / prepTime);
+            Size = MathHelper.SmoothStep(0, 1, Timer / PrepTime);
 
-            if (Timer >= prepTime)
+            if (Timer >= PrepTime)
             {
                 SoundEngine.PlaySound(SoundID.Item1); // Reproduce un sonido de espada (se retrasa para evitar reproducirlo al spawnear)
                 CurrentStage = AttackStage.Execute; // Pasa a la fase de ejecución
@@ -328,9 +328,9 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             if (CurrentAttack == AttackType.Swing)
             {
                 // Calcula el progreso del tajo normal usando interpolación suave.
-                Progress = MathHelper.SmoothStep(0, SWINGRANGE, (1f - UNWIND) * Timer / execTime);
+                Progress = MathHelper.SmoothStep(0, SWINGRANGE, (1f - UNWIND) * Timer / ExecTime);
 
-                if (Timer >= execTime)
+                if (Timer >= ExecTime)
                 {
                     CurrentStage = AttackStage.Unwind;
                 }
@@ -338,16 +338,15 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
             else
             {
                 // Para el ataque giratorio, se calcula el progreso sobre un rango mayor.
-                Progress = MathHelper.SmoothStep(0, SPINRANGE, (1f - UNWIND / 2) * Timer / (execTime * SPINTIME));
+                Progress = MathHelper.SmoothStep(0, SPINRANGE, (1f - UNWIND / 2) * Timer / (ExecTime * SPINTIME));
 
                 // Al alcanzar cierto tiempo, se reproduce de nuevo el sonido y se reinicia la inmunidad a golpes.
-                if (Timer == (int)(execTime * SPINTIME * 3 / 4))
+                if (Timer == (int)(ExecTime * SPINTIME * 3 / 4))
                 {
                     SoundEngine.PlaySound(SoundID.Item1);
-                    Projectile.ResetLocalNPCHitImmunity();
                 }
 
-                if (Timer >= execTime * SPINTIME)
+                if (Timer >= ExecTime * SPINTIME)
                 {
                     CurrentStage = AttackStage.Unwind;
                 }
@@ -359,21 +358,21 @@ namespace UnboundReverie.Content.Projectiles.CustomSwings
         {
             if (CurrentAttack == AttackType.Swing)
             {
-                Progress = MathHelper.SmoothStep(0, SWINGRANGE, 1f - UNWIND + UNWIND * Timer / hideTime);
+                Progress = MathHelper.SmoothStep(0, SWINGRANGE, 1f - UNWIND + UNWIND * Timer / HideTime);
                 // La espada disminuye de tamaño suavemente para dar una animación de desaparición.
-                Size = 1f - MathHelper.SmoothStep(0, 1, Timer / hideTime);
+                Size = 1f - MathHelper.SmoothStep(0, 1, Timer / HideTime);
 
-                if (Timer >= hideTime)
+                if (Timer >= HideTime)
                 {
                     Projectile.Kill();
                 }
             }
             else
             {
-                Progress = MathHelper.SmoothStep(0, SPINRANGE, 1f - UNWIND / 2 + UNWIND / 2 * Timer / (hideTime * SPINTIME / 2));
-                Size = 1f - MathHelper.SmoothStep(0, 1, Timer / (hideTime * SPINTIME / 2));
+                Progress = MathHelper.SmoothStep(0, SPINRANGE, 1f - UNWIND / 2 + UNWIND / 2 * Timer / (HideTime * SPINTIME / 2));
+                Size = 1f - MathHelper.SmoothStep(0, 1, Timer / (HideTime * SPINTIME / 2));
 
-                if (Timer >= hideTime * SPINTIME / 2)
+                if (Timer >= HideTime * SPINTIME / 2)
                 {
                     Projectile.Kill();
                 }

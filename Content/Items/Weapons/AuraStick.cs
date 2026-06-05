@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons
@@ -25,20 +25,20 @@ namespace UnboundReverie.Content.Items.Weapons
         }*/
         public override void SetDefaults()
         {
-            Item.damage = 10;
+            Item.damage = 6;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.width = 40;
             Item.height = 40;
-            Item.useTime = 9;
-            Item.useAnimation = 9;
+            Item.useTime = 22;
+            Item.useAnimation = 22;
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.knockBack = 4;
+            Item.knockBack = 3;
             Item.value = Item.buyPrice(silver: 1);
             Item.rare = ItemRarityID.White;
             Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
             Item.masterOnly = true;
-            Item.scale = 1.7f;
+            Item.scale = 2.25f;
 
         }
         public override void AddRecipes()

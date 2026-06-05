@@ -3,14 +3,14 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Content.Projectiles.Yoyos;
 
 namespace UnboundReverie.Content.Items.Weapons.PillarTier
 {
     public class YoYoModel : ReverieItem
     {
-        public override long ReverieCost => 2000000;
+        public override long ReverieCost => 6000000;
         public override void SetStaticDefaults()
         {
             // These are all related to gamepad controls and don't seem to affect anything else
@@ -31,16 +31,16 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             Item.noUseGraphic = true; // Makes the item invisible while using it (the projectile is the visible part).
             Item.UseSound = SoundID.Item1; // The sound that will play when the item is used.
 
-            Item.damage = 1500; // The amount of damage the item does to an enemy or player.
+            Item.damage = 2190; // The amount of damage the item does to an enemy or player.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // The type of damage the weapon does. MeleeNoSpeed means the item will not scale with attack speed.
             Item.knockBack = 4f; // The amount of knockback the item inflicts.
-            Item.crit = 50; // The percent chance for the weapon to deal a critical strike. Defaults to 4.
+            Item.crit = 213; // The percent chance for the weapon to deal a critical strike. Defaults to 4.
             Item.channel = true; // Set to true for items that require the attack button to be held out (e.g. yoyos and magic missile weapons)
             Item.rare = ItemRarityID.Red; // The item's rarity. This changes the color of the item's name.
             Item.value = Item.buyPrice(gold: 75); // The amount of money that the item is can be bought for.
 
             Item.shoot = ModContent.ProjectileType<YoYoModelProjectile>(); // Which projectile this item will shoot. We set this to our corresponding projectile.
-            Item.shootSpeed = 35f; // The velocity of the shot projectile.			
+            Item.shootSpeed = 33f; // The velocity of the shot projectile.			
             Item.masterOnly = true;
         }
 

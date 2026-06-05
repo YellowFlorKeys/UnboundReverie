@@ -3,7 +3,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Buffs.TagDamages;
 using UnboundReverie.Content.Projectiles.Whips;
@@ -24,7 +24,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(25, 2, 20);
+            Item.SetWeaponValues(20, 2, 20);
 
             Item.SetShopValues(ItemRarityColor.Blue1, 2000);
 

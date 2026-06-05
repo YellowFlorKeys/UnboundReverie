@@ -1,8 +1,8 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class WaterStaff : ReverieItem
     {
-        public override long ReverieCost => 125;
+        public override long ReverieCost => 125; //250 per s
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,15 +23,15 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<WaterDrop>(), 5, 30, 6);
+            Item.DefaultToStaff(ModContent.ProjectileType<WaterDrop>(), 5, 30, 9);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 2f;
 
             // Customize the UseSound. DefaultToStaff sets UseSound to SoundID.Item43, but we want SoundID.Item20
             Item.UseSound = SoundID.Item20;
 
-            // Set damage and knockBack
-            Item.SetWeaponValues(24, 8, 20);
+            // Set damage and knockBack, and crit
+            Item.SetWeaponValues(22, 8, 50);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Green2, 5000);

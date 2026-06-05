@@ -10,6 +10,7 @@ namespace UnboundReverie.Content.Prefixes
 	{
 		// We declare a custom *virtual* property here, so that another type, ExampleDerivedPrefix, could override it and change the effective power for itself.
 		public virtual float Power => 1f;
+		public virtual float RollLuck => 1f;
 
 		// Change your category this way, defaults to PrefixCategory.Custom. Affects which items can get this prefix.
 		public override PrefixCategory Category => PrefixCategory.AnyWeapon;
@@ -20,7 +21,7 @@ namespace UnboundReverie.Content.Prefixes
 		// Note: if you use PrefixCategory.Custom, actually use ModItem.ChoosePrefix instead.
 		public override float RollChance(Item item)
 		{
-			return 0.5f;
+			return RollLuck*0.66f;
 		}
 
 		// Determines if it can roll at all.
@@ -34,12 +35,13 @@ namespace UnboundReverie.Content.Prefixes
 		// Damage Multiplier, Knockback Multiplier, Use Time Multiplier, Scale Multiplier (Size), Shoot Speed Multiplier, Mana Multiplier (Mana cost), Crit Bonus.
 		public override void SetStats(ref float damageMult, ref float knockbackMult, ref float useTimeMult, ref float scaleMult, ref float shootSpeedMult, ref float manaMult, ref int critBonus)
 		{
-			knockbackMult *= 1f + 0.7f * Power;
+			knockbackMult *= 1f + 2f * Power;
 			//scaleMult *= 1f + 0.6f * Power;
-			useTimeMult *= 1f - 0.12f * Power;
-			shootSpeedMult *= 1f + 0.5f * Power;
-			damageMult *= 1f + 0.50f * Power;
-			critBonus += 20 * (int)Power;
+			useTimeMult *= 1f - 0.25f * Power;
+			shootSpeedMult *= 1f + 0.8f * Power;
+			damageMult *= 1f + 1.3f * Power;
+			critBonus += 50 * (int)Power;
+			scaleMult *= 1f + 1.3f * Power;
 		}
 
 		// Modify the cost of items with this modifier with this function.
@@ -51,6 +53,7 @@ namespace UnboundReverie.Content.Prefixes
 		// This is used to modify most other stats of items which have this modifier.
 		public override void Apply(Item item)
 		{
+			item.ArmorPenetration += 50 + (int)(100 * Power);
 		}
 
 		// This prefix doesn't affect any non-standard stats, so these additional tooltiplines aren't actually necessary, but this pattern can be followed for a prefix that does affect other stats.
@@ -62,15 +65,13 @@ namespace UnboundReverie.Content.Prefixes
 			// This shared localization is formatted with the Power value, resulting in different text for ExamplePrefix and ExampleDerivedPrefix.
 			// This results in "+1 Power" for ExamplePrefix and "+2 Power" for ExampleDerivedPrefix.
 			// Power isn't an actual stat, the effects of Power are already shown in the "+X% damage" tooltip, so this example is purely educational.
-			yield return new TooltipLine(Mod, "PrefixWeaponAwesome", PowerTooltip.Format(Power))
+
+			yield return new TooltipLine(Mod, "PrefixArmorPierce", Pierce.Format(item.ArmorPenetration))
 			{
 				IsModifier = true, // Sets the color to the positive modifier color.
 			};
-			// This localization is not shared with the inherited classes. ExamplePrefix and ExampleDerivedPrefix have their own translations for this line.
-			yield return new TooltipLine(Mod, "PrefixWeaponAwesomeDescription", AdditionalTooltip.Value)
-			{
-				IsModifier = true,
-			};
+
+
 			// If possible and suitable, try to reuse the name identifier and translation value of Terraria prefixes. For example, this code uses the vanilla translation for the word defense, resulting in "-5 defense". Note that IsModifierBad is used for this bad modifier.
 			/*yield return new TooltipLine(Mod, "PrefixAccDefense", "-5" + Lang.tip[25].Value) {
 				IsModifier = true,
@@ -79,17 +80,18 @@ namespace UnboundReverie.Content.Prefixes
 		}
 
 		// PowerTooltip is shared between ExamplePrefix and ExampleDerivedPrefix. 
-		public static LocalizedText PowerTooltip { get; private set; }
+		public static LocalizedText Pierce { get; private set; }
+
 
 		// AdditionalTooltip shows off how to do the inheritable localized properties approach. This is necessary this this example uses inheritance and we want different translations for each inheriting class. https://github.com/tModLoader/tModLoader/wiki/Localization#inheritable-localized-properties
-		public LocalizedText AdditionalTooltip => this.GetLocalization(nameof(AdditionalTooltip));
 
 		public override void SetStaticDefaults()
 		{
 			// this.GetLocalization is not used here because we want to use a shared key
-			PowerTooltip = Mod.GetLocalization($"{LocalizationCategory}.{nameof(PowerTooltip)}");
+			Pierce = Mod.GetLocalization($"{LocalizationCategory}.{nameof(Pierce)}");
 			// This seemingly useless code is required to properly register the key for AdditionalTooltip
-			_ = AdditionalTooltip;
+			_ = Pierce;
+			
 		}
 	}
 }

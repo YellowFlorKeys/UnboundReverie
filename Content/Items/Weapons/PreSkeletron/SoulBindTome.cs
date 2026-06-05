@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
@@ -10,20 +10,20 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
     public class SoulBindTome : ReverieItem
     {
-        public override long ReverieCost => 1800;
+        public override long ReverieCost => 2100; //8400 per second
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ProjectileID.ShadowFlameArrow, 42, 18, 8);
+            Item.DefaultToStaff(ProjectileID.HolyArrow, 57f, 15, 20);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item71;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(52, 8, 28);
+            Item.SetWeaponValues(57, 8, 90); // Sets damage, knockback, and bonus crit
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Orange3, 25000);
         }

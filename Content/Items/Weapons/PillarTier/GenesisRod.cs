@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class GenesisRod : ReverieItem
     {
-        public override long ReverieCost => 500000;
+        public override long ReverieCost => 900000; //5.4m per second
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,9 +23,9 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<GenesisSpark>(), 5, 27, 60);
+            Item.DefaultToStaff(ModContent.ProjectileType<GenesisSpark>(), 6, 10, 276);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.scale = 2f;
+            Item.scale = 1.6f;
             Item.width = 40;
             Item.height = 40;
 
@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(960, 15, 180);
+            Item.SetWeaponValues(1440, 12, 345);
             Item.ArmorPenetration = 65535;
 
             // Set rarity and value

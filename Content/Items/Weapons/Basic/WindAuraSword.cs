@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.CustomSwings;
 
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 {
     public class WindAuraSword : ReverieItem
     {
-        public override long ReverieCost => 90;
+        public override long ReverieCost => 80; //200 per s
 
         // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
         // This is great if you want to make melee weapons with complex swing behavior
@@ -33,16 +33,17 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
             // Each attack takes a different amount of time to execute
             // Conforming to the item useTime and useAnimation makes it much harder to design
             // It does, however, affect the item tooltip, so don't leave it out.
-            Item.useTime = 18;
-            Item.useAnimation = 18;
+            Item.useTime = 24;
+            Item.useAnimation = 24;
             Item.useStyle = ItemUseStyleID.Shoot;
 
             // Weapon Properties
             Item.autoReuse = true; // This determines whether the weapon has autoswing
-            Item.SetWeaponValues(22, 5, 9); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
+            Item.SetWeaponValues(28, 5, 9); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Deals custom damage
             Item.noMelee = true;  // This makes sure the item does not deal damage from the swinging animation
             Item.noUseGraphic = true; // This makes sure the item does not get shown when the player swings his hand
+            Item.UseSound = SoundID.Item1;
 
             // Projectile Properties
             Item.shoot = ModContent.ProjectileType<WindAuraSwordProjectile>(); // The sword as a projectile
@@ -63,22 +64,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
                 attackType = 0;
         }
 
-        public override bool CanUseItem(Player player)
-        {
-            var ReveriePlayer = player.GetModPlayer<ReveriePlayer>();
 
-            return ReveriePlayer.Reverie >= ReverieCost;
-        }
-
-        // Reduce resource on use
-        public override bool? UseItem(Player player)
-        {
-            var ReveriePlayer = player.GetModPlayer<ReveriePlayer>();
-
-            ReveriePlayer.Reverie -= ReverieCost;
-
-            return true;
-        }
         /*public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             float adjustedItemScale = player.GetAdjustedItemScale(Item); // Get the melee scale of the player and item.

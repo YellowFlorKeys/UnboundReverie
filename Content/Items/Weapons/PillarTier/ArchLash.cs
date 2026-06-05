@@ -1,9 +1,11 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Buffs.TagDamages;
 using UnboundReverie.Content.Projectiles.Whips;
@@ -15,7 +17,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ArchTagDamage.TagDamagePercent);
 
-        public override long ReverieCost => 600000;
+        public override long ReverieCost => 3700000; // 5.55m per second
 
         public override void SetDefaults()
         {
@@ -24,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(1200, 9, 225);
+            Item.SetWeaponValues(2700, 9, 267);
 
             Item.SetShopValues(ItemRarityColor.StrongRed10, 750000);
 
@@ -54,6 +56,22 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
         public override bool MeleePrefix()
         {
             return true;
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            float numberProjectiles = 2;
+            float rotation = MathHelper.ToRadians(6);
+
+            position += Vector2.Normalize(velocity) * 45f;
+
+            for (int i = 0; i < numberProjectiles; i++)
+            {
+                Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1))); // Watch out for dividing by 0 if there is only 1 projectile.
+                Projectile.NewProjectile(source, position, perturbedSpeed, type, damage, knockback, player.whoAmI);
+            }
+
+            return false; // return false to stop vanilla from calling Projectile.NewProjectile.
         }
     }
 }

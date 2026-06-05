@@ -11,10 +11,19 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
     [AutoloadEquip(EquipType.Body)]
     public class DreamBreastplate : ModItem
     {
-        public static readonly int MaxManaIncrease = 200;
-        public static readonly int MaxMinionIncrease = 4;
+        public static readonly float genericPercentDamageUp = 25f;
+        public static readonly float reveriePercentDamageUp = 75f;
+        public static readonly int maxMinionsUp = 2;
+        public static readonly int maxTurrentsUp = 3;
+        public static readonly int maxManaUp = 200;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
+        public static readonly object[] TooltipValues =
+            {
+            genericPercentDamageUp, reveriePercentDamageUp,
+            maxMinionsUp, maxTurrentsUp, maxManaUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
@@ -52,12 +61,13 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
             player.buffImmune[BuffID.Rabies] = true;
             player.buffImmune[BuffID.WitheredWeapon] = true;
 
-            player.statManaMax2 += MaxManaIncrease; // Increase how many mana points the player can have
-            player.maxMinions += MaxMinionIncrease; // Increase how many minions the player can have
+            player.statManaMax2 += maxManaUp; // Increase how many mana points the player can have
+            player.maxMinions += maxMinionsUp; // Increase how many minions the player can have
+            player.maxTurrets += maxTurrentsUp; // Increase how many turrets the player can have
 
-            player.GetDamage<GenericDamageClass>() += 0.22f;
+            player.GetDamage<GenericDamageClass>() += genericPercentDamageUp / 100f;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            player.GetDamage<ReverieDamageClass>() += 0.22f;
+            player.GetDamage<ReverieDamageClass>() += reveriePercentDamageUp / 100f;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

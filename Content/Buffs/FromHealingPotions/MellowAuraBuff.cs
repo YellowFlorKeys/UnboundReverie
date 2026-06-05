@@ -13,20 +13,20 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         /// Aumento en defensa y aumento del efecto de la defensa
         /// </summary>
         public const int MellowDefenseBonus = 10;
-        public const float MellowDefenseEffectBonus = 1.1f;
+        public const float MellowDefenseEffectBonus = 150f;
 
         /// <summary>
         /// Aumento en regeneración de vida. 
         /// Se mide en unidades de 1/2 HP por segundo (20 equivale a 10 HP por segundo).
         /// </summary>
         public const int MellowLifeRegenBonus = 20;
-        public const int MellowLifeRegenCountBonus = 30;
-        public const int MellowLifeRegenTimeBonus = 30;
+        public const int MellowLifeRegenCountBonus = 150;
+        public const int MellowLifeRegenTimeBonus = 150;
 
         /// <summary>
         /// Permite mostrar la descripción formateada con los bonus aplicados.
         /// </summary>
-        public override LocalizedText Description => base.Description.WithFormatArgs(MellowDefenseBonus, MellowLifeRegenBonus);
+        public override LocalizedText Description => base.Description.WithFormatArgs(MellowDefenseBonus, MellowLifeRegenBonus, MellowDefenseEffectBonus);
 
         public override void SetStaticDefaults()
         {
@@ -42,7 +42,7 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         {
             // Otorga al jugador un incremento en defensa mientras el buff esté activo.
             player.statDefense += MellowDefenseBonus;
-            player.DefenseEffectiveness *= MellowDefenseEffectBonus;
+            player.DefenseEffectiveness *= MellowDefenseEffectBonus / 100f;
 
             // Establece la bandera en el ModPlayer para que se aplique el efecto de regeneración.
             player.GetModPlayer<MellowAuraBuffPlayer>().hasMellowPotionBuff = true;
@@ -74,9 +74,13 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         /// </summary>
         public override void UpdateLifeRegen()
         {
-            if (Player.lifeRegen <= 0 && hasMellowPotionBuff)
+            if ((Player.lifeRegen <= 0 || Player.lifeRegenCount <= 0 || Player.lifeRegenTime <= 0) && hasMellowPotionBuff)
             {
-                Player.lifeRegen = MellowAuraBuff.MellowLifeRegenBonus; //reemplaza la regeneración si está siendo afectada por daño periódico
+                Player.lifeRegen = MellowAuraBuff.MellowLifeRegenBonus; // Reemplaza la regeneración si está siendo afectada por daño periódico
+                Player.lifeRegenCount = MellowAuraBuff.MellowLifeRegenCountBonus;
+                Player.lifeRegenTime = MellowAuraBuff.MellowLifeRegenTimeBonus;
+
+                Player.lifeRegen += MellowAuraBuff.MellowLifeRegenBonus;
                 Player.lifeRegenCount += MellowAuraBuff.MellowLifeRegenCountBonus;
                 Player.lifeRegenTime += MellowAuraBuff.MellowLifeRegenTimeBonus;
             }

@@ -11,17 +11,26 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
     [AutoloadEquip(EquipType.Body)]
     public class NorthernPlate : ModItem
     {
-        public static readonly int MaxManaIncrease = 100;
-        public static readonly int MaxMinionIncrease = 3;
+        public static readonly float genericPercentDamageUp = 20f;
+        public static readonly float reveriePercentDamageUp = 40f;
+        public static readonly int maxMinionsUp = 2;
+        public static readonly int maxTurrentsUp = 2;
+        public static readonly int maxManaUp = 100;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxManaIncrease, MaxMinionIncrease);
+        public static readonly object[] TooltipValues =
+            {
+            genericPercentDamageUp, reveriePercentDamageUp,
+            maxMinionsUp, maxTurrentsUp, maxManaUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
             Item.width = 18; // Width of the item
             Item.height = 18; // Height of the item
             Item.value = Item.sellPrice(gold: 6); // How many coins the item is worth
-            Item.rare = ItemRarityID.Orange; // The rarity of the item
+            Item.rare = ItemRarityID.LightRed; // The rarity of the item
             Item.defense = 15; // The amount of defense the item will give when equipped
             Item.masterOnly = true;
         }
@@ -39,12 +48,13 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
             player.buffImmune[BuffID.Cursed] = true;
             player.buffImmune[BuffID.Rabies] = true;
 
-            player.statManaMax2 += MaxManaIncrease; // Increase how many mana points the player can have by 20
-            player.maxMinions += MaxMinionIncrease; // Increase how many minions the player can have by one
+            player.statManaMax2 += maxManaUp; // Increase how many mana points the player can have
+            player.maxMinions += maxMinionsUp; // Increase how many minions the player can have
+            player.maxTurrets += maxTurrentsUp; // Increase how many turrets the player can have
 
-            player.GetDamage<GenericDamageClass>() += 0.15f;
+            player.GetDamage<GenericDamageClass>() += genericPercentDamageUp/100f;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            player.GetDamage<ReverieDamageClass>() += 0.15f;
+            player.GetDamage<ReverieDamageClass>() += reveriePercentDamageUp/100f;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

@@ -1,22 +1,38 @@
-﻿using Microsoft.Build.Evaluation;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Projectiles;
 
 namespace UnboundReverie.Content.Items.Ammo.Archetypal
 {
-    public class ArchetypalBullet : ModItem
+    public class ArchetypalBullet : ReverieItem
     {
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 2;
         }
 
+        public static readonly int baseDamage = 50;
+        public static readonly int baseCrit = 110; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
+
+
+        public static readonly object[] tooltipValues =
+        {
+            baseDamage, baseCrit
+        };
+
+        /// <summary>
+        /// La munición no puede mostrar su crítico ni daño base porque heredan de ReverieItem. 
+        /// El tooltip se formatea con los valores de la clase base, que son 0. 
+        /// El tooltip mostrará el daño y crítico bases antes de ModifyWeaponDamage y ModifyWeaponCrit
+        /// </summary>
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(tooltipValues);
+
         public override void SetDefaults()
         {
-            Item.damage = 50; // The damage for projectiles isn't actually 12, it actually is the damage combined with the projectile and the item together.
+            Item.damage = baseDamage; // The damage for projectiles isn't actually 12, it actually is the damage combined with the projectile and the item together.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.width = 94;
             Item.height = 117;
@@ -26,7 +42,7 @@ namespace UnboundReverie.Content.Items.Ammo.Archetypal
             Item.value = 45000;
             Item.rare = ItemRarityID.Red;
             Item.shoot = ModContent.ProjectileType<Projectiles.Bullets.ArchetypalBulletProjectile>(); // The projectile that weapons fire when using this item as ammunition.
-            Item.shootSpeed = 18f; // The speed of the projectile. This value equivalent to Silver Bullet since ExampleBullet's Projectile.extraUpdates is 1.
+            Item.shootSpeed = 1650f; // The speed of the projectile. This value equivalent to Silver Bullet since ExampleBullet's Projectile.extraUpdates is 1.
             Item.ammo = AmmoID.Bullet; // The ammo class this ammo belongs to.
             Item.masterOnly = true;
         }
@@ -34,8 +50,8 @@ namespace UnboundReverie.Content.Items.Ammo.Archetypal
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe(900);
-            recipe.AddIngredient(Mod, "NightmareBullet", 900);
+            Recipe recipe = CreateRecipe(4000);
+            recipe.AddIngredient(Mod, "NightmareBullet", 4000);
             recipe.AddIngredient(ItemID.LunarBar, 1);
             recipe.AddIngredient(ItemID.FragmentVortex, 1);
             recipe.AddTile(TileID.LunarCraftingStation);

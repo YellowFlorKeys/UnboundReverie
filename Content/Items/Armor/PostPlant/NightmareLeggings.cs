@@ -11,9 +11,18 @@ namespace UnboundReverie.Content.Items.Armor.PostPlant
     [AutoloadEquip(EquipType.Legs)]
     public class NightmareLeggings : ModItem
     {
-        public static readonly int MoveSpeedBonus = 24;
+        public static readonly float moveSpeedMulti = 2.2f;
+        public static readonly float runAccelerationUp = 5f;
+        public static readonly float runSlowdownUp = 5f;
+        public static readonly int maxReverieUp = 1000000;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeedBonus);
+        public static readonly object[] TooltipValues =
+            {
+            moveSpeedMulti, runAccelerationUp,
+            runSlowdownUp, maxReverieUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
@@ -21,14 +30,13 @@ namespace UnboundReverie.Content.Items.Armor.PostPlant
             Item.height = 18; // Height of the item
             Item.value = Item.sellPrice(gold: 22); // How many coins the item is worth
             Item.rare = ItemRarityID.Yellow; // The rarity of the item
-            Item.defense = 30; // The amount of defense the item will give when equipped
+            Item.defense = 29; // The amount of defense the item will give when equipped
             Item.masterOnly = true;
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.moveSpeed += MoveSpeedBonus / 100f; // Increase the movement speed of the player
-            player.runSlowdown += 1f;
+            player.moveSpeed += moveSpeedMulti; // Increase the movement speed of the player
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
             modPlayer.MaxReverie2 += 1000000;
 
@@ -47,6 +55,12 @@ namespace UnboundReverie.Content.Items.Armor.PostPlant
             player.buffImmune[BuffID.Slimed] = true;
             player.buffImmune[BuffID.VortexDebuff] = true;
 
+        }
+
+        public static void PostUpdateRunSpeeds(Player player)
+        {
+            player.runSlowdown += runSlowdownUp;
+            player.runAcceleration += runAccelerationUp;
         }
 
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.

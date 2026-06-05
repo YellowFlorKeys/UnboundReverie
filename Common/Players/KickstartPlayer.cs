@@ -1,38 +1,27 @@
 ﻿using System.Collections.Generic;
-using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TItem = Terraria.Item; // Alias para evitar conflicto
 
 namespace UnboundReverie.Common.Players
 {
+    /// <summary>
+    /// Da un empujón al jugador al darle objetos útiles extra para la exploración del comienzo del juego y construcción de viviendas para PNJs
+    /// </summary>
     public class KickstartPlayer : ModPlayer
     {
+        public override bool IsLoadingEnabled(Mod mod) => 
+            ModContent.GetInstance<Configurations.ServerSideSettings>().KickstartNewPlayer;
         public override IEnumerable<TItem> AddStartingItems(bool mediumCoreDeath) //Bonus a jugadores de núcleo medio
         {
-            if (mediumCoreDeath)
-            {
-                return new[] {
-                    new TItem(ItemID.HealingPotion)
-                };
-            }
             // Objetos extra para todo jugador recién creado
             return new[] {
-                new TItem(ItemID.Chest, 18),
-                new TItem(ItemID.GoldOre, 150),
-                new TItem(ItemID.Torch, 333),
-                new TItem(ItemID.Cloud, 25),
-                new TItem(ItemID.HoneyBed, 1),
-                new TItem(ItemID.PearlwoodTable, 12),
-                new TItem(ItemID.PearlwoodChair, 12),
-                new TItem(ItemID.Wood, 300),
-                new TItem(ItemID.StoneBlock, 300)
+                new TItem(ItemID.CoralTorch, 9000),
+                new TItem(ItemID.HoneyBed, 6),
+                new TItem(ItemID.ObsidianTable, 18),
+                new TItem(ItemID.ObsidianChair, 18),
+                new TItem(ItemID.ObsidianPlatform, 9000),
             };
-        }
-
-        public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<TItem>> itemsByMod, bool mediumCoreDeath)
-        {
-            itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.IronAxe);
         }
     }
 }

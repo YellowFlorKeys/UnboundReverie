@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Steamworks;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,6 +7,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Localization;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
@@ -21,15 +23,23 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.accessory = true;
 
             Item.defense = 8;
-            Item.lifeRegen = 4;
             Item.masterOnly = true;
         }
+
+        public static readonly int lifeRegenUp = 8;
+        public static readonly float enduranceUp = 10f;
+        public static readonly float thornsUp = 50f;
+        public static readonly float lifeRegenTimeUp = 1.5f;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(lifeRegenUp, enduranceUp, thornsUp, lifeRegenTimeUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.endurance += 0.1f;
-            player.thorns += 0.5f;
+            player.lifeRegen += lifeRegenUp;
+            player.endurance += enduranceUp / 100f;
+
+            player.thorns += thornsUp;
             player.noKnockback = true;
-            player.lifeRegenTime *= 1.5f;
+            player.lifeRegenTime *= lifeRegenTimeUp;
         }
         public override void AddRecipes()
         {

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 
@@ -24,11 +25,16 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+        public static readonly float armorPierceMulti = 3;
+        public static readonly float damageUp = 15f;
+        public static readonly float critChanceUp = 20f;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(armorPierceMulti, damageUp, critChanceUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetArmorPenetration<GenericDamageClass>() += 15;
-            player.GetCritChance<GenericDamageClass>() += 0.1f;
-            player.GetDamage<GenericDamageClass>() += 0.1f;
+            player.GetArmorPenetration<GenericDamageClass>() *= armorPierceMulti;
+            player.GetCritChance<GenericDamageClass>() += critChanceUp/100f;
+            player.GetDamage<GenericDamageClass>() += damageUp/100f;
         }
         public override void AddRecipes()
         {

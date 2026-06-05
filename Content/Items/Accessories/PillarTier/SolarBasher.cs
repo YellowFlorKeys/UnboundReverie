@@ -25,15 +25,32 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float attackSpeedUp = 80;
+        public static readonly float damageUp = 100;
+        public static readonly float critChanceUp = 60;
+        public static readonly int armorPierceUp = 200;
+        public static readonly int lifeStealUp = 20;
+
+        public static readonly object[] TooltipValue =
+        {
+            attackSpeedUp, damageUp, critChanceUp, armorPierceUp, lifeStealUp
+        };
+
+        public override Terraria.Localization.LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValue);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed<MeleeDamageClass>() += 0.3f;
-            player.GetDamage<MeleeDamageClass>() += 0.4f;
-            player.GetCritChance<MeleeDamageClass>() += 0.2f;
-            player.GetArmorPenetration<MeleeDamageClass>() += 40;
-            player.lifeSteal += 10;
+            player.GetAttackSpeed<MeleeDamageClass>() += attackSpeedUp / 100f;
+            player.GetDamage<MeleeDamageClass>() += damageUp / 100f;
+            player.GetCritChance<MeleeDamageClass>() += critChanceUp;
+            player.GetArmorPenetration<MeleeDamageClass>() += armorPierceUp;
+            player.lifeSteal += lifeStealUp;
 
             player.meleeScaleGlove = true;
+            player.yoyoGlove = true;
+            player.yoyoString = true;
+            player.kbGlove = true;
         }
         public override void AddRecipes()
         {

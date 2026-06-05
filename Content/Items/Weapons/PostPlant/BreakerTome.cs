@@ -2,28 +2,29 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
+using UnboundReverie.Content.Projectiles.TomeBolts;
 
 namespace UnboundReverie.Content.Items.Weapons.PostPlant
 {
 
     public class BreakerTome : ReverieItem
     {
-        public override long ReverieCost => 40000;
+        public override long ReverieCost => 110000; // 550000 per second
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ProjectileID.ShadowBeamFriendly, 30, 14, 19);
+            Item.DefaultToStaff(ModContent.ProjectileType<BreakerTomeProjectile>(), 1.5f, 12, 38);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item9;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(100, 10, 100);
+            Item.SetWeaponValues(112, 15, 251);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 

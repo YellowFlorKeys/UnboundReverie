@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class FieryStaff : ReverieItem
     {
-        public override long ReverieCost => 6000;
+        public override long ReverieCost => 8700; //29000 per s
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<FlareBolt>(), 5, 21, 10);
+            Item.DefaultToStaff(ModContent.ProjectileType<FlareBolt>(), 5, 18, 20);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 2f;
 
@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(64, 9, 44);
+            Item.SetWeaponValues(67, 9, 96);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.LightRed4, 40000);

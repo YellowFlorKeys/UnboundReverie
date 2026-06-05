@@ -1,5 +1,5 @@
 ﻿using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Items;
+using UnboundReverie.Common.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -28,7 +28,7 @@ namespace UnboundReverie.Common.UI
 			// UIElement is invisible and has no padding.
 			area = new UIElement();
 			area.Left.Set(-area.Width.Pixels - 600, 1f); // Place the resource bar to the left of the hearts.
-			area.Top.Set(20, 0f); // Placing it just a bit below the top of the screen.
+			area.Top.Set(2, 0f); // Placing it just a bit below the top of the screen.
 			area.Width.Set(182, 0f); // We will be placing the following 2 UIElements within this 182x60 area.
 			area.Height.Set(60, 0f);
 
@@ -38,27 +38,31 @@ namespace UnboundReverie.Common.UI
 			barFrame.Width.Set(138, 0f);
 			barFrame.Height.Set(34, 0f);
 
-			text = new UIText("0/0", 0.8f); // text to show stat
+			text = new UIText("0/0", 1f); // text to show stat
 			text.Width.Set(138, 0f);
 			text.Height.Set(34, 0f);
-			text.Top.Set(40, 0f);
+			text.Top.Set(32, 0f);
 			text.Left.Set(0, 0f);
 
-			gradientA = new Color(255, 16, 240); // A neon pink
-			gradientB = new Color(255, 182, 193); // A light pink
+			gradientA = new Color(255, 93, 192);
+			gradientB = new Color(128, 0, 192); 
 
 			area.Append(text);
 			area.Append(barFrame);
 			Append(area);
 		}
 
-		/*public override void Draw(SpriteBatch spriteBatch) {
-			// This prevents drawing unless we are using an ExampleCustomResourceWeapon
-			if (Main.LocalPlayer.HeldItem.ModItem is not ExampleCustomResourceWeapon)
+		public override void Draw(SpriteBatch spriteBatch) {
+            // Estas tres sig. líneas ocultan la barra de recursos a menos que el jugador esté sosteniendo un objeto que cuente como ReverieDamageClass
+
+            var reverieDamageClass = ModContent.GetInstance<ReverieDamageClass>();
+
+			// Debug: Usar CountsAsClass en lugar de invocar la propiedad DamageType como método.
+			if (!Main.LocalPlayer.HeldItem.CountsAsClass(reverieDamageClass))
 				return;
 
 			base.Draw(spriteBatch);
-		}*/
+		}
 
 		// Here we draw our UI
 		protected override void DrawSelf(SpriteBatch spriteBatch) {
@@ -88,11 +92,17 @@ namespace UnboundReverie.Common.UI
 		}
 
 		public override void Update(GameTime gameTime) {
-			/*if (Main.LocalPlayer.HeldItem.ModItem is not ExampleCustomResourceWeapon)
-				return;*/
 
-			var modPlayer = Main.LocalPlayer.GetModPlayer<ReveriePlayer>();
-			// Setting the text per tick to update and show our resource values.
+            // Estas tres sig. líneas ocultan la barra de recursos a menos que el jugador esté sosteniendo un objeto que cuente como ReverieDamageClass
+            
+			var reverieDamageClass = ModContent.GetInstance<ReverieDamageClass>();
+
+			// Debug: Usar CountsAsClass en lugar de invocar la propiedad DamageType como método.
+			if (!Main.LocalPlayer.HeldItem.CountsAsClass(reverieDamageClass))
+				return;
+
+			// Actualizar el texto de la barra por fotograma
+            var modPlayer = Main.LocalPlayer.GetModPlayer<ReveriePlayer>();
 			text.SetText(ReverieUISystem.ReverieText.Format(modPlayer.Reverie, modPlayer.MaxReverie2));
 			base.Update(gameTime);
 		}

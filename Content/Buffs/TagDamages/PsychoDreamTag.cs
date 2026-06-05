@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Buffs.TagDamages
 
     public class PsychoDreamTagDamage : ModBuff
     {
-        public static readonly int TagDamagePercent = 100;
+        public static readonly int TagDamagePercent = 160;
         public static readonly float TagDamageMultiplier = TagDamagePercent / 100f;
 
         public override void SetStaticDefaults()

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Localization;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Accessories.Basic
@@ -21,22 +22,30 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             Item.accessory = true;
 
             Item.defense = 6;
-            Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly int lifeRegenUp = 4;
+        public static readonly int manaRegenUp = 4;
+        public static readonly int lifeRegenCountUp = 12;
+        public static readonly int manaRegenCountUp = 12;
+        public static readonly int lifeMaxUp = 50;
+        public static readonly float enduranceUp = 5f;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(lifeRegenUp, manaRegenUp, lifeRegenCountUp, manaRegenCountUp, lifeMaxUp, enduranceUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.lifeRegen += 3;
-            player.manaRegen += 3;
-            player.lifeRegenCount += 3;
-            player.manaRegenCount += 3;
-            player.statLifeMax2 += 50;
-            player.endurance += 0.05f;
+            player.lifeRegen += lifeRegenUp;
+            player.manaRegen += manaRegenUp;
+            player.lifeRegenCount += lifeRegenCountUp;
+            player.manaRegenCount += manaRegenCountUp;
+            player.statLifeMax2 += lifeMaxUp;
+            player.endurance += enduranceUp/100f;
         }
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ItemID.DemoniteBar, 3);
+            recipe.AddIngredient(ItemID.DemoniteBar, 2);
             recipe.AddIngredient(ItemID.Dynamite, 1);
             recipe.AddIngredient(ItemID.Ruby, 1);
             recipe.AddIngredient(ItemID.Diamond, 1);

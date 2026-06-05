@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 
@@ -24,12 +25,16 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float enduranceUp = 10f;
+        public static readonly float lifeStealUp = 50f;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(enduranceUp, lifeStealUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.endurance += 0.05f;
+            player.endurance += enduranceUp/100f;
             player.waterWalk2 = true;
-            player.lifeSteal += 0.5f;
-            player.immuneTime += 15;
+            player.lifeSteal += lifeStealUp/100f;
         }
         public override void AddRecipes()
         {

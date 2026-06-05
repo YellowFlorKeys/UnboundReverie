@@ -3,7 +3,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Buffs.TagDamages;
 using UnboundReverie.Content.Projectiles.Whips;
@@ -15,7 +15,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(PlasmaTagDamage.TagDamagePercent);
 
-        public override long ReverieCost => 1400;
+        public override long ReverieCost => 3360; //8400
 
         public override void SetDefaults()
         {
@@ -24,7 +24,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(55, 5, 40);
+            Item.SetWeaponValues(75, 5, 40); // Sets damage, knockback, and bonus critical strike chance.
 
             Item.SetShopValues(ItemRarityColor.Orange3, 20000);
 

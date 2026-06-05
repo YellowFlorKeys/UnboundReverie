@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 
@@ -24,12 +25,17 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+        public static readonly float reveriePercentAttackRateUp = 10f;
+        public static readonly float reveriePercentCritRateUp = 20f;
+        public static readonly float reverieDamageUp = 15f;
+        public static readonly float manaCostDown = 50f;
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(reveriePercentAttackRateUp, reveriePercentCritRateUp, reverieDamageUp, manaCostDown);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed<ReverieDamageClass>() += 0.1f;
-            player.GetCritChance<ReverieDamageClass>() += 0.2f;
-            player.GetDamage<ReverieDamageClass>() += 0.15f;
-            player.manaCost -= 0.5f;
+            player.GetAttackSpeed<ReverieDamageClass>() += reveriePercentAttackRateUp / 100f;
+            player.GetCritChance<ReverieDamageClass>() += reveriePercentCritRateUp / 100f;
+            player.GetDamage<ReverieDamageClass>() += reverieDamageUp / 100f;
+            player.manaCost -= manaCostDown / 100f;
         }
         public override void AddRecipes()
         {

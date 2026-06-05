@@ -2,7 +2,7 @@
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class MetalStaff : ReverieItem
     {
-        public override long ReverieCost => 1300;
+        public override long ReverieCost => 3060; //9180
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<WreckingBall>(), 5, 20, 8);
+            Item.DefaultToStaff(ModContent.ProjectileType<WreckingBall>(), 5f, 20, 22);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 2f;
 
@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(49, 8, 32);
+            Item.SetWeaponValues(49, 8, 80);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Orange3, 20000);

@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria;
 using UnboundReverie.Common.Players;
+using Terraria.Localization;
 
 namespace UnboundReverie.Content.Items.Accessories.PillarTier
 {
@@ -26,7 +27,7 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             // Fly time: 180 ticks = 3 seconds
             // Fly speed: 9
             // Acceleration multiplier: 2.5
-            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new WingStats(225000000, 30f, 6.3f);
+            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new WingStats(flyTime*60, flySpeed, accelerationMulti, true, accelerationMulti);
         }
 
         public override void SetDefaults()
@@ -37,29 +38,53 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             Item.rare = ItemRarityID.Red;
             Item.accessory = true;
             Item.masterOnly = true;
+            Item.defense = 102;
         }
+        // Atributos comunes de alas
+        public static readonly int flyTime = 2100000;
+        public static readonly float flySpeed = 14.4f;
+        public static readonly float accelerationMulti = 5.2f;
+        // Atributos de mejora
+        public static readonly long reverieMaxUp = 2000000;
+        public static readonly int reverieRegenUp = 15000;
+        public static readonly float gravityMulti = 4.2f;
+        public static readonly float runSlowdownMulti = 18f;
+        public static readonly float runAccelerationMulti = 12f;
+        public static readonly float runSlowdownUp = 1f;
 
+
+        public static readonly object[] TooltipValues =
+        {
+            flySpeed, accelerationMulti,
+            reverieMaxUp, reverieRegenUp, gravityMulti,
+            runSlowdownUp, runSlowdownMulti, runAccelerationMulti
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
         public override void VerticalWingSpeeds(Player player, ref float ascentWhenFalling, ref float ascentWhenRising,
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
-            ascentWhenFalling = 1f; // Falling glide speed
-            ascentWhenRising = 0.81f; // Rising speed
-            maxCanAscendMultiplier = 1.8f;
-            maxAscentMultiplier = 6.3f;
-            constantAscend = 0.33f;
+            ascentWhenFalling = 0.06f; // Falling glide speed
+            ascentWhenRising = 4.5f; // Rising speed
+            maxCanAscendMultiplier = 4.5f;
+            maxAscentMultiplier = 7.5f;
+            constantAscend = 4.5f;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.MaxReverie2 += 6000000;
-            modPlayer.ReverieRegen += 15000;
-            player.gravity *= 3;
+            modPlayer.MaxReverie2 += reverieMaxUp;
+            modPlayer.ReverieRegen += reverieRegenUp;
+            player.gravity *= gravityMulti;
         }
 
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)
         {
-            player.runSlowdown += 12;
-            player.runAcceleration *= 2;
+
+            player.runSlowdown += runSlowdownUp;
+            player.runSlowdown *= runSlowdownMulti;
+            acceleration += runSlowdownUp;
+            acceleration *= runAccelerationMulti;
         }
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()

@@ -8,9 +8,9 @@ using Terraria.Enums;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Items.Weapons.Basic.Sentry;
+using UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
 namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
@@ -47,7 +47,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
 
     #region Ítem de Invocación de Sentry
     /// <summary>
-    /// Ítem de invocación que convoca la sentry AuraWisp.
+    /// Ítem de invocación que convoca la sentry.
     /// En lugar de invocar una torreta estática, invoca una sentry que orbita alrededor del jugador y ataca a enemigos cercanos.
     /// </summary>
     public class OrbitalWrecker : ReverieItem
@@ -64,7 +64,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(28, 3, 33);
+            Item.SetWeaponValues(7, 3, 33);
             Item.mana = 70;
             Item.width = 32;
             Item.height = 32;
@@ -96,6 +96,13 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
             proj.originalDamage = Item.damage;
             return false;
         }
+        public override bool CanUseItem(Player player)
+        {
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<DemolitionNuke>()] >= player.maxTurrets / 2)
+                return false; // Consume 2 ranuras de invocación, así que limita a la mitad del máximo permitido.
+
+            return base.CanUseItem(player);
+        }
 
         // Receta: requiere derrotar a la Reina Abeja (por el uso de BeeWax) y MeteoriteBar.
         public override void AddRecipes()
@@ -111,15 +118,14 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
 
     #region Proyectil de la Sentry (Orbital Mejorada)
     /// <summary>
-    /// Lógica del proyectil que representa la sentry AuraWisp.
-    /// Ahora orbita alrededor del jugador, ataca a enemigos con mayor rango y frecuencia, y 
-    /// posee un “último acto” persistente tras la muerte del jugador.
+    /// Lógica del proyectil que representa la sentry.
+    /// Orbita alrededor del jugador, ataca a enemigos con mayor rango y frecuencia
     /// </summary>
     public class DemolitionNuke : ModProjectile
     {
         // Parámetros de órbita
         private const float RotationSpeed = 0.06f;      // Velocidad angular de rotación (radianes por tick)
-        private const float OrbitRadius = 96f;         // Distancia desde el jugador para la órbita
+        private const float OrbitRadius = 110f;         // Distancia desde el jugador para la órbita
 
         public override void SetStaticDefaults()
         {
@@ -168,8 +174,8 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
             // Permite que la sentry persista unos segundos tras la muerte del jugador (último acto heroico).
             if (player.dead)
             {
-                if (Projectile.timeLeft < 600)
-                    Projectile.timeLeft = 600; // Permanece 5 segundos extra
+                if (Projectile.timeLeft < 300)
+                    Projectile.timeLeft = 300; // Permanece 5 segundos extra
                 // En estado de "último acto", se omite la búsqueda de objetivos y ataque.
             }
             else if (!player.HasBuff(ModContent.BuffType<OrbitalWreckerBuff>()))
@@ -201,17 +207,17 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
                 float minDist = detectionRange;
                 foreach (NPC npc in Main.npc)
                 {
-                    if (npc.CanBeChasedBy() && Vector2.Distance(npc.Center, Projectile.Center) < minDist)
+                    if (npc.CanBeChasedBy() && (npc.damage > 0 || npc.lifeMax > 9) && Vector2.Distance(npc.Center, Projectile.Center) < minDist)
                     {
                         minDist = Vector2.Distance(npc.Center, Projectile.Center);
                         target = npc;
                     }
                 }
 
-                // Si se detecta un enemigo, ataca cada 20 ticks.
+                // Si se detecta un enemigo, ataca cada n ticks.
                 if (target != null && Main.myPlayer == Projectile.owner)
                 {
-                    if (Projectile.ai[0] % 20 == 0)
+                    if (Projectile.ai[0] % 33 == 0)
                     {
                         // Calcula la dirección hacia el objetivo y dispara el proyectil WreckingBall.
                         Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 
@@ -24,11 +25,18 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly int maxMinionsUp = 2;
+        public static readonly int maxTurretsUp = 2;
+        public static readonly float summonDamageUp = 20f;
+        public static readonly int manaRegenUp = 10;
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(maxMinionsUp, maxTurretsUp, summonDamageUp, manaRegenUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.maxMinions += 2;
-            player.maxTurrets += 2;
-            player.GetDamage<SummonDamageClass>() += 0.2f;
+            player.maxMinions += maxMinionsUp;
+            player.maxTurrets += maxTurretsUp;
+            player.GetDamage<SummonDamageClass>() += summonDamageUp / 100f;
+            player.manaRegen += manaRegenUp;
         }
         public override void AddRecipes()
         {

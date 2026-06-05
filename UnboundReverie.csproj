@@ -32,8 +32,6 @@
 	<ItemGroup>
 	  <Compile Remove="Common\Players\MiningEnhancer.cs" />
 	  <Compile Remove="Common\Systems\DownedBossSystem.cs" />
-	  <Compile Remove="Content\Placeable\AuraShaperAltar.cs" />
-	  <Compile Remove="Content\Tiles\AuraShaperAltar.cs" />
 	  <Compile Remove="UnboundReverie.ModCalls.cs" />
 	</ItemGroup>
 	<ItemGroup>
@@ -41,10 +39,7 @@
 	  <None Remove="Content\Tiles\AuraShaperAltar.png" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="Content\Items\Ammo\Oneiric\" />
 	  <Folder Include="Content\Items\Armor\PillarTier\" />
-	  <Folder Include="Content\Placeable\" />
-	  <Folder Include="Content\Tiles\" />
 	</ItemGroup>
 
 	<!-- References -->

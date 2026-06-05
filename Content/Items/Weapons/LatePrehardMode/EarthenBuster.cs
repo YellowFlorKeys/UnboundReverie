@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 
 namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
     // ExampleRocketLauncher will inherit the variants specified by the Rocket Launcher weapon
     public class EarthenBuster : ReverieItem
     {
-        public override long ReverieCost => 4000;
+        public override long ReverieCost => 9300; // 27900 per s
         public override void SetStaticDefaults()
         {
             // This line lets ExampleRocketLauncher act like a normal RocketLauncher in regard to any variant projectiles
@@ -35,14 +35,12 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
         public override void SetDefaults()
         {
-            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 22f, hasAutoReuse: true);
+            Item.DefaultToRangedWeapon(ProjectileID.RocketI, AmmoID.Rocket, singleShotTime: 20, shotVelocity: 9.3f, hasAutoReuse: true);
             Item.width = 18;
             Item.height = 11;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 49;
-            Item.crit = 27;
-            Item.knockBack = 5.2f;
+            Item.SetWeaponValues(48, 5f, 32); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(gold: 4);
             Item.rare = ItemRarityID.LightRed;

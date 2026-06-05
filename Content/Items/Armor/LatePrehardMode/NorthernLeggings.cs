@@ -11,26 +11,33 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
     [AutoloadEquip(EquipType.Legs)]
     public class NorthernLeggings : ModItem
     {
-        public static readonly int MoveSpeedBonus = 12;
+        public static readonly float moveSpeedMulti = 1.4f;
+        public static readonly float runAccelerationUp = 3f;
+        public static readonly float runSlowdownUp = 3f;
+        public static readonly int maxReverieUp = 40000;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeedBonus);
+        public static readonly object[] TooltipValues =
+            {
+            moveSpeedMulti, runAccelerationUp,
+            runSlowdownUp, maxReverieUp
+        };
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         public override void SetDefaults()
         {
             Item.width = 18; // Width of the item
             Item.height = 18; // Height of the item
             Item.value = Item.sellPrice(gold: 5); // How many coins the item is worth
-            Item.rare = ItemRarityID.Orange; // The rarity of the item
+            Item.rare = ItemRarityID.LightRed; // The rarity of the item
             Item.defense = 14; // The amount of defense the item will give when equipped
             Item.masterOnly = true;
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.moveSpeed += MoveSpeedBonus / 100f; // Increase the movement speed of the player
-            player.runSlowdown += 0.6f;
+            player.moveSpeed += moveSpeedMulti; // Increase the movement speed of the player
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.MaxReverie2 += 30000;
+            modPlayer.MaxReverie2 += maxReverieUp;
 
             //Immunity to slowing debuffs
             player.buffImmune[BuffID.Slow] = true;
@@ -46,7 +53,11 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
             player.buffImmune[BuffID.Slimed] = true;
             player.buffImmune[BuffID.Weak] = true;
         }
-
+        public static void PostUpdateRunSpeeds(Player player)
+        {
+            player.runSlowdown += runSlowdownUp;
+            player.runAcceleration += runAccelerationUp;
+        }
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {

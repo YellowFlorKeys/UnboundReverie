@@ -25,17 +25,36 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float attackSpeedUp = 80;
+        public static readonly float damageUp = 100;
+        public static readonly float critChanceUp = 60;
+        public static readonly int armorPierceUp = 200;
+        public static readonly int lifeStealUp = 20;
+        public static readonly int manaRegenUp = 300;
+        public static readonly int manaRegenCountMulti = 5;
+        public static readonly int manaMaxMulti = 2;
+        public static readonly float manaCostDown = 20;
+
+        public static readonly object[] TooltipValue =
+        {
+            attackSpeedUp, damageUp, critChanceUp, armorPierceUp, lifeStealUp,
+            manaRegenUp, manaRegenCountMulti, manaMaxMulti, manaCostDown
+        };
+
+        public override Terraria.Localization.LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValue);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetAttackSpeed<MagicDamageClass>() += 0.3f;
-            player.GetDamage<MagicDamageClass>() += 0.4f;
-            player.GetCritChance<MagicDamageClass>() += 0.2f;
-            player.GetArmorPenetration<MagicDamageClass>() += 40;
-            player.lifeSteal += 10;
+            player.GetAttackSpeed<MagicDamageClass>() += attackSpeedUp/100f;
+            player.GetDamage<MagicDamageClass>() += damageUp/100f;
+            player.GetCritChance<MagicDamageClass>() += critChanceUp;
+            player.GetArmorPenetration<MagicDamageClass>() += armorPierceUp;
+            player.lifeSteal += lifeStealUp;
 
-            player.manaRegen += 15;
-            player.manaRegenCount += 60;
-            player.statManaMax2 += 100;
+            player.manaRegen += manaRegenUp;
+            player.manaRegenCount *= manaRegenCountMulti;
+            player.statManaMax2 *= manaMaxMulti;
+            player.manaCost -= manaCostDown/100f;
         }
         public override void AddRecipes()
         {

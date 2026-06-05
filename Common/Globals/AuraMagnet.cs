@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
-using Terraria.ID;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace UnboundReverie.Common.Globals
@@ -19,8 +13,8 @@ namespace UnboundReverie.Common.Globals
         }
         public override void GrabRange(Terraria.Item item, Player player, ref int grabRange)
         {
-                // Aumenta el rango de recogida en 213 píxeles.
-                grabRange += 510;
+                // Aumenta el rango de recogida en 5100 pixeles.
+                grabRange += 5100;
         }
 
     }

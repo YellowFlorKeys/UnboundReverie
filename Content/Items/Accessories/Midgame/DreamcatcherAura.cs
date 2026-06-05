@@ -1,101 +1,188 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
+using UnboundReverie.Common.Players.Grazes;
+using UnboundReverie.Common.Players.Parrys;
 
 namespace UnboundReverie.Content.Items.Accessories.Midgame
 {
-    public class DreamcatcherAura : ModItem
-    {
+	public class DreamcatcherAura : ModItem
+	{
 
-        public override void SetDefaults()
-        {
-            Item.width = 32;
-            Item.height = 32;
-            Item.value = 510000;
-            Item.rare = ItemRarityID.Lime;
-            Item.accessory = true;
+		public override void SetDefaults()
+		{
+			Item.width = 32;
+			Item.height = 32;
+			Item.value = 510000;
+			Item.rare = ItemRarityID.Lime;
+			Item.accessory = true;
 
-            Item.defense = 63;
-            Item.lifeRegen = 1;
-            Item.masterOnly = true;
-        }
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            Player.jumpSpeed += 6;
-            Player.jumpHeight += 36;
-            player.runSlowdown += 0.4f;
-            player.moveSpeed += 3.5f;
-            player.pickSpeed -= 0.9f;
-            player.maxFallSpeed += 22;
-            player.blockRange += 50;
-            player.tileSpeed -= 0.8f;
+			Item.defense = 63;
+			Item.lifeRegen = 1;
+			Item.masterOnly = true;
+		}
+		// Atributos de mejora
+		public static readonly float jumpSpeedUp = 15;
+		public static readonly int jumpHeightUp = 40;
+		public static readonly float runSlowdownMulti = 3f;
+		public static readonly float runAccelerationMulti = 4f;
+		public static readonly float moveSpeedUp = 11f;
+		public static readonly float pickRateDown = 90f;
+		public static readonly float maxFallSpeedUp = 27;
+		public static readonly int blockRangeUp = 50;
+		public static readonly int lifeRegenUp = 24;
+		public static readonly int lifeRegenCountUp = 135;
+		public static readonly float lifeRegenTimeMulti = 5f;
+		public static readonly int lifeMaxUp = 150;
+		public static readonly int thornsUp = 60;
+		public static readonly float enduranceUp = 30;
+		public static readonly float lifeStealUp = 60f;
+		public static readonly float manaCostDown = 60f;
+		public static readonly int manaRegenUp = 60;
+		public static readonly int manaRegenCountUp = 240;
+		public static readonly int manaMaxUp = 150;
+		public static readonly float tileSpeedMulti = 2;
+		public static readonly int immuneTimeUp = 3;
+		public static readonly float whipRangeUp = 100f;
+		public static readonly int maxMinionsUp = 3;
+		public static readonly int maxTurretsUp = 4;
+		public static readonly float summonPercentDamageUp = 25f;
+		public static readonly float reveriePercentDamageUp = 75f;
+		public static readonly float reveriePercentAttackSpeedUp = 70f;
+		public static readonly float reveriePercentCritChanceUp = 80f;
+		public static readonly float genericPercentDamageUp = 55f;
+		public static readonly float genericPercentCritChanceUp = 25f;
+		public static readonly float genericPercentAttackSpeedUp = 140f;
+		public static readonly float armorPierceMulti = 9;
+		public static readonly long reverieMaxUp = 900000;
+		public static readonly int reverieRegenUp = 1800;
+		public static readonly int parryDurationBonusUp = 90;
+		public static readonly int parryCooldownDrop = 5;
 
-            player.lifeRegen += 10;
-            player.lifeRegenCount += 50;
-            player.lifeRegenTime *= 2.5f;
-            player.manaCost -= 0.5f;
-            player.manaRegen += 6;
-            player.manaRegenCount += 50;
-            player.statLifeMax2 += 150;
-            player.statManaMax2 += 150;
-            player.endurance += 0.25f;
-            player.lifeSteal += 0.6f;
+		public static readonly int parryResourceBonusUp = 50;
+		public static readonly int parryResourceMaxUp = 400;
+		public static readonly int DreamOsmoticForceUp = 100;
+		public static readonly int DreamOverdrivenForceUp = 200;
 
-            player.whipRangeMultiplier += 1f;
-            player.maxMinions += 4;
-            player.maxTurrets += 4;
-            player.GetDamage<SummonDamageClass>() += 0.2f;
+		public static readonly int grazeRadiusBonusUp = 18;
+		public static readonly float grazePowerRaise = 1f;
 
+		public static readonly object[] tooltipValues = { //37
+			jumpSpeedUp, jumpHeightUp,
+			runSlowdownMulti, runAccelerationMulti, 
+			moveSpeedUp, pickRateDown,
+			maxFallSpeedUp, blockRangeUp,
+			lifeRegenUp, lifeRegenCountUp,
+			lifeRegenTimeMulti, lifeMaxUp, 
+			thornsUp, enduranceUp, 
+			lifeStealUp, manaCostDown,
+			manaRegenUp, manaRegenCountUp, 
+			manaMaxUp, tileSpeedMulti, 
+			whipRangeUp, 
+			maxMinionsUp, maxTurretsUp,
+			summonPercentDamageUp, reveriePercentDamageUp,
+			reveriePercentAttackSpeedUp, reveriePercentCritChanceUp, 
+			genericPercentDamageUp, genericPercentCritChanceUp,
+			genericPercentAttackSpeedUp, armorPierceMulti, 
+			reverieMaxUp, reverieRegenUp,
+			parryDurationBonusUp, parryCooldownDrop,
+			grazePowerRaise, grazeRadiusBonusUp //till index 36
+			};
 
-            player.shimmerImmune = true;
-            player.lavaImmune = true;
-            player.noKnockback = true;
-            player.autoReuseAllWeapons = true;
-            player.waterWalk2 = true;
-            player.buffImmune[BuffID.Confused] = true;
+		public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(tooltipValues);
 
-            player.GetDamage<ReverieDamageClass>() += 0.75f;
-            player.GetAttackSpeed<ReverieDamageClass>() += 0.7f;
-            player.GetCritChance<ReverieDamageClass>() += 0.8f;
-            player.GetDamage<GenericDamageClass>() += 0.55f;
-            player.GetCritChance<GenericDamageClass>() += 0.25f;
-            player.GetAttackSpeed<GenericDamageClass>() += 1.4f;
-            player.GetArmorPenetration<GenericDamageClass>() += 25;
+		public override void UpdateAccessory(Player player, bool hideVisual)
+		{
+			Player.jumpSpeed += jumpSpeedUp;
+			Player.jumpHeight += jumpHeightUp;
 
-            var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.MaxReverie2 += 900000;
-            modPlayer.ReverieRegen += 1800;
+			player.moveSpeed += moveSpeedUp;
+			player.pickSpeed -= pickRateDown;
+			player.maxFallSpeed += maxFallSpeedUp;
+			player.blockRange += blockRangeUp;
+			player.tileSpeed -= lifeRegenUp;
 
-            player.buffImmune[BuffID.Confused] = true;
+			player.lifeRegen += lifeRegenUp;
+			player.lifeRegenCount += lifeRegenCountUp;
+			player.lifeRegenTime *= lifeRegenTimeMulti;
+			player.statLifeMax2 += lifeMaxUp;
+			player.thorns += thornsUp;
+			player.endurance += enduranceUp/100f;
+			player.lifeSteal += lifeStealUp;
+			player.statManaMax2 += manaMaxUp;
+			player.manaCost -= manaCostDown/100f;
+			player.manaRegen += manaRegenUp;
+			player.manaRegenCount += manaRegenCountUp;
 
-            player.tileSpeed *= 15;
-            // Mejora del parry
-            // Obtiene la instancia del mod player DreamParry:
-            var parryPlayer = player.GetModPlayer<DreamParry>();
-            // Aumenta la duración del parry en Ticks
-            parryPlayer.ParryDurationBonus += 90;
-            // Reduce el cooldown en Ticks:
-            parryPlayer.ParryCooldownBonus -= 6;
-            // Aumenta el daño reflejado (según vida máxima)
-            parryPlayer.ReflectDamageBonus += player.statManaMax2 * 3;
-        }
-        public override void AddRecipes()
-        {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ItemID.SkeletronPrimeMasterTrophy);
-            recipe.AddIngredient(Mod, "PrismaticAura");
-            recipe.AddIngredient(Mod, "MysticCoin");
-            recipe.AddIngredient(Mod, "AuraArtifact");
-            recipe.AddIngredient(Mod, "SoulBeads");
-            recipe.AddTile(TileID.MythrilAnvil);
-            recipe.Register();
-        }
-    }
+			player.tileSpeed *= tileSpeedMulti;
+
+			player.whipRangeMultiplier += whipRangeUp/100f;
+			player.maxMinions += maxMinionsUp;
+			player.maxTurrets += maxTurretsUp;
+			player.GetDamage<SummonDamageClass>() += summonPercentDamageUp/100f;
+
+			player.GetDamage<ReverieDamageClass>() += reveriePercentDamageUp/100f;
+			player.GetAttackSpeed<ReverieDamageClass>() += reveriePercentAttackSpeedUp/100f;
+			player.GetCritChance<ReverieDamageClass>() += reveriePercentCritChanceUp;
+			player.GetDamage<GenericDamageClass>() += genericPercentDamageUp/100f;
+			player.GetCritChance<GenericDamageClass>() += genericPercentCritChanceUp;
+			player.GetAttackSpeed<GenericDamageClass>() += genericPercentAttackSpeedUp/100f;
+			player.GetArmorPenetration<GenericDamageClass>() *= armorPierceMulti;
+
+			var modPlayer = player.GetModPlayer<ReveriePlayer>();
+			modPlayer.MaxReverie2 += reverieMaxUp;
+			modPlayer.ReverieRegen += reverieRegenUp;
+
+			// Mejora del parry
+			// Obtiene la instancia del mod player DreamParry:
+			var parryPlayer = player.GetModPlayer<DreamParry>();
+			// Aumenta la duración del parry en Ticks
+			parryPlayer.ParryDurationBonus += parryDurationBonusUp;
+			// Reduce el cooldown en Ticks:
+			parryPlayer.ParryCooldownBonus -= parryCooldownDrop;
+			// Aumenta el daño reflejado (según vida y mana máximas, y espinas)
+			parryPlayer.ReflectDamageBonus += (player.statManaMax2 + player.statLifeMax2*2 + (int)player.thorns*3) * 9;
+
+			var parryCharge = player.GetModPlayer<DreamParryCharge>();
+			parryCharge.ParryResourceBonus += parryResourceBonusUp;
+			parryCharge.MaxParryResource += parryResourceMaxUp;
+			parryCharge.DreamOsmoticForce += DreamOsmoticForceUp;
+			parryCharge.DreamOverdrivenForce += DreamOverdrivenForceUp;
+
+			var grazePlayer = player.GetModPlayer<GrazingPlayer>();
+			grazePlayer.grazeRadiusBonus += grazeRadiusBonusUp;
+
+			player.shimmerImmune = true;
+			player.lavaImmune = true;
+			player.noKnockback = true;
+			player.autoReuseAllWeapons = true;
+			player.waterWalk2 = true;
+			player.buffImmune[BuffID.Confused] = true;
+		}
+		/// <summary>
+		/// This is called after the player's horizontal speeds are modified, which is sometime after PostUpdateMiscEffects is called, and right before the player's horizontal position is updated. Use this to modify maxRunSpeed, accRunSpeed, runAcceleration, and similar variables before the player moves forwards/backwards.
+		/// </summary>
+		public static void PostUpdateRunSpeeds(Player player)
+		{
+
+			player.runAcceleration *= runAccelerationMulti;
+			
+			player.runSlowdown += runSlowdownMulti;
+			player.runSlowdown *= runSlowdownMulti;
+		}
+		public override void AddRecipes()
+		{
+			Recipe recipe = CreateRecipe();
+			recipe.AddIngredient(ItemID.SkeletronPrimeMasterTrophy);
+			recipe.AddIngredient(Mod, "PrismaticAura");
+			recipe.AddIngredient(Mod, "MysticCoin");
+			recipe.AddIngredient(Mod, "AuraArtifact");
+			recipe.AddIngredient(Mod, "SoulBeads");
+			recipe.AddTile(TileID.MythrilAnvil);
+			recipe.Register();
+		}
+	}
 }
 

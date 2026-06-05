@@ -13,13 +13,13 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 		{
 			// Copy values from the Amethyst Hook
 			//Item.CloneDefaults(ItemID.AmethystHook);
-			Item.shootSpeed = 5f; // This defines how quickly the hook is shot.
+			Item.shootSpeed = 15f; // This defines how quickly the hook is shot.
 			Item.shoot = ModContent.ProjectileType<DreamHookProjectile>(); // Makes the item shoot the hook's projectile when used.
 
 			//If you do not use Item.CloneDefaults(), you must set the following values for the hook to work properly:
 			Item.useStyle = ItemUseStyleID.Shoot;
-			Item.useTime = 9;
-			Item.useAnimation = 9;
+			Item.useTime = 2;
+			Item.useAnimation = 2;
 
 			Item.value = 100000;
 			Item.rare = ItemRarityID.Pink;
@@ -55,17 +55,17 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 
 		public override void SetDefaults()
 		{
-			Projectile.CloneDefaults(ProjectileID.IlluminantHook); // Copies the attributes of the Amethyst hook's projectile.
+			Projectile.CloneDefaults(ProjectileID.IlluminantHook); // Copies the attributes of the Illuminant hook's projectile.
 			Projectile.width = 18; // The width of projectile hitbox
 			Projectile.height = 20; // The height of projectile hitbox
 			Projectile.friendly = false; // Can the projectile deal damage to enemies?
 			Projectile.hostile = false; // Can the projectile deal damage to the player?
-            //Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Is the projectile shoot by a ranged weapon?
-            Projectile.timeLeft = 600; // The live time for the projectile (60 = 1 second, so 600 is 10 seconds)
+			//Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Is the projectile shoot by a ranged weapon?
+			Projectile.timeLeft = 9000; // The live time for the projectile (60 = 1 second, so 600 is 10 seconds)
 			Projectile.alpha = 0; // The transparency of the projectile, 255 for completely transparent. (aiStyle 1 quickly fades the projectile in) Make sure to delete this if you aren't using an aiStyle that fades in. You'll wonder why your projectile is invisible.
-			Projectile.light = 0.48f; // How much light emit around the projectile
+			Projectile.light = 1f; // How much light emit around the projectile
 			Projectile.ignoreWater = true; // Does the projectile's speed be influenced by water?
-			Projectile.extraUpdates = 29;
+			Projectile.extraUpdates = 9;
 		}
 
 		// Use this hook for hooks that can have multiple hooks mid-flight: Dual Hook, Web Slinger, Fish Hook, Static Hook, Lunar Hook.
@@ -80,7 +80,7 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 				}
 			}
 
-			return hooksOut <= 2;
+			return hooksOut <= 4;
 		}
 
 		// Use this to kill oldest hook. For hooks that kill the oldest when shot, not when the newest latches on: Like SkeletronHand
@@ -103,10 +103,10 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 		//	}
 		// }
 
-		// Amethyst Hook is 300, Static Hook is 600.
+		// Amethyst Hook is 300, Static Hook is 600 (31.25).
 		public override float GrappleRange()
 		{
-			return 2250f;
+			return 9000f; // 562.5
 		}
 
 		public override void NumGrappleHooks(Player player, ref int numHooks)
@@ -117,19 +117,19 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 		// default is 11, Lunar is 24
 		public override void GrappleRetreatSpeed(Player player, ref float speed)
 		{
-			speed = 81f; // How fast the grapple returns to you after meeting its max shoot distance
+			speed = 130; // How fast the grapple returns to you after meeting its max shoot distance
 		}
 
 		public override void GrapplePullSpeed(Player player, ref float speed)
 		{
-			speed = 77; // How fast you get pulled to the grappling hook projectile's landing position
+			speed = 120; // How fast you get pulled to the grappling hook projectile's landing position
 		}
 
-		// Adjusts the position that the player will be pulled towards. This will make them hang 50 pixels away from the tile being grappled.
+		// Adjusts the position that the player will be pulled towards. This will make them hang 40 pixels away from the tile being grappled.
 		public override void GrappleTargetPoint(Player player, ref float grappleX, ref float grappleY)
 		{
 			Vector2 dirToPlayer = Projectile.DirectionTo(player.Center);
-			float hangDist = 50f;
+			float hangDist = 40f;
 			grappleX += dirToPlayer.X * hangDist;
 			grappleY += dirToPlayer.Y * hangDist;
 		}
@@ -140,17 +140,19 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 			// By default, the hook returns null to apply the vanilla conditions for the given tile position (this tile position could be air or an actuated tile!)
 			// If you want to return true here, make sure to check for Main.tile[x, y].HasUnactuatedTile (and Main.tileSolid[Main.tile[x, y].TileType] and/or Main.tile[x, y].HasTile if needed)
 
-			// We make this hook latch onto trees just like Squirrel Hook
+			// We make this hook don't latch into tiles that are actuated, so we can use it to latch onto blocks that are normally not solid, like platforms
 
-			// Tree trunks cannot be actuated so we don't need to check for that here
+
 			Tile tile = Main.tile[x, y];
-			if (TileID.Sets.IsATreeTrunk[tile.TileType] || tile.TileType == TileID.PalmTree)
+			if (TileID.Sets.Platforms[tile.TileType])
 			{
 				return true;
 			}
-
-			// In any other case, behave like a normal hook
-			return null;
+			else
+			{
+				// If the tile is solid but not a platform, we return false
+				return false;
+			}
 		}
 
 		// Draws the grappling hook's chain.
@@ -176,7 +178,7 @@ namespace UnboundReverie.Content.Items.Tools.Hooks
 				// Draw chain
 				Main.EntitySpriteDraw(chainTexture.Value, center - Main.screenPosition,
 					chainTexture.Value.Bounds, drawColor, chainRotation,
-					chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+					chainTexture.Size() * 0.6f, 1f, SpriteEffects.None, 0);
 			}
 			// Stop vanilla from drawing the default chain.
 			return false;

@@ -3,7 +3,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Buffs.TagDamages;
 using UnboundReverie.Content.Projectiles.Whips;
@@ -15,7 +15,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(FantasyTagDamage.TagDamagePercent);
 
-        public override long ReverieCost => 7000;
+        public override long ReverieCost => 11400; //28100 per s
 
         public override void SetDefaults()
         {
@@ -24,7 +24,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(92, 12, 46);
+            Item.SetWeaponValues(112, 12, 46); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 
             Item.SetShopValues(ItemRarityColor.LightRed4, 40000);
 
@@ -32,7 +32,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             Item.shootSpeed = 1;
 
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTime = 24;
+            Item.useTime = 24; // 5/2 uses per s
             Item.useAnimation = 24;
             Item.UseSound = SoundID.Item152;
             Item.channel = true; // This is used for the charging functionality. Remove it if your whip shouldn't be chargeable.

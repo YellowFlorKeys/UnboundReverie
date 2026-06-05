@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
 
@@ -24,9 +25,18 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
+
+        public static readonly float genericDamageUp = 42.5f;
+
+        public static readonly object[] tooltipValues =
+        {
+            genericDamageUp
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(tooltipValues);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage<GenericDamageClass>() += 0.35f;
+            player.GetDamage<GenericDamageClass>() += genericDamageUp/100f;
         }
         public override void AddRecipes()
         {

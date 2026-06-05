@@ -13,7 +13,7 @@ namespace UnboundReverie.Common.Globals
     /// </summary>
     public class AuraGlobalBuff : GlobalBuff
     {
-        public static LocalizedText RemainingTimeText { get; private set; }
+        /*public static LocalizedText RemainingTimeText { get; private set; }
 
         // Variables para cachear la modificación del nombre de buff
         private static string randomBuffTextCache;
@@ -36,7 +36,7 @@ namespace UnboundReverie.Common.Globals
                     player.buffTime[buffIndex] = maxDuration;
                 }
             }
-        }
+        }*/
 
         /*public override bool PreDraw(SpriteBatch spriteBatch, int type, int buffIndex, ref BuffDrawParams drawParams)
         {
@@ -84,7 +84,7 @@ namespace UnboundReverie.Common.Globals
             }
         }*/
 
-        public override bool RightClick(int type, int buffIndex)
+        /*public override bool RightClick(int type, int buffIndex)
         {
             // Impide que el jugador quite el buff "BeetleMight3" si está parado (velocidad cero)
             if (type == BuffID.BeetleMight3 && Main.LocalPlayer.velocity == Vector2.Zero)
@@ -93,12 +93,12 @@ namespace UnboundReverie.Common.Globals
                 return false;
             }
             return base.RightClick(type, buffIndex);
-        }
+        }*/
 
         /// <summary>
         /// Determina si un buff debe tener el texto animado.
         /// </summary>
-        private static bool IsAnimatedBuff(int type)
+        /*private static bool IsAnimatedBuff(int type)
         {
             return type == BuffID.Regeneration || type == BuffID.Ironskin || type == BuffID.Swiftness;
         }
@@ -129,6 +129,6 @@ namespace UnboundReverie.Common.Globals
                 randomBuffTextCache = new string(characters);
             }
             return randomBuffTextCache;
-        }
+        }*/
     }
 }

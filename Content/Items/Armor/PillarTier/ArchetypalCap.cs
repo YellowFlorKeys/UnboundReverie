@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -20,8 +21,25 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
             // Setting IsTallHat is the only special thing this item does.
             ArmorIDs.Head.Sets.IsTallHat[Item.headSlot] = true;
+
+            SetBonusText = this.GetLocalization("SetBonus").WithFormatArgs(CriticalDamageIncreasePercent, ManaCostIncreasePercent);
         }
         public static LocalizedText SetBonusText { get; private set; }
+
+        public static readonly float ManaCostIncreasePercent = 100f;
+        public static readonly float CriticalDamageIncreasePercent = 200f;
+        public static readonly float genericPercentCritChanceUp = 150f;
+        public static readonly float genericPercentAttackRateUp = 75f;
+        public static readonly int reverieRegenUp = 30000;
+
+        public static readonly object[] TooltipValues =
+            {
+            genericPercentCritChanceUp, genericPercentAttackRateUp,
+            reverieRegenUp,
+            ManaCostIncreasePercent, CriticalDamageIncreasePercent
+        };
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(TooltipValues);
 
         // UpdateArmorSet allows you to give set bonuses to the armor.
         public override void UpdateArmorSet(Player player)
@@ -29,32 +47,21 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
             // This is the Setbonus tooltip:
             //   Double tap or hold DOWN/UP to toggle various armor shadow effects
             //   Doubles mana cost
-            //   100% increased critical damage (quadruple damage)
+            //   200% increased critical damage (triple damage)
             //   Halves Reverie Hitbox size
             
-            player.manaCost += 1; // Doubles mana cost
+            player.manaCost += ManaCostIncreasePercent/100f; // Doubles mana cost
             player.GetModPlayer<ArchSetBonus>().ArchSet = true;
-            player.GetModPlayer<BuffPlayer>().criticalDamageBonus += 1f;//  100% increased critical damage (quadruple damage)
+            player.GetModPlayer<BuffPlayer>().criticalDamageBonus += CriticalDamageIncreasePercent / 100f;//  200% increased critical damage (triple damage)
         }
-
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            var tooltipLines = new TooltipLine(Mod, "SetBonus", $"{ManaCostIncreasePercent}% increased mana cost\n{CriticalDamageIncreasePercent}% increased critical damage");
+            tooltips.Add(tooltipLines);
+        }
         public override void ArmorSetShadows(Player player)
         {
-            // En lugar de utilizar las sombras integradas (que entran en conflicto con otros mods),
-            // se genera una estela de dust alrededor del jugador.
-            if (Main.rand.NextFloat() < 0.3f) // Aproximadamente un 30% de probabilidad cada frame.
-            {
-                // Los parámetros: posición, dimensiones, tipo de dust, velocidad, transparencia, escala.
-                Dust.NewDust(
-                    player.position,
-                    player.width,
-                    player.height,
-                    DustID.HallowedTorch,
-                    player.velocity.X * 0.2f,
-                    player.velocity.Y * 0.2f,
-                    150,
-                    new Color(180, 0, 0),
-                    1f);
-            }
+            player.armorEffectDrawShadow = true;
         }
         public override bool IsArmorSet(Item head, Item body, Item legs) //tier 5 armor set
         {
@@ -67,17 +74,17 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
             Item.value = Item.sellPrice(platinum: 1);
             Item.rare = ItemRarityID.Red;
             Item.masterOnly = true;
-            Item.defense = 65;
+            Item.defense = 50;
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance<GenericDamageClass>() += 0.5f;
-            player.GetAttackSpeed<GenericDamageClass>() += 0.5f;
+            player.GetCritChance<GenericDamageClass>() += genericPercentCritChanceUp/100f;
+            player.GetAttackSpeed<GenericDamageClass>() += genericPercentAttackRateUp/100f;
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
-            modPlayer.ReverieRegen += 10000;
+            modPlayer.ReverieRegen += reverieRegenUp;
 
-            //Headset immunities
+            // Headset immunities
             player.buffImmune[BuffID.Confused] = true;
             player.buffImmune[BuffID.Silenced] = true;
             player.buffImmune[BuffID.Horrified] = true;

@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UnboundReverie.Common.Item;
+using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
 using UnboundReverie.Content.Projectiles.CustomSwings;
 
@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
     // This is a copy of the Excalibur
     public class TrueBasicSword : ReverieItem
     {
-        public override long ReverieCost => 300000;
+        public override long ReverieCost => 2700000; //5.4m per second
 
         // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
         // This is great if you want to make melee weapons with complex swing behavior
@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             // Common Properties
             Item.width = 47;
             Item.height = 47;
-            Item.scale = 9f;
+            Item.scale = 6f;
             Item.SetShopValues(ItemRarityColor.StrongRed10, 750000);
 
             // Use Properties
@@ -34,17 +34,18 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             // Each attack takes a different amount of time to execute
             // Conforming to the item useTime and useAnimation makes it much harder to design
             // It does, however, affect the item tooltip, so don't leave it out.
-            Item.useTime = 15;
-            Item.useAnimation = 15;
+            Item.useTime = 30;
+            Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
 
             // Weapon Properties
             Item.autoReuse = true; // This determines whether the weapon has autoswing
-            Item.SetWeaponValues(1200, 13, 225); //Damage, knockback and crit chance
+            Item.SetWeaponValues(5090, 13, 252); //Damage, knockback and crit chance
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Deals custom damage
             Item.noMelee = true;  // This makes sure the item does not deal damage from the swinging animation
             Item.noUseGraphic = true; // This makes sure the item does not get shown when the player swings his hand
             Item.ArmorPenetration = 10000;
+            Item.UseSound = SoundID.Item1;
 
             // Projectile Properties
             Item.shoot = ModContent.ProjectileType<TrueBasicSwordProjectile>(); // The sword as a projectile
