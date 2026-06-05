@@ -1,4 +1,4 @@
-# UnboundReverie
+# Unbound Reverie
 
 ## **English Version**
 General Content Mod focused on Master Mode, delivering extremely powerful items and overpowered mechanics. 
@@ -74,7 +74,7 @@ This is my first mod. I'm more of a programmer so the visual quality is modest. 
 
 3. Swords malfunction with the CoolerVisualEffect mod. (Solved)
 
-4. Ammo can't display their base and current damage (WIP)
+4. Ammo can't display their base and current damage (Solved)
 
 5. Readjust sword scale (Done)
 
