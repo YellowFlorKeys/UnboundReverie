@@ -1987,6 +1987,7 @@ Keybinds: {
 	ShowHitbox.DisplayName: Show Reduced Hitbox Size
 	ParryHit.DisplayName: Parry Hit
 	EnhancePick.DisplayName: Apply Mining Radius
+	QuickDescent.DisplayName: Quick Descent
 }
 
 Buffs: {

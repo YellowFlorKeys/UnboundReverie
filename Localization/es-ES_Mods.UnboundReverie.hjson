@@ -1996,6 +1996,7 @@ Keybinds: {
 	ShowHitbox.DisplayName: Señalar Punto de Impacto
 	ParryHit.DisplayName: Bloqueo
 	EnhancePick.DisplayName: Activar Pico Mejorado
+	QuickDescent.DisplayName: Caída Rápida
 }
 
 Buffs: {

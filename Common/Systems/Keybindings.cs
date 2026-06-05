@@ -10,6 +10,8 @@ namespace UnboundReverie.Common.Systems
         public static ModKeybind ParryHit { get; private set; }
 
         public static ModKeybind EnhancePick { get; private set; }
+
+        public static ModKeybind QuickDescent { get; private set; }
         //public static ModKeybind LearningExampleKeybind { get; private set; }
 
         public override void Load()
@@ -19,6 +21,7 @@ namespace UnboundReverie.Common.Systems
             PhaseHitKeybind = KeybindLoader.RegisterKeybind(Mod, "ShowHitbox", "C");
             ParryHit = KeybindLoader.RegisterKeybind(Mod, "ParryHit", "F");
             EnhancePick = KeybindLoader.RegisterKeybind(Mod, "EnhancePick", "Mouse1");
+            QuickDescent = KeybindLoader.RegisterKeybind(Mod, "QuickDescent", "S");
             //LearningExampleKeybind = KeybindLoader.RegisterKeybind(Mod, "LearningExample", "O");
         }
 
@@ -29,7 +32,7 @@ namespace UnboundReverie.Common.Systems
             PhaseHitKeybind = null;
             ParryHit = null;
             EnhancePick = null;
-
+            QuickDescent = null;
             //LearningExampleKeybind = null;
         }
     }

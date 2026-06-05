@@ -39,10 +39,10 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
             ascentWhenFalling = 0.55f; // Falling glide speed
-            ascentWhenRising = 1.57f; // Rising speed
+            ascentWhenRising = 1.1f; // Rising speed
             maxCanAscendMultiplier = 1.92f;
-            maxAscentMultiplier = 5.3f;
-            constantAscend = 1.1f;
+            maxAscentMultiplier = 2.65f;
+            constantAscend = 1.57f;
         }
 
         // Atributos comunes de alas

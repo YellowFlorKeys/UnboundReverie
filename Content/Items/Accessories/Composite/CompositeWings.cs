@@ -52,10 +52,10 @@ namespace UnboundReverie.Content.Items.Accessories.Composite
         public override void VerticalWingSpeeds(Player player, ref float ascentWhenFalling, ref float ascentWhenRising,
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
-            ascentWhenFalling = 0.03f; // Falling glide speed
-            ascentWhenRising = 6f; // Rising speed
+            ascentWhenFalling = 1f; // Falling glide speed
+            ascentWhenRising = 5f; // Rising speed
             maxCanAscendMultiplier = 5.4f;
-            maxAscentMultiplier = 8.1f;
+            maxAscentMultiplier = 6f;
             constantAscend = 6f;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -75,6 +75,8 @@ namespace UnboundReverie.Content.Items.Accessories.Composite
             acceleration *= runAccelerationMulti;
         }
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
+
+
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();

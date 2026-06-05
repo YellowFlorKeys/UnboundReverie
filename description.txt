@@ -78,6 +78,8 @@ Known Issues
 
 6. Balancing (WIP)
 
+Credits to SnoopethDuckDuck for their Public Domain Sprites
+
 **Versión Hispana**
 Mod de Contenido General centrado en el modo Maestro, que ofrece objetos en extremo poderosos y mecánicas explotables. Diseñado para integrarse en Modpacks más amplios o partidas largas, este mod parodia el power creep mientras brinda una experiencia conveniente para desafíos de Mods como Eternity e Infernum, además de los modos Maestro y Legendario en caso del juego base.
 
@@ -138,10 +140,10 @@ Los hitos de los roces mejoran el daño, defensa y velocidad de ataque del jugad
 Los roces de Tier 2, Roces Lúcidos, requieren recibir un golpe en el hitbox original. Tiene su conjunto separado de hitos.
 Los bloqueos de Tier 2, Bloqueos Lúcidos, requieren coordinar un bloqueo en el Hitbox reducido. 
 El recurso de Bloqueo Lúcido funciona igual que el otro, solo se carga con bloqueos lúcidos y tiene sus propios Osmosis y Sobrecarga de Tier 2.
-Impacto o trampa bloqueados que matarían al jugador o son llanos Instakills valen como 10 bloqueos lúcidos y activa la Osmosis y la Sobrecarga Lúcidos al instante. 
+Impacto o trampa bloqueados que matarían al jugador o son llanos Instakills valen 10 bloqueos lúcidos y activa la Osmosis y la Sobrecarga Lúcidos al instante. 
 
 Nota: La mayoría de los objetos funcionan solo en mundos de Modo Maestro en adelante. Esto es intencional, ya que el power creep del mod se dispara rápido a lo largo de la progresión.
-Pues es mi primer Mod: Soy más bien un programador; el apartado visual es más modesto. La retroalimentación sería bastante apreciada en la página del Workshop de Steam
+Pues es mi primer Mod: Soy más bien un programador; el apartado visual es más modesto. La retroalimentación será bastante apreciada en la página del Workshop de Steam
 
 Problemas Conocidos:
 
@@ -153,6 +155,8 @@ Problemas Conocidos:
 
 4. La munición no muestra su daño actual real (resuelto)
 
-5. Ajustar la escala de las espadas
+5. Ajustar la escala de las espadas (listo)
 
 6. Balanceo (En progreso)
+
+Créditos a SnoopethDuckDuck por sus Sprites de Dominio Público

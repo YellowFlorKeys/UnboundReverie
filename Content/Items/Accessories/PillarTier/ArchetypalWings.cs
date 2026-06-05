@@ -65,9 +65,9 @@ namespace UnboundReverie.Content.Items.Accessories.PillarTier
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
             ascentWhenFalling = 0.06f; // Falling glide speed
-            ascentWhenRising = 4.5f; // Rising speed
+            ascentWhenRising = 4.2f; // Rising speed
             maxCanAscendMultiplier = 4.5f;
-            maxAscentMultiplier = 7.5f;
+            maxAscentMultiplier = 4.2f;
             constantAscend = 4.5f;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

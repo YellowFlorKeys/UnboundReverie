@@ -60,9 +60,9 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
             ascentWhenFalling = 0.2f; // Falling glide speed
-            ascentWhenRising = 4f; // Rising speed
+            ascentWhenRising = 3.9f; // Rising speed
             maxCanAscendMultiplier = 4f;
-            maxAscentMultiplier = 7.2f;
+            maxAscentMultiplier = 3.6f;
             constantAscend = 4f;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

@@ -41,7 +41,7 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
             ascentWhenFalling = 0.33f; // Falling glide speed
             ascentWhenRising = 3f; // Rising speed
             maxCanAscendMultiplier = 2.4f;
-            maxAscentMultiplier = 6.4f;
+            maxAscentMultiplier = 3f;
             constantAscend = 3f;
         }
 

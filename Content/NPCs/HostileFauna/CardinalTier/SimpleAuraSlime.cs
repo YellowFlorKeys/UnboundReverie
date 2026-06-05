@@ -22,9 +22,9 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
         {
             NPC.width = 36;
             NPC.height = 36;
-            NPC.damage = 40;
-            NPC.defense = 40;
-            NPC.lifeMax = 1500;
+            NPC.damage = 35;
+            NPC.defense = 30;
+            NPC.lifeMax = 1600;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.knockBackResist = 0.2f;
@@ -36,9 +36,8 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
             NPC.value = Item.buyPrice(0, 9, 69, 96); // Valor en monedas
             NPC.trapImmune = true; // Inmune a trampas
             NPC.rarity = 2; // Rango de rareza
-            NPC.lifeRegen = 10; // Regeneración de vida n/2 por segundo
+            NPC.lifeRegen = 16; // Regeneración de vida n/2 por segundo
             NPC.npcSlots = 4f; // Espacio en el límite de NPCs del jugador
-            NPC.stepSpeed = 1.5f; // Velocidad de paso, defina la tracción de giro
 
             NPC.ScaleStats_UseStrengthMultiplier(1.1f); // Escala el poder del NPC según la dificultad del Mundo
         }
@@ -74,7 +73,7 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
 
             // 2. Calcular vector hacia el jugador y verificar distancia
             Vector2 toPlayer = target.Center - NPC.Center;
-            float detectionRadius = 550f;
+            float detectionRadius = 700f;
             if (toPlayer.Length() > detectionRadius)
             {
                 // Fuera de rango: rutina de deambulación
@@ -90,7 +89,7 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
             // 4. Determinar la dirección deseada para interceptar
             Vector2 desiredDirection = predictedPosition - NPC.Center;
             if (desiredDirection != Vector2.Zero)
-                desiredDirection.Normalize();
+                { desiredDirection.Normalize(); }
 
             // 5. Agregar maniobras impredecibles (rotación aleatoria pequeña)
             float randomAngle = Main.rand.NextFloat(-0.4f, 0.4f); // en radianes 20%rad (~ -11° a 11°)
@@ -99,12 +98,12 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
 
 
             // 7. Ataque: si el jugador está más cerca (por ejemplo, menos 200 unidades), dispara un proyectil
-            float attackRange = 400f;
+            float attackRange = 600f;
             if (toPlayer.Length() < attackRange && NPC.ai[0] <= 0)
             {
                 NPC.netUpdate = true; // Sincroniza el estado del NPC
                 FireProjectileAt(target);
-                NPC.ai[0] = 15; // Cooldown: 15 ticks (~0.25 segundos)
+                NPC.ai[0] = 12; // Cooldown: 12 ticks (~0.2 segundos)
             }
 
             // 8. Disminuir el contador de cooldown
@@ -117,13 +116,13 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
                 NPC.damage = 80;
                 NPC.knockBackResist = 0f;
                 NPC.noTileCollide = true;
-                NPC.defense = 60;
+                NPC.defense = 45;
                 NPC.lifeRegen = 0;
                 NPC.localAI[2] = 1; // Marcar que ya se aplicó la modificación.
             }
 
-            // 9. Si el jugador está más cerca (por ejemplo, menos 100 unidades), dispara un patrón de balas
-            if (toPlayer.Length() < attackRange-100 && NPC.ai[2] <= 0 && NPC.life < NPC.lifeMax / 2)
+            // 9. Si el jugador está más lejos (por ejemplo, más 100 unidades), dispara un patrón de balas
+            if (toPlayer.Length() < attackRange+100 && NPC.ai[2] <= 0 && NPC.life < NPC.lifeMax / 2)
             {
                 NPC.netUpdate = true; // Sincroniza el estado del NPC
                 FireBulletPattern(target);
@@ -148,7 +147,7 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
         private void Wander()
         {
             // Si el NPC está sin objetivos, se mueve lateralmente de forma aleatoria.
-            float wanderSpeed = 7f;
+            float wanderSpeed = 9f;
             // Genera una aceleración aleatoria en X cada tanto (por ejemplo, cada 24 ticks o 0.4 segundos)
             NPC.ai[1]++;
             if (NPC.ai[1] > 24)
@@ -170,15 +169,15 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
             // Calcular la dirección desde el NPC hacia el centro del jugador
             Vector2 direction = target.Center - NPC.Center;
             if (direction != Vector2.Zero)
-                direction.SafeNormalize(direction);
+            { direction = direction.SafeNormalize(Vector2.UnitY); }
 
 
             // Multiplicar por velocidad del proyectil
-            float projectileSpeed = 12f;
+            float projectileSpeed = 3f;
             int projectileDamage = NPC.damage;
             float knockBack = 2;
             // Puedes escoger el tipo de proyectil, aquí usamos SapphireBolt
-            int projType = ProjectileID.SapphireBolt;
+            int projType = ProjectileID.DiamondBolt;
 
 
             // Crear una fuente de entidad para el proyectil
@@ -186,16 +185,20 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
 
             // Disparar el proyectil
             int ownerPlayer = Main.myPlayer; // En un solo jugador, o NPC.target para multijugador
-            Projectile.NewProjectile(
+            int proj = Projectile.NewProjectile(
                 shootSource,
                 spawnPos,
-                direction*projectileSpeed,
+                direction * projectileSpeed,
                 projType,
                 projectileDamage,
                 2f,
                 ownerPlayer
             );
-
+            Projectile projectile = Main.projectile[proj];
+            projectile.hostile = true;
+            projectile.friendly = false;
+            projectile.scale *= 1.3f;
+            projectile.extraUpdates = 1;
         }
 
         /// <summary>
@@ -210,7 +213,7 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
             float baseAngle = toPlayer.ToRotation();             // ángulo hacia el jugador
 
             // 2. Parámetros del patrón
-            int projectileCount = 24;                            // número de balas por ráfaga
+            int projectileCount = 27;                            // número de balas por ráfaga
             float spread = MathHelper.PiOver2;                   // arco de 45° en radianes = rad(pi/4)
             float speed = 24f;                                   // velocidad de cada proyectil
 
@@ -227,7 +230,7 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
                 // 3.3. Disparar el proyectil
                 IEntitySource src = NPC.GetSource_FromAI();
                 int ownerPlayer = Main.myPlayer; // En un solo jugador, o NPC.target para multijugador
-                Projectile.NewProjectile(
+                int proj = Projectile.NewProjectile(
                     src,
                     origin,
                     velocity,
@@ -236,7 +239,9 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
                     2f,
                     ownerPlayer
                 );
-
+                Projectile projectile = Main.projectile[proj];
+                projectile.hostile = true;
+                projectile.friendly = false;
             }
         }
 

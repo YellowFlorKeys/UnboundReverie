@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using JetBrains.Annotations;
+using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Configurations;
 

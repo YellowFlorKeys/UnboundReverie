@@ -41,10 +41,10 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
             ascentWhenFalling = 0.66f; // Falling glide speed
-            ascentWhenRising = 0.92f; // Rising speed
+            ascentWhenRising = 0.77f; // Rising speed
             maxCanAscendMultiplier = 1.4f;
-            maxAscentMultiplier = 3.5f;
-            constantAscend = 0.35f;
+            maxAscentMultiplier = 2.1f;
+            constantAscend = 1.05f;
         }
 
         // Atributos comunes de alas
@@ -54,17 +54,17 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         // Atributos de mejora
         public static readonly long reverieMaxUp = 15000;
         public static readonly int reverieRegenUp = 15;
-        public static readonly float gravityUp = 240f;
+        public static readonly float gravityMultiPercent = 240f;
         public static readonly float runSlowdownUp = 6f;
         public static readonly float runAccelerationUp = 4f;
 
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(flyTime, flySpeed, accelerationMulti, reverieMaxUp, reverieRegenUp, gravityUp, runSlowdownUp);
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(flyTime, flySpeed, accelerationMulti, reverieMaxUp, reverieRegenUp, gravityMultiPercent, runSlowdownUp);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             var modPlayer = player.GetModPlayer<ReveriePlayer>();
             modPlayer.MaxReverie2 += reverieMaxUp;
             modPlayer.ReverieRegen += reverieRegenUp;
-            player.gravity *= gravityUp/100f;
+            player.gravity *= gravityMultiPercent/ 100f;
         }
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)
