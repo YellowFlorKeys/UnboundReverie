@@ -64,7 +64,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Sentry6
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(104, 40, 252); // Daño, retroceso y tasa crítica
+            Item.SetWeaponValues(52, 40, 252); // Daño, retroceso y tasa crítica
             Item.mana = 105;
             Item.width = 32;
             Item.height = 32;

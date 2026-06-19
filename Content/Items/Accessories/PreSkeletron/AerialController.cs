@@ -25,7 +25,7 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
-        public static readonly int jumpSpeedUp = 16;
+        public static readonly int jumpSpeedUp = 14;
         public static readonly int fallSpeedUp = 24;
         public static readonly int blockRangeMulti = 10;
         public static readonly float whipRangeMulti = 100f;

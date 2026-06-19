@@ -63,7 +63,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Sentry
         public override void SetDefaults()
         {
             // Valores básicos del arma.
-            Item.SetWeaponValues(6, 1, 20);
+            Item.SetWeaponValues(4, 1, 20);
             Item.mana = 40;
             Item.width = 32;
             Item.height = 32;

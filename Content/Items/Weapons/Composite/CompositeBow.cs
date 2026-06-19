@@ -43,7 +43,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.damage = 770; // Sets the item's damage. Note that projectiles shot by this weapon will use its and the used ammunition's damage added together.
+			Item.damage = 420; // Sets the item's damage. Note that projectiles shot by this weapon will use its and the used ammunition's damage added together.
 			Item.crit = 156;
 			Item.knockBack = 3.9f; // Sets the item's knockback. Note that projectiles shot by this weapon will use its and the used ammunition's knockback added together.
 			Item.noMelee = true; // So the item's animation doesn't do damage.

@@ -1837,6 +1837,25 @@ Items: {
 			Maintains velocity when teleporting
 			'''
 	}
+
+	VolleyStaff: {
+		Tooltip:
+			'''
+			Staff of choice for flying magicians
+			Shoots 15 to 18 bolts in a circle around the caster
+			'''
+		DisplayName: Volley Staff
+	}
+
+	RayRadialRod: {
+		DisplayName: Ray Radial Rod
+		Tooltip:
+			'''
+			This stick alone can mimic a thunderstorm
+			Shoots 16 to 21 bolts in a circle around the caster
+			Bolts build up rotation and bounce on collision 
+			'''
+	}
 }
 
 Prefixes: {
@@ -1981,6 +2000,8 @@ Projectiles: {
 	CompositeBulletProjectile.DisplayName: Composite Bullet Projectile
 	CompositeArrowProjectile.DisplayName: Composite Arrow Projectile
 	WeavedHookProjectile.DisplayName: Weaved Hook Projectile
+	AuraSlug.DisplayName: Aura Slug
+	ThunderBall.DisplayName: Thunder Ball
 }
 
 Keybinds: {

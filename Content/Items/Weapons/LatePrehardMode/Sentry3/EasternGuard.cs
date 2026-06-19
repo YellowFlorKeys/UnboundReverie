@@ -67,7 +67,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode.Sentry3
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(9, 5, 54);
+            Item.SetWeaponValues(8, 5, 54);
             Item.mana = 80;
             Item.width = 32;
             Item.height = 32;

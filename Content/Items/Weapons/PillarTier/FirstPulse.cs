@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 240% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(1600, 15, 336);
+            Item.SetWeaponValues(1200, 15, 336);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.StrongRed10, 750000);
 

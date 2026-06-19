@@ -32,28 +32,32 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
         public static readonly float pickRateDown = 90f;
         public static readonly int maxFallSpeedUp = 25;
         public static readonly int blockRangeUp = 50;
+
         public static readonly int lifeRegenUp = 12;
         public static readonly int lifeRegenCountUp = 105;
         public static readonly float lifeRegenTimeMulti = 3f;
         public static readonly int lifeMaxUp = 150;
-        public static readonly int thornsUp = 30;
-        public static readonly int enduranceUp = 30;
-        public static readonly float lifeStealUp = 50f;
+        public static readonly int thornsUp = 15;
+        public static readonly int enduranceUp = 20;
+        public static readonly float lifeStealUp = 25f;
+
         public static readonly float manaCostDown = 50f;
         public static readonly int manaRegenUp = 30;
         public static readonly int manaRegenCountUp = 120;
         public static readonly int manaMaxUp = 150;
+
         public static readonly int tileSpeedMulti = 2;
         public static readonly int immuneTimeUp = 2;
         public static readonly float whipRangeUp = 100f;
         public static readonly int maxMinionsUp = 2;
         public static readonly int maxTurretsUp = 3;
-        public static readonly float summonPercentDamageUp = 25f;
-        public static readonly float reveriePercentDamageUp = 50f;
+
+        public static readonly float summonPercentDamageUp = 15f;
+        public static readonly float reveriePercentDamageUp = 25f;
         public static readonly float reveriePercentAttackSpeedUp = 40f;
         public static readonly float reveriePercentCritChanceUp = 60f;
-        public static readonly float genericPercentDamageUp = 35f;
-        public static readonly float genericPercentCritChanceUp = 45f;
+        public static readonly float genericPercentDamageUp = 15f;
+        public static readonly float genericPercentCritChanceUp = 40f;
         public static readonly float genericPercentAttackSpeedUp = 80f;
         public static readonly int armorPierceMulti = 4;
 

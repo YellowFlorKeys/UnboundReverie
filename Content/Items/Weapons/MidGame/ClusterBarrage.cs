@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit % which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(75, 12f, 180);
+            Item.SetWeaponValues(42, 12f, 180);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Lime7, 90000);
         }

@@ -50,7 +50,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(9, 1, 40);
+            Item.SetWeaponValues(7, 1, 40);
             Item.mana = 60;
             Item.width = 32;
             Item.height = 32;

@@ -57,7 +57,7 @@ namespace UnboundReverie.Common.Players
             if (Player.GetModPlayer<ArchSetBonus>().ArchSet == true)
             {
                 mana.Base += 500;
-                health.Base += 500;
+                health.Base += 100;
             }
 
         }
@@ -92,26 +92,9 @@ namespace UnboundReverie.Common.Players
             criticalDamageBonus = 0;
         }
 
-        public override void NaturalLifeRegen(ref float regen)
-        {
-            regen *= Player.statLifeMax2 / 100; // Aumenta la regeneración de vida en función de la vida máxima, útil para dificultades altas
-
-            if (regen <= 0)
-            {
-                regen = 0;
-                regen += Player.statLifeMax2 / 100; // Aumenta la regeneración de vida en función de la vida máxima, menor cuando la regeneración es negativa
-            }
-        }
-
         public override void PostUpdateEquips()
         {
-            Player.GetDamage<DefaultDamageClass>() += Player.statLifeMax2/500; // Aumenta el daño de armas que no se pueden clasificar, útil con armas de mods
-        }
-
-        public override void PostUpdate()
-        {
-            Player.maxFallSpeed += 9;
-            Player.jumpSpeed += 9;
+            Player.GetDamage<DefaultDamageClass>() += Player.statLifeMax2/400; // Aumenta el daño de armas que no se pueden clasificar, útil con armas de mods
         }
     }
 }

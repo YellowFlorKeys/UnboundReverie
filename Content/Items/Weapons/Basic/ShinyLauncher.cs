@@ -40,7 +40,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
             Item.height = 19;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.SetWeaponValues(27, 1, 22); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+            Item.SetWeaponValues(14, 1, 22); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(silver: 60);
             Item.rare = ItemRarityID.Green;

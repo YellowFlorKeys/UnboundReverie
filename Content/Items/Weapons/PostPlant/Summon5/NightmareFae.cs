@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant.Summon5
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(27, 5, 135);
+            Item.SetWeaponValues(19, 5, 135);
             Item.mana = 110;
             Item.width = 32;
             Item.height = 32;

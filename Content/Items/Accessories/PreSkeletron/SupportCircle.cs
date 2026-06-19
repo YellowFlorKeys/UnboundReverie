@@ -26,9 +26,9 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.masterOnly = true;
         }
 
-        public static readonly int maxMinionsUp = 2;
+        public static readonly int maxMinionsUp = 1;
         public static readonly int maxTurretsUp = 2;
-        public static readonly float summonDamageUp = 20f;
+        public static readonly float summonDamageUp = 12f;
         public static readonly int manaRegenUp = 10;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(maxMinionsUp, maxTurretsUp, summonDamageUp, manaRegenUp);
         public override void UpdateAccessory(Player player, bool hideVisual)

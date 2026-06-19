@@ -27,8 +27,8 @@ namespace UnboundReverie.Content.Items.Armor.PostPlant
         public static LocalizedText SetBonusText { get; private set; }
 
         public static readonly float ManaCostIncreasePercent = 50f;
-        public static readonly float CriticalDamageIncreasePercent = 150f;
-        public static readonly float genericPercentCritChanceUp = 90f;
+        public static readonly float CriticalDamageIncreasePercent = 100f;
+        public static readonly float genericPercentCritChanceUp = 50f;
         public static readonly float genericPercentAttackRateUp = 60;
         public static readonly int reverieRegenUp = 2500;
 

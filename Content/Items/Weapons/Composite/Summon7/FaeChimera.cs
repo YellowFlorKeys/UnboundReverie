@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Summon7
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(1111, 7, 330);
+            Item.SetWeaponValues(555, 7, 330);
             Item.mana = 400;
             Item.width = 43;
             Item.height = 43;

@@ -28,9 +28,9 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
         }
 
         public static readonly float genericAttackRateUp = 30f;
-        public static readonly float genericDamageUp = 40f;
-        public static readonly float genericCritChanceUp = 50f;
-        public static readonly int LifeStealUp = 90;
+        public static readonly float genericDamageUp = 20f;
+        public static readonly float genericCritChanceUp = 40f;
+        public static readonly int LifeStealUp = 60;
 
         public static readonly object[] TooltipValues =
         {

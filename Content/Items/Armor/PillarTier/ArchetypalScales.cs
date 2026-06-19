@@ -11,8 +11,8 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
     [AutoloadEquip(EquipType.Body)]
     public class ArchetypalScales : ModItem
     {
-        public static readonly float genericDamageMulti = 1.5f;
-        public static readonly float reverieDamageMulti = 3f;
+        public static readonly float genericDamageMulti = 1.4f;
+        public static readonly float reverieDamageMulti = 2.5f;
         public static readonly int maxMinionsUp = 5;
         public static readonly int maxTurrentsUp = 5;
         public static readonly int maxManaUp = 500;

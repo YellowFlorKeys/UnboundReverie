@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(1440, 12, 345);
+            Item.SetWeaponValues(1080, 12, 345);
             Item.ArmorPenetration = 65535;
 
             // Set rarity and value

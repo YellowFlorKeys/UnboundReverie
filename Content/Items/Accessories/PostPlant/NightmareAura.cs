@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
             Item.rare = ItemRarityID.Cyan;
             Item.accessory = true;
 
-            Item.defense = 92;
+            Item.defense = 46;
             Item.lifeRegen = 10;
             Item.masterOnly = true;
         }
@@ -34,15 +34,15 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
 
         public static readonly int blockRangeUp = 50;
 
-        public static readonly int lifeRegenUp = 60;
+        public static readonly int lifeRegenUp = 50;
         public static readonly int lifeRegenCountUp = 540;
         public static readonly float lifeRegenTimeMulti = 9f;
         public static readonly int lifeMaxUp = 250;
-        public static readonly int thornsUp = 900;
-        public static readonly float enduranceUp = 45;
-        public static readonly float lifeStealUp = 150f;
+        public static readonly int thornsUp = 150;
+        public static readonly float enduranceUp = 30;
+        public static readonly float lifeStealUp = 100f;
 
-        public static readonly float manaCostDown = 60f;
+        public static readonly float manaCostDown = 50f;
         public static readonly int manaRegenUp = 270;
         public static readonly int manaRegenCountUp = 240;
         public static readonly int manaMaxUp = 150;
@@ -54,12 +54,12 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
         public static readonly float whipRangeUp = 100f;
         public static readonly int maxMinionsUp = 7;
         public static readonly int maxTurretsUp = 9;
-        public static readonly float summonPercentDamageUp = 75f;
+        public static readonly float summonPercentDamageUp = 35f;
 
-        public static readonly float reveriePercentDamageUp = 90f;
+        public static readonly float reveriePercentDamageUp = 60f;
         public static readonly float reveriePercentAttackSpeedUp = 90f;
-        public static readonly float reveriePercentCritChanceUp = 80f;
-        public static readonly float genericPercentDamageUp = 85f;
+        public static readonly float reveriePercentCritChanceUp = 100f;
+        public static readonly float genericPercentDamageUp = 55f;
         public static readonly float genericPercentCritChanceUp = 70f;
         public static readonly float genericPercentAttackSpeedUp = 170f;
         public static readonly float armorPierceMulti = 25;

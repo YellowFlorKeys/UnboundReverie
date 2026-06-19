@@ -28,8 +28,8 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
 
         public static readonly int maxMinionsUp = 2;
         public static readonly int maxTurretsUp = 6;
-        public static readonly float summonDamageUp = 50f;
-        public static readonly int armorPierceUp = 500;
+        public static readonly float summonDamageUp = 20f;
+        public static readonly int armorPierceUp = 200;
         public static readonly float runAccelerationUp = 1.5f;
         public static readonly float runSlowdownUp = 1.5f;
 

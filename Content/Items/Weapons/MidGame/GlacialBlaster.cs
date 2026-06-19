@@ -40,7 +40,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
             Item.height = 14;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 98;
+            Item.damage = 54;
             Item.crit = 102;
             Item.knockBack = 5.6f;
             Item.UseSound = SoundID.Item11;

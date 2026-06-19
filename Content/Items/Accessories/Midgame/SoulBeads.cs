@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
             Item.masterOnly = true;
         }
 
-        public static readonly float attackSpeedUp = 50f;
+        public static readonly float attackSpeedUp = 33f;
 
         public static readonly object[] tooltipValues =
         {

@@ -66,7 +66,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant.Sentry5
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(16, 15, 125); // Daño, retroceso y tasa crítica
+            Item.SetWeaponValues(13, 15, 125); // Daño, retroceso y tasa crítica
             Item.mana = 105;
             Item.width = 32;
             Item.height = 32;

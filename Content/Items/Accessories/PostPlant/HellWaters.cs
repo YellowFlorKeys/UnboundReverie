@@ -28,12 +28,12 @@ namespace UnboundReverie.Content.Items.Accessories.PostPlant
             Item.masterOnly = true;
         }
 
-        public static readonly float enduranceUp = 15f;
-        public static readonly int lifeRegenUp = 60;
+        public static readonly float enduranceUp = 10f;
+        public static readonly int lifeRegenUp = 40;
         public static readonly int lifeRegenCountUp = 360;
         public static readonly float lifeRegenTimeMulti = 4f;
         public static readonly int lifeMaxUp = 100;
-        public static readonly int thornsUp = 600;
+        public static readonly int thornsUp = 100;
 
         public static readonly object[] TooltipValues =
         {

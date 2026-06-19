@@ -24,7 +24,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(75, 5, 40); // Sets damage, knockback, and bonus critical strike chance.
+            Item.SetWeaponValues(39, 5, 40); // Sets damage, knockback, and bonus critical strike chance.
 
             Item.SetShopValues(ItemRarityColor.Orange3, 20000);
 

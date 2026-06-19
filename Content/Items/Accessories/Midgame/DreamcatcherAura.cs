@@ -19,7 +19,7 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
 			Item.rare = ItemRarityID.Lime;
 			Item.accessory = true;
 
-			Item.defense = 63;
+			Item.defense = 31;
 			Item.lifeRegen = 1;
 			Item.masterOnly = true;
 		}
@@ -32,14 +32,16 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
 		public static readonly float pickRateDown = 90f;
 		public static readonly float maxFallSpeedUp = 27;
 		public static readonly int blockRangeUp = 50;
-		public static readonly int lifeRegenUp = 24;
+
+		public static readonly int lifeRegenUp = 20;
 		public static readonly int lifeRegenCountUp = 135;
 		public static readonly float lifeRegenTimeMulti = 5f;
 		public static readonly int lifeMaxUp = 150;
-		public static readonly int thornsUp = 60;
-		public static readonly float enduranceUp = 30;
-		public static readonly float lifeStealUp = 60f;
-		public static readonly float manaCostDown = 60f;
+
+		public static readonly int thornsUp = 25;
+		public static readonly float enduranceUp = 20;
+		public static readonly float lifeStealUp = 30f;
+		public static readonly float manaCostDown = 33f;
 		public static readonly int manaRegenUp = 60;
 		public static readonly int manaRegenCountUp = 240;
 		public static readonly int manaMaxUp = 150;
@@ -48,12 +50,12 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
 		public static readonly float whipRangeUp = 100f;
 		public static readonly int maxMinionsUp = 3;
 		public static readonly int maxTurretsUp = 4;
-		public static readonly float summonPercentDamageUp = 25f;
-		public static readonly float reveriePercentDamageUp = 75f;
+		public static readonly float summonPercentDamageUp = 18f;
+		public static readonly float reveriePercentDamageUp = 30f;
 		public static readonly float reveriePercentAttackSpeedUp = 70f;
-		public static readonly float reveriePercentCritChanceUp = 80f;
-		public static readonly float genericPercentDamageUp = 55f;
-		public static readonly float genericPercentCritChanceUp = 25f;
+		public static readonly float reveriePercentCritChanceUp = 90f;
+		public static readonly float genericPercentDamageUp = 35f;
+		public static readonly float genericPercentCritChanceUp = 35f;
 		public static readonly float genericPercentAttackSpeedUp = 140f;
 		public static readonly float armorPierceMulti = 9;
 		public static readonly long reverieMaxUp = 900000;

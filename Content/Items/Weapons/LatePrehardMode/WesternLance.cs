@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(213, 5, 75); // Set damage, knockback, and bonus critical strike chance
+            Item.SetWeaponValues(105, 5, 75); // Set damage, knockback, and bonus critical strike chance
 
             Item.SetShopValues(ItemRarityColor.LightRed4, 40000);
 

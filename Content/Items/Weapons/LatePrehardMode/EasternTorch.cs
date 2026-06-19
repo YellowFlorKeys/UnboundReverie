@@ -32,7 +32,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.SetWeaponValues(45, 1, 48); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+			Item.SetWeaponValues(27, 1, 48); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 			Item.noMelee = true; // So the item's animation doesn't do damage.
 
 			// Gun Properties

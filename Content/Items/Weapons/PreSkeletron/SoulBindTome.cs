@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(57, 8, 90); // Sets damage, knockback, and bonus crit
+            Item.SetWeaponValues(32, 8, 90); // Sets damage, knockback, and bonus crit
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Orange3, 25000);
         }

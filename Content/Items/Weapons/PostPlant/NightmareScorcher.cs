@@ -34,7 +34,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.SetWeaponValues(88, 2, 96); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+			Item.SetWeaponValues(63, 2, 96); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 			Item.noMelee = true; // So the item's animation doesn't do damage.
 
 			// Gun Properties

@@ -16,7 +16,7 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
             Item.rare = ItemRarityID.Pink;
             Item.accessory = true;
 
-            Item.defense = 30;
+            Item.defense = 10;
             Item.lifeRegen = lifeRegenUp;
             Item.masterOnly = true;
         }

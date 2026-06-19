@@ -29,7 +29,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         public static readonly float pickRateDown = 20f;
         public static readonly float runSlowdownUp = 30f;
         public static readonly float enduranceUp = 5f;
-        public static readonly int lifeMaxUp = 50;
+        public static readonly int lifeMaxUp = 25;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(pickRateDown, runSlowdownUp, enduranceUp, lifeMaxUp);
         public override void UpdateAccessory(Player player, bool hideVisual)

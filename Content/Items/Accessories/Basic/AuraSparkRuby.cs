@@ -16,7 +16,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             Item.rare = ItemRarityID.Blue;
             Item.accessory = true;
 
-            Item.defense = 2;
+            Item.defense = 1;
             Item.masterOnly = true;
         }
         // Atributos de mejora
@@ -28,7 +28,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         public static readonly int manaRegenUp = 4;
         public static readonly int tileSpeedMulti = 2;
 
-        public static readonly float reveriePercentDamageUp = 10f;
+        public static readonly float reveriePercentDamageUp = 5f;
         public static readonly float reveriePercentAttackSpeedUp = 5f;
         public static readonly float reveriePercentCritChanceUp = 9f;
         public static readonly float genericPercentAttackSpeedUp = 33f;

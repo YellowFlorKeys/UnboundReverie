@@ -50,10 +50,10 @@ namespace UnboundReverie.Content.NPCs.HostileFauna.CardinalTier
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             if (!NPC.downedBoss1)
-            // Aparece de noche en el bioma de la superficie tras derrotar al Ojo de Cthulhu
+            // Aparece de noche en el bioma del cielo tras derrotar al Ojo de Cthulhu
             { return 0f; }
                 
-            return spawnInfo.Player.ZoneOverworldHeight && spawnInfo.Player.ZoneForest && Main.dayTime == false ? 0.2f : 0f;
+            return spawnInfo.Player.ZoneSkyHeight && Main.dayTime == false ? 0.2f : 0f;
 
         }
 

@@ -11,8 +11,8 @@ namespace UnboundReverie.Content.Items.Armor.LatePrehardMode
     [AutoloadEquip(EquipType.Body)]
     public class NorthernPlate : ModItem
     {
-        public static readonly float genericPercentDamageUp = 20f;
-        public static readonly float reveriePercentDamageUp = 40f;
+        public static readonly float genericPercentDamageUp = 15f;
+        public static readonly float reveriePercentDamageUp = 30f;
         public static readonly int maxMinionsUp = 2;
         public static readonly int maxTurrentsUp = 2;
         public static readonly int maxManaUp = 100;

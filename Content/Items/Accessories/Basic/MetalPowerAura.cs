@@ -21,8 +21,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             Item.rare = ItemRarityID.Blue;
             Item.accessory = true;
 
-            Item.defense = 8;
-            Item.lifeRegen = 1;
+            Item.defense = 4;
             Item.masterOnly = true;
         }
 
@@ -33,7 +32,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         public static readonly float moveSpeedUp = 6.9f;
         public static readonly float pickRateDown = 90f;
 
-        public static readonly int lifeRegenUp = 6;
+        public static readonly int lifeRegenUp = 5;
         public static readonly int lifeRegenCountUp = 90;
         public static readonly float lifeRegenTimeMulti = 2f;
         public static readonly int lifeMaxUp = 50;
@@ -44,7 +43,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
 
         public static readonly int tileSpeedMulti = 2;
 
-        public static readonly float reveriePercentDamageUp = 12f;
+        public static readonly float reveriePercentDamageUp = 9f;
         public static readonly float reveriePercentAttackSpeedUp = 10f;
         public static readonly float reveriePercentCritChanceUp = 12f;
         public static readonly float genericPercentAttackSpeedUp = 50f;

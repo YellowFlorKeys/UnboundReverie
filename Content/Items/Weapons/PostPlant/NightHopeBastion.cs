@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(490, 7, 192); // Sets the damage, knockback, and bonus critical strike chance.
+            Item.SetWeaponValues(280, 7, 192); // Sets the damage, knockback, and bonus critical strike chance.
 
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 

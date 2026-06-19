@@ -32,7 +32,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.SetWeaponValues(37, 1, 22); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+			Item.SetWeaponValues(22, 1, 22); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 			Item.noMelee = true; // So the item's animation doesn't do damage.
 
 			// Gun Properties

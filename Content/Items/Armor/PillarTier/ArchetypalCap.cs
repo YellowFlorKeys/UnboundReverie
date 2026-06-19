@@ -27,8 +27,8 @@ namespace UnboundReverie.Content.Items.Armor.PillarTier
         public static LocalizedText SetBonusText { get; private set; }
 
         public static readonly float ManaCostIncreasePercent = 100f;
-        public static readonly float CriticalDamageIncreasePercent = 200f;
-        public static readonly float genericPercentCritChanceUp = 150f;
+        public static readonly float CriticalDamageIncreasePercent = 150f;
+        public static readonly float genericPercentCritChanceUp = 67f;
         public static readonly float genericPercentAttackRateUp = 75f;
         public static readonly int reverieRegenUp = 30000;
 

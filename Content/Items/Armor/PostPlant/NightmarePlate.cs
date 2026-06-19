@@ -12,7 +12,7 @@ namespace UnboundReverie.Content.Items.Armor.PostPlant
     public class NightmarePlate : ModItem
     {
         public static readonly float genericDamageMulti = 1.3f;
-        public static readonly float reverieDamageMulti = 2.2f;
+        public static readonly float reverieDamageMulti = 2f;
         public static readonly int maxMinionsUp = 3;
         public static readonly int maxTurrentsUp = 4;
         public static readonly int maxManaUp = 300;

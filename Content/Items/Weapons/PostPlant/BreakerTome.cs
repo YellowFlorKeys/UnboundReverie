@@ -24,7 +24,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(112, 15, 251);
+            Item.SetWeaponValues(69, 15, 251);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 

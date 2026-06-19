@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(67, 9, 96);
+            Item.SetWeaponValues(35, 9, 96);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.LightRed4, 40000);

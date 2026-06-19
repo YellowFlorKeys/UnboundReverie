@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack, and crit
-            Item.SetWeaponValues(22, 8, 50);
+            Item.SetWeaponValues(11, 8, 50);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Green2, 5000);

@@ -26,8 +26,8 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.masterOnly = true;
         }
         public static readonly float armorPierceMulti = 3;
-        public static readonly float damageUp = 15f;
-        public static readonly float critChanceUp = 20f;
+        public static readonly float damageUp = 10f;
+        public static readonly float critChanceUp = 15f;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(armorPierceMulti, damageUp, critChanceUp);
         public override void UpdateAccessory(Player player, bool hideVisual)

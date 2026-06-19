@@ -26,8 +26,8 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.masterOnly = true;
         }
 
-        public static readonly float enduranceUp = 10f;
-        public static readonly float lifeStealUp = 50f;
+        public static readonly float enduranceUp = 5f;
+        public static readonly float lifeStealUp = 20f;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(enduranceUp, lifeStealUp);
         public override void UpdateAccessory(Player player, bool hideVisual)

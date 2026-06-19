@@ -64,7 +64,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron.Sentry2
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(7, 3, 33);
+            Item.SetWeaponValues(6, 3, 33);
             Item.mana = 70;
             Item.width = 32;
             Item.height = 32;

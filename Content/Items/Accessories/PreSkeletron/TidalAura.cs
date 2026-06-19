@@ -17,14 +17,13 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.rare = ItemRarityID.LightRed;
             Item.accessory = true;
 
-            Item.defense = 30;
-            Item.lifeRegen = 1;
+            Item.defense = 15;
             Item.masterOnly = true;
         }
 
         // 31 atributos de mejora
         public static readonly int jumpSpeedUp = 14;
-        public static readonly int jumpHeightUp = 36;
+        public static readonly int jumpHeightUp = 32;
         public static readonly float runSlowdownUp = 30f;
         public static readonly float moveSpeedUp = 8.4f;
         public static readonly float pickRateDown = 90f;
@@ -32,12 +31,12 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
 
         public static readonly int blockRangeUp = 40;
 
-        public static readonly int lifeRegenUp = 10;
+        public static readonly int lifeRegenUp = 9;
         public static readonly int lifeRegenCountUp = 90;
         public static readonly float lifeRegenTimeMulti = 4f;
         public static readonly int lifeMaxUp = 100;
-        public static readonly int enduranceUp = 20;
-        public static readonly int thornsUp = 20;
+        public static readonly int enduranceUp = 15;
+        public static readonly int thornsUp = 10;
 
         public static readonly int manaRegenUp = 25;
         public static readonly int manaRegenCountUp = 105;
@@ -45,14 +44,14 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
 
         public static readonly int tileSpeedMulti = 2;
 
-        public static readonly float reveriePercentDamageUp = 35f;
+        public static readonly float reveriePercentDamageUp = 20f;
         public static readonly float reveriePercentAttackSpeedUp = 30f;
         public static readonly float reveriePercentCritChanceUp = 40f;
-        public static readonly float genericPercentDamageUp = 20f;
-        public static readonly float genericPercentCritChanceUp = 25f;
+        public static readonly float genericPercentDamageUp = 12f;
+        public static readonly float genericPercentCritChanceUp = 20f;
         public static readonly float genericPercentAttackSpeedUp = 70f;
-        public static readonly float summonPercentDamageUp = 20f;
-        public static readonly int maxMinionsUp = 3;
+        public static readonly float summonPercentDamageUp = 12f;
+        public static readonly int maxMinionsUp = 2;
         public static readonly int maxTurretsUp = 3;
         public static readonly float whipRangeUp = 100f;
         public static readonly long reverieMaxUp = 70000;

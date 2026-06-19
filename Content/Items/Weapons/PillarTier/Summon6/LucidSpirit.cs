@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(151, 5, 255);
+            Item.SetWeaponValues(75, 5, 255);
             Item.mana = 200;
             Item.width = 32;
             Item.height = 32;

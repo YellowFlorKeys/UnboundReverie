@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(77, 11, 209);
+            Item.SetWeaponValues(49, 11, 209);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Lime7, 90000);

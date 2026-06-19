@@ -35,7 +35,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite
             Item.UseSound = SoundID.Item109;
 
             // Set damage and knockBack, and crit rate
-            Item.SetWeaponValues(3120, 13, 456);
+            Item.SetWeaponValues(2550, 13, 456);
             Item.ArmorPenetration = 65535;
 
             // Set rarity and value

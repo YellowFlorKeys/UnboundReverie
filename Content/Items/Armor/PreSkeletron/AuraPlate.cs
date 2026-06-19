@@ -12,8 +12,8 @@ namespace UnboundReverie.Content.Items.Armor.PreSkeletron
     [AutoloadEquip(EquipType.Body)]
     public class AuraPlate : ModItem
     {
-        public static readonly float genericPercentDamageUp = 20f;
-        public static readonly float reveriePercentDamageUp = 10f;
+        public static readonly float genericPercentDamageUp = 10f;
+        public static readonly float reveriePercentDamageUp = 20f;
         public static readonly int maxMinionsUp = 1;
         public static readonly int maxTurrentsUp = 1;
         public static readonly int maxManaUp = 50;

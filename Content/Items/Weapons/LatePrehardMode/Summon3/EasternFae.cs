@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode.Summon3
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(12, 2, 55);
+            Item.SetWeaponValues(9, 2, 55);
             Item.mana = 60;
             Item.width = 32;
             Item.height = 32;

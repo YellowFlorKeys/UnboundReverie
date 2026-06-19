@@ -11,8 +11,8 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
     [AutoloadEquip(EquipType.Body)]
     public class DreamBreastplate : ModItem
     {
-        public static readonly float genericPercentDamageUp = 25f;
-        public static readonly float reveriePercentDamageUp = 75f;
+        public static readonly float genericPercentDamageUp = 20f;
+        public static readonly float reveriePercentDamageUp = 60f;
         public static readonly int maxMinionsUp = 2;
         public static readonly int maxTurrentsUp = 3;
         public static readonly int maxManaUp = 200;

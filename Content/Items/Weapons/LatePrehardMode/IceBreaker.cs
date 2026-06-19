@@ -39,7 +39,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
 
             // Weapon Properties
             Item.autoReuse = true; // This determines whether the weapon has autoswing
-            Item.SetWeaponValues(108, 8, 33); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
+            Item.SetWeaponValues(54, 8, 33); //The damage, knockback and crit rate of your sword. Dynamically adjusted in the projectile code.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Deals custom damage
             Item.noMelee = true;  // This makes sure the item does not deal damage from the swinging animation
             Item.noUseGraphic = true; // This makes sure the item does not get shown when the player swings his hand

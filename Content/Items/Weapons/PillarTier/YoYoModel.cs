@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             Item.noUseGraphic = true; // Makes the item invisible while using it (the projectile is the visible part).
             Item.UseSound = SoundID.Item1; // The sound that will play when the item is used.
 
-            Item.damage = 2190; // The amount of damage the item does to an enemy or player.
+            Item.damage = 1050; // The amount of damage the item does to an enemy or player.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // The type of damage the weapon does. MeleeNoSpeed means the item will not scale with attack speed.
             Item.knockBack = 4f; // The amount of knockback the item inflicts.
             Item.crit = 213; // The percent chance for the weapon to deal a critical strike. Defaults to 4.

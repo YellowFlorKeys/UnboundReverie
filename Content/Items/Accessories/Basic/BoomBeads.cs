@@ -29,7 +29,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         public static readonly int manaRegenUp = 4;
         public static readonly int lifeRegenCountUp = 12;
         public static readonly int manaRegenCountUp = 12;
-        public static readonly int lifeMaxUp = 50;
+        public static readonly int lifeMaxUp = 25;
         public static readonly float enduranceUp = 5f;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(lifeRegenUp, manaRegenUp, lifeRegenCountUp, manaRegenCountUp, lifeMaxUp, enduranceUp);

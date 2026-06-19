@@ -19,7 +19,7 @@ namespace UnboundReverie.Content.Buffs.FromHealingPotions
         /// Aumento en regeneración de vida. 
         /// Se mide en unidades de 1/2 HP por segundo (30 equivale a 15 HP por segundo).
         /// </summary>
-        public const int OneiricLifeRegenBonus = 60;
+        public const int OneiricLifeRegenBonus = 30;
         public const int OneiricLifeRegenCountBonus = 300;
         public const int OneiricLifeRegenTimeBonus = 300;
 

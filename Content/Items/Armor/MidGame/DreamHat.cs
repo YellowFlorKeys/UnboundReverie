@@ -28,8 +28,8 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
         public static LocalizedText SetBonusText { get; private set; }
 
         public static readonly float ManaCostIncreasePercent = 40f;
-        public static readonly float CriticalDamageIncreasePercent = 100f;
-        public static readonly float genericPercentCritChanceUp = 75f;
+        public static readonly float CriticalDamageIncreasePercent = 75f;
+        public static readonly float genericPercentCritChanceUp = 40f;
         public static readonly float genericPercentAttackRateUp = 50f;
         public static readonly int reverieRegenUp = 400;
 
@@ -49,12 +49,16 @@ namespace UnboundReverie.Content.Items.Armor.MidGame
             //  Double tap or hold DOWN/UP to toggle various armor shadow effects
             //  Increases mana cost by 40%
             //  100% increased critical damage
-            
+
+            // player.setBonus = SetBonusText.Format(Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.UP" : "Key.DOWN"));
+
             player.manaCost += ManaCostIncreasePercent / 100f; // Increases mana cost by 40%
             player.GetModPlayer<DreamSetBonus>().DreamSet = true;
 
             player.GetModPlayer<BuffPlayer>().criticalDamageBonus += CriticalDamageIncreasePercent/100f;
         }
+
+        
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             var tooltipLines = new TooltipLine(Mod, "SetBonus", $"{ManaCostIncreasePercent}% increased mana cost\n{CriticalDamageIncreasePercent}% increased critical damage");

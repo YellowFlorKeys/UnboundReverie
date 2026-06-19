@@ -42,7 +42,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             Item.height = 15;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.damage = 300;
+            Item.damage = 180;
             Item.crit = 145;
             Item.knockBack = 4f;
             Item.UseSound = SoundID.Item11;

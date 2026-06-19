@@ -26,9 +26,9 @@ namespace UnboundReverie.Content.Items.Accessories.PreSkeletron
             Item.masterOnly = true;
         }
 
-        public static readonly int lifeRegenUp = 8;
-        public static readonly float enduranceUp = 10f;
-        public static readonly float thornsUp = 50f;
+        public static readonly int lifeRegenUp = 6;
+        public static readonly float enduranceUp = 8f;
+        public static readonly float thornsUp = 10f;
         public static readonly float lifeRegenTimeUp = 1.5f;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(lifeRegenUp, enduranceUp, thornsUp, lifeRegenTimeUp);

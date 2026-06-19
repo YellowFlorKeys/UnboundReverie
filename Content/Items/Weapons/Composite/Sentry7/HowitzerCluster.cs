@@ -64,7 +64,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Sentry7
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(720, 16, 369); // Daño, retroceso y tasa crítica
+            Item.SetWeaponValues(405, 16, 369); // Daño, retroceso y tasa crítica
             Item.mana = 350;
             Item.width = 41;
             Item.height = 41;

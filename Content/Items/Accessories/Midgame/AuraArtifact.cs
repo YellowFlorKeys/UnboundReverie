@@ -27,8 +27,8 @@ namespace UnboundReverie.Content.Items.Accessories.Midgame
         }
 
         public static readonly float reverieAttackRateUp = 30f;
-        public static readonly float reverieDamageUp = 25f;
-        public static readonly float reverieCritChanceUp = 20f;
+        public static readonly float reverieDamageUp = 5f;
+        public static readonly float reverieCritChanceUp = 35f;
 
         public static readonly object[] tooltipValues =
         {

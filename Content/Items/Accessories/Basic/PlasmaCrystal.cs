@@ -25,9 +25,9 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
-        public static readonly float attackSpeedUp = 10f;
-        public static readonly float damageUp = 15f;
-        public static readonly float critChanceUp = 20f;
+        public static readonly float attackSpeedUp = 6f;
+        public static readonly float damageUp = 9f;
+        public static readonly float critChanceUp = 12f;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(attackSpeedUp, damageUp, critChanceUp);
         public override void UpdateAccessory(Player player, bool hideVisual)

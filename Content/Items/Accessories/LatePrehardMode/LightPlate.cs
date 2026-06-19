@@ -25,10 +25,10 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }
-        public static readonly float reveriePercentAttackRateUp = 10f;
-        public static readonly float reveriePercentCritRateUp = 20f;
-        public static readonly float reverieDamageUp = 15f;
-        public static readonly float manaCostDown = 50f;
+        public static readonly float reveriePercentAttackRateUp = 5f;
+        public static readonly float reveriePercentCritRateUp = 25f;
+        public static readonly float reverieDamageUp = 5f;
+        public static readonly float manaCostDown = 33f;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(reveriePercentAttackRateUp, reveriePercentCritRateUp, reverieDamageUp, manaCostDown);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

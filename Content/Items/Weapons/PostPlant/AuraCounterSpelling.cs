@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(108, 10, 234);
+            Item.SetWeaponValues(64, 10, 234);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);

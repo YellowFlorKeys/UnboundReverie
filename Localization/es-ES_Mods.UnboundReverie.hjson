@@ -1832,7 +1832,7 @@ Items: {
 
 	FusionFurnace: {
 		DisplayName: Fragua Fusión
-		Tooltip: Combinar todos los lanzallamas anteriores sirve de un gran horno. Cinco humeros
+		Tooltip: Combinar todos los lanzallamas anteriores crea el mejor horno. Cinco humeros
 	}
 
 	WeavedHook: {
@@ -1844,6 +1844,25 @@ Items: {
 			Obstáculos en medio serán ignorados
 			Ignora enemigos que toquen el gancho
 			Mantiene el ímpetu al teletransportarse
+			'''
+	}
+
+	VolleyStaff: {
+		Tooltip:
+			'''
+			Bastón preferido por brujos voladores
+			Dispara de 15 a 18 proyectiles en un círculo alrededor del jugador
+			'''
+		DisplayName: Bastón de Fogueo
+	}
+
+	RayRadialRod: {
+		DisplayName: Vara de Vasto Voltaje
+		Tooltip:
+			'''
+			Un palo capaz de imitar tormentas eléctricas
+			Dispara de 16 a 21 proyectiles en un círculo alrededor del jugador
+			Proyectiles rotan sobre sí mismos y rebotan al chocar con bloques
 			'''
 	}
 }
@@ -1990,6 +2009,8 @@ Projectiles: {
 	// CompositeBulletProjectile.DisplayName: Composite Bullet Projectile
 	// CompositeArrowProjectile.DisplayName: Composite Arrow Projectile
 	// WeavedHookProjectile.DisplayName: Weaved Hook Projectile
+	// AuraSlug.DisplayName: Aura Slug
+	// ThunderBall.DisplayName: Thunder Ball
 }
 
 Keybinds: {

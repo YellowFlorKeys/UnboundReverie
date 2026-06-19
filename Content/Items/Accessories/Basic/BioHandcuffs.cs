@@ -28,7 +28,7 @@ namespace UnboundReverie.Content.Items.Accessories.Basic
         public static readonly float maxFallSpeedMulti = 1.1f;
         public static readonly float moveSpeedUp = 33f;
         public static readonly int manaRegenUp = 6;
-        public static readonly int manaMaxUp = 50;
+        public static readonly int manaMaxUp = 25;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(maxFallSpeedMulti, moveSpeedUp, manaRegenUp, manaMaxUp);
 

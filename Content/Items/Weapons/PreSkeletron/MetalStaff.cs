@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(49, 8, 80);
+            Item.SetWeaponValues(26, 8, 80);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Orange3, 20000);
