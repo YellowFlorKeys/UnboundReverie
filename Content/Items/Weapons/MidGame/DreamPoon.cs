@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(154, 6, 111); // damage, knockback, crit chance
+            Item.SetWeaponValues(72, 6, 111); // damage, knockback, crit chance
 
             Item.SetShopValues(ItemRarityColor.Pink5, 90000);
 

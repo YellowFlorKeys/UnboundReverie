@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(25, 3, 30);
+            Item.SetWeaponValues(12, 3, 30);
 
             Item.SetShopValues(ItemRarityColor.Blue1, 2000);
 

@@ -59,8 +59,8 @@ namespace UnboundReverie.Content.Items.Weapons.Composite
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            float numberProjectiles = 2; // How many projectiles to shoot.
-            float rotation = MathHelper.ToRadians(12);
+            float numberProjectiles = 6; // How many projectiles to shoot.
+            float rotation = MathHelper.ToRadians(7);
 
             position += Vector2.Normalize(velocity) * 2f;
             // velocity *= 0.2f;  Slow the projectile down to 1/5th speed so we can see it. This is only here because this example shares ModItem.SetDefaults code with other examples. If you are making your own weapon just change Item.shootSpeed as normal.

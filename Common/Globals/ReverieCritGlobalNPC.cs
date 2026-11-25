@@ -13,6 +13,7 @@ namespace UnboundReverie.Common.Globals
         public static readonly float[] TierMultipliers =
         {
             1f,
+            1.5f,
             2f,
             3f,
             4f,
@@ -22,18 +23,17 @@ namespace UnboundReverie.Common.Globals
             10f,
             12f,
             14f,
-            16f,
-            18f,
+            17f,
             20f,
-            22f,
-            25f,
-            27.5f,
+            23f,
+            26f,
             30f,
-            33f,
-            36f,
-            40f,
-            45f,
-            50f
+            34f,
+            38f,
+            42f,
+            46f,
+            50f,
+            55f
         };
 
         // Corrección CS0115: usar la firma correcta según el contexto de GlobalNPC
@@ -44,13 +44,13 @@ namespace UnboundReverie.Common.Globals
 
         public override void ModifyHitByProjectile(Terraria.NPC npc, Terraria.Projectile projectile, ref Terraria.NPC.HitModifiers modifiers)
         {
-            Player player = Main.player[projectile.owner];
-            Item item = player.HeldItem;
+            Terraria.Player player = Main.player[projectile.owner];
+            Terraria.Item item = player.HeldItem;
 
             ApplyReverieCrit(player, item, ref modifiers);
         }
 
-        private static void ApplyReverieCrit(Player player, Item item, ref Terraria.NPC.HitModifiers modifiers)
+        private static void ApplyReverieCrit(Terraria.Player player, Terraria.Item item, ref Terraria.NPC.HitModifiers modifiers)
         {
             // 🔒 FILTRO: solo armas Reverie
             if (item.ModItem is not ReverieItem)
@@ -66,10 +66,10 @@ namespace UnboundReverie.Common.Globals
             if (Main.rand.NextFloat() < leftover)
             { tier++; }
 
-            // 🧠 Usa los hitos de multiplicadores
+            // Usa los hitos de multiplicadores
             tier = Math.Min(tier, TierMultipliers.Length - 1);
 
-            // 🔢 Convertir a multiplicador
+            // Convertir a multiplicador
             // float scale = 0.5f; | Revisar si es necesario suavizar luego
             float multiplier = TierMultipliers[tier];
 

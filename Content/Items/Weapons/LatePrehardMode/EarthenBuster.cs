@@ -40,7 +40,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode
             Item.height = 11;
             Item.scale = 2f;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
-            Item.SetWeaponValues(29, 5f, 32); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+            Item.SetWeaponValues(15, 5f, 32); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.UseSound = SoundID.Item11;
             Item.value = Item.buyPrice(gold: 4);
             Item.rare = ItemRarityID.LightRed;

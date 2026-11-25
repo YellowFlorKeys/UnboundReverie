@@ -19,14 +19,14 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ModContent.ProjectileType<FirstPulseProjectile>(), 0.8f, 45, 255);
+            Item.DefaultToStaff(ModContent.ProjectileType<FirstPulseProjectile>(), 0.7f, 45, 315);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item9;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 240% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(1200, 15, 336);
+            Item.SetWeaponValues(900, 15, 444);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.StrongRed10, 750000);
 
@@ -46,7 +46,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             float numberProjectiles = 3; // How many projectiles to shoot.
-            float rotation = MathHelper.ToRadians(5);
+            float rotation = MathHelper.ToRadians(6);
 
             position += Vector2.Normalize(velocity) * 2f;
             // velocity *= 0.2f;  Slow the projectile down to 1/5th speed so we can see it. This is only here because this example shares ModItem.SetDefaults code with other examples. If you are making your own weapon just change Item.shootSpeed as normal.

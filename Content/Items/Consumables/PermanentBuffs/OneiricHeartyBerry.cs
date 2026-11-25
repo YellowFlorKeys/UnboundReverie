@@ -53,7 +53,7 @@ namespace UnboundReverie.Content.Items.Consumables.PermanentBuffs
 		{
 			Recipe recipe = CreateRecipe();
 			recipe.AddIngredient(ItemID.LifeCrystal);
-			recipe.AddIngredient(ItemID.Ectoplasm);
+			recipe.AddIngredient(ItemID.BeetleHusk);
 			recipe.AddTile(TileID.MythrilAnvil);
 			recipe.Register();
 		}

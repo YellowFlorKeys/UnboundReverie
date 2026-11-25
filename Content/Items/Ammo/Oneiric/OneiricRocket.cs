@@ -35,7 +35,7 @@ namespace UnboundReverie.Content.Items.Ammo.Oneiric
             // The Celebration and Electrosphere Launcher will always use their own projectiles no matter which rocket you use as ammo.
         }
 
-        public static readonly int baseDamage = 22;
+        public static readonly int baseDamage = 18;
         public static readonly int baseCrit = 0;
 
 

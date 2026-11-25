@@ -11,20 +11,20 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
     public class BreakerTome : ReverieItem
     {
-        public override long ReverieCost => 110000; // 550000 per second
+        public override long ReverieCost => 96000; // 480000 per second
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ModContent.ProjectileType<BreakerTomeProjectile>(), 1.5f, 12, 38);
+            // Shoot a black bolt, also known as the projectile shot
+            Item.DefaultToStaff(ModContent.ProjectileType<BreakerTomeProjectile>(), 0.9f, 12, 109);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item9;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(69, 15, 251);
+            Item.SetWeaponValues(43, 15, 291);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 

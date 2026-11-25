@@ -10,7 +10,7 @@ namespace UnboundReverie.Content.Items.Ammo.Cardinal
 {
     public class EasternGel : ReverieItem
     {
-        public static readonly int baseDamage = 17;
+        public static readonly int baseDamage = 10;
         public static readonly int baseCrit = 0;
 
 

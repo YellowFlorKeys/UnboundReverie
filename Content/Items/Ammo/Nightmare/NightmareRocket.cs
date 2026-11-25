@@ -14,7 +14,7 @@ namespace UnboundReverie.Content.Items.Ammo.Nightmare
         // Rocket Ammo is a little weird and does not work the same as bullets or arrows.
         // Rockets I through IV have four versions: normal Rocket, Grenade, Proximity Mine, and Snowman Rocket.
         // This example is a clone of Rocket I.
-        public static readonly int baseDamage = 54;
+        public static readonly int baseDamage = 30;
         public static readonly int baseCrit = 75; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

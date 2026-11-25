@@ -1851,7 +1851,7 @@ Items: {
 		Tooltip:
 			'''
 			Bastón preferido por brujos voladores
-			Dispara de 15 a 18 proyectiles en un círculo alrededor del jugador
+			Dispara de 10 a 13 proyectiles en un círculo alrededor del jugador
 			'''
 		DisplayName: Bastón de Fogueo
 	}
@@ -1860,10 +1860,65 @@ Items: {
 		DisplayName: Vara de Vasto Voltaje
 		Tooltip:
 			'''
-			Un palo capaz de imitar tormentas eléctricas
-			Dispara de 16 a 21 proyectiles en un círculo alrededor del jugador
+			Un palo capaz de equipararse a tormentas eléctricas
+			Dispara de 11 a 15 proyectiles en un círculo alrededor del jugador
 			Proyectiles rotan sobre sí mismos y rebotan al chocar con bloques
 			'''
+	}
+
+	SkyDuster: {
+		Tooltip:
+			'''
+			Bastón capaz de cubrir los cielos
+			Dispara de 12 a 18 proyectiles en un círculo alrededor del jugador desplazado al cursor
+			Proyectiles rotan sobre sí mismos y rebotan al chocar con bloques
+			'''
+		DisplayName: Muelecielos
+	}
+
+	DreamCloud: {
+		Tooltip:
+			'''
+			Poderoso bastón que lanza extrañas nubes de sueños
+			Dispara de 12 a 18 proyectiles en un ola encima del cursor
+			Proyectiles rotan sobre sí mismos y perforan indefinidamente
+			'''
+		DisplayName: Nana de Ovejas
+	}
+
+	EclipseStaff: {
+		Tooltip:
+			'''
+			Artefacto temido por cubrir al sol y la luna a la vez
+			Dispara de 22 proyectiles en un círculo alrededor del jugador desplazado al cursor
+			Proyectiles rotan sobre sí mismos y perforan indefinidamente 
+			'''
+		DisplayName: Bastón Eclipse
+	}
+
+	SlayingCircle: {
+		DisplayName: Anillo Nocivo
+		Tooltip:
+			'''
+			Bastón que lanza vórtices de destrucción
+			Dispara de 16 a 22 proyectiles en un círculo alrededor del cursor
+			Proyectiles rotan sobre sí mismos y perforan indefinidamente 
+			'''
+	}
+
+	CosmicShower: {
+		DisplayName: Diluvio Cósmico
+		Tooltip:
+			'''
+			Artefacto conocido por encandilar los vacíos cósmicos más oscuros
+			Dispara de 16 a 24 proyectiles en un círculo alrededor del cursor
+			Proyectiles rotan sobre sí mismos y perforan indefinidamente 
+			'''
+	}
+
+	NukeHalbert: {
+		// DisplayName: Nuke Halbert
+		// Tooltip: ""
 	}
 }
 
@@ -2011,6 +2066,11 @@ Projectiles: {
 	// WeavedHookProjectile.DisplayName: Weaved Hook Projectile
 	// AuraSlug.DisplayName: Aura Slug
 	// ThunderBall.DisplayName: Thunder Ball
+	// EclipseBolt.DisplayName: Eclipse Bolt
+	// EasternFlare.DisplayName: Eastern Flare
+	// DreamRaindrop.DisplayName: Dream Raindrop
+	// SlaySlug.DisplayName: Slay Slug
+	// CosmicRay.DisplayName: Cosmic Ray
 }
 
 Keybinds: {

@@ -13,7 +13,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class HolySmite : ReverieItem
     {
-        public override long ReverieCost => 51000; // 170000 per s
+        public override long ReverieCost => 50400; // 168000 per s
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.
@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<HolyStar>(), 3.5f, 18, 40);
+            Item.DefaultToStaff(ModContent.ProjectileType<HolyStar>(), 3f, 18, 90);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 1f;
             Item.width = 16;
@@ -33,7 +33,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(49, 11, 209);
+            Item.SetWeaponValues(29, 11, 242);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Lime7, 90000);

@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.PreSkeletron
             Item.noUseGraphic = true; // Makes the item invisible while using it (the projectile is the visible part).
             Item.UseSound = SoundID.Item1; // The sound that will play when the item is used.
 
-            Item.SetWeaponValues(27, 2, 27); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+            Item.SetWeaponValues(12, 2, 27); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // The type of damage the weapon does. MeleeNoSpeed means the item will not scale with attack speed.
 
             Item.channel = true; // Set to true for items that require the attack button to be held out (e.g. yoyos and magic missile weapons)

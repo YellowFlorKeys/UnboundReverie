@@ -16,7 +16,7 @@ namespace UnboundReverie.Content.Items.Ammo.Nightmare
         {
             Item.ResearchUnlockCount = 9;
         }
-        public static readonly int baseDamage = 30;
+        public static readonly int baseDamage = 18;
         public static readonly int baseCrit = 100; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

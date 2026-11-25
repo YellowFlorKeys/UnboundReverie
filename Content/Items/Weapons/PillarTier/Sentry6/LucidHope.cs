@@ -9,7 +9,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
 namespace UnboundReverie.Content.Items.Weapons.PillarTier.Sentry6
@@ -56,7 +55,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Sentry6
             // Permite apuntar en pantalla completa con gamepad y omite colisiones en el lock-on.
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true;
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 4f; // Ocupa n slots de invocación.
+            ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
         }
 
         // Estadísticas mejoradas:
@@ -64,7 +63,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Sentry6
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(52, 40, 252); // Daño, retroceso y tasa crítica
+            Item.SetWeaponValues(39, 40, 252); // Daño, retroceso y tasa crítica
             Item.mana = 105;
             Item.width = 32;
             Item.height = 32;
@@ -99,7 +98,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Sentry6
 
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<LucidSymbol>()] >= player.maxTurrets / 4)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<LucidSymbol>()] >= player.maxTurrets / 2)
                 return false; // Consume 4 ranuras de invocación, así que limita al cuarto del máximo permitido.
 
             return base.CanUseItem(player);

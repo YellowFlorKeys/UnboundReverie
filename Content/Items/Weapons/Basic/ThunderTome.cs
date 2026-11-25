@@ -10,21 +10,21 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 
     public class ThunderTome : ReverieItem
     {
-        public override long ReverieCost => 320; //1280
+        public override long ReverieCost => 300; //1200
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ProjectileID.ThunderStaffShot, 54f, 15, 12);
+            Item.DefaultToStaff(ProjectileID.ThunderStaffShot, 29f, 15, 16);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item71;
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
-            // e.g This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(19, 9, 69); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+            // e.g This weapon has a crit of n% which is added to the players default crit chance of 4%
+            Item.SetWeaponValues(11, 9, 77); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 
             Item.SetShopValues(ItemRarityColor.Green2, 6000);
         }

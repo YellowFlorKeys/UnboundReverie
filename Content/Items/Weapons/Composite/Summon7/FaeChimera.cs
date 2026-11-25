@@ -43,7 +43,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Summon7
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true; // Permite apuntar en pantalla completa con gamepad.
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1f; // Ocupa 1 slot de invocación.
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 2f; // Ocupa n slots de invocación.
         }
 
         public override long ReverieCost => 3000000;
@@ -87,7 +87,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Summon7
         }
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<FaeChimeraMinion>()] >= player.maxMinions / 3)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<FaeChimeraMinion>()] >= player.maxMinions / 2)
                 return false; // Consume 3 ranuras de invocación, así que limita al tercio del máximo permitido.
 
             return base.CanUseItem(player);
@@ -118,7 +118,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Summon7
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true; // Permite el targeting manual.
             Main.projPet[Projectile.type] = true; // Marca el proyectil como minion.
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true; // Permite su reemplazo.
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true; // Hace que el Cultista sea resistente.
+            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true; // Hace que el Cultista sea resistente a la persecución
         }
 
         public sealed override void SetDefaults()
@@ -136,7 +136,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Summon7
             Projectile.light = 1.1f;
             Projectile.extraUpdates = 3;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 12;
+            Projectile.localNPCHitCooldown = 6;
         }
 
         // Permite que el minion interactúe con elementos (ej. césped o macetas).

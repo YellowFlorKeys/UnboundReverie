@@ -1735,12 +1735,13 @@ Items: {
 			'''
 			Multiplies move speed by {0} and increases life regen by {1}
 			Multiplies run acceleration by {2} to make up for the speed control
+			Great when the speed is too much to handle
 			'''
 	}
 
 	AnalystSigil: {
 		DisplayName: Analyst Sigil
-		Tooltip: Reduces all weapons attack speed by {0} times but increases damage by {1} times. Good to prevent fps drops
+		Tooltip: Reduces all weapons attack speed by {0} times but increases damage by {1} times. Great preventing fps drops
 	}
 
 	CompositeRocket: {
@@ -1842,7 +1843,7 @@ Items: {
 		Tooltip:
 			'''
 			Staff of choice for flying magicians
-			Shoots 15 to 18 bolts in a circle around the caster
+			Shoots 10 to 13 bolts in a circle around the caster
 			'''
 		DisplayName: Volley Staff
 	}
@@ -1852,9 +1853,64 @@ Items: {
 		Tooltip:
 			'''
 			This stick alone can mimic a thunderstorm
-			Shoots 16 to 21 bolts in a circle around the caster
+			Shoots 11 to 15 bolts in a circle around the caster
 			Bolts build up rotation and bounce on collision 
 			'''
+	}
+
+	SkyDuster: {
+		Tooltip:
+			'''
+			Staff capable of covering the skies
+			Shoots 12 to 18 bolts in a circle around the caster tilted by mouse position
+			Bolts build up rotation and bounce on collision 
+			'''
+		DisplayName: Sky Duster
+	}
+
+	DreamCloud: {
+		Tooltip:
+			'''
+			Powerful staff that rains down dream clouds
+			Shoots 12 to 18 bolts in a wave over mouse position
+			Bolts build up rotation and pierce indefinitely
+			'''
+		DisplayName: Sheep Lullaby Wand
+	}
+
+	EclipseStaff: {
+		Tooltip:
+			'''
+			Magical artifact said to be able to eclipse the sun and the moon at once
+			Shoots 22 bolts in a circle around the caster tilted by mouse position
+			Bolts build up rotation and pierce indefinitely 
+			'''
+		DisplayName: Eclipse Staff
+	}
+
+	SlayingCircle: {
+		DisplayName: Slaying Circle
+		Tooltip:
+			'''
+			Staff that summons a circle of slaying bolts
+			Shoots 16 to 22 bolts in a circle at mouse position
+			Bolts build up rotation and pierce indefinitely 
+			'''
+	}
+
+	CosmicShower: {
+		DisplayName: Cosmic Shower
+		Tooltip:
+			'''
+			Artifact said to lighten the darkest cosmic voids
+			Shoots 20 to 30 bolts in a circle at mouse position
+			Bolts build up rotation and pierce indefinitely
+			'''
+	}
+
+	NukeHalbert: {
+		DisplayName: Nuke Halbert
+		Tooltip: ""
 	}
 }
 
@@ -2002,6 +2058,11 @@ Projectiles: {
 	WeavedHookProjectile.DisplayName: Weaved Hook Projectile
 	AuraSlug.DisplayName: Aura Slug
 	ThunderBall.DisplayName: Thunder Ball
+	EclipseBolt.DisplayName: Eclipse Bolt
+	EasternFlare.DisplayName: Eastern Flare
+	DreamRaindrop.DisplayName: Dream Raindrop
+	SlaySlug.DisplayName: Slay Slug
+	CosmicRay.DisplayName: Cosmic Ray
 }
 
 Keybinds: {

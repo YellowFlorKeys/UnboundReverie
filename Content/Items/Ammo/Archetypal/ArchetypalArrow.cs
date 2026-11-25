@@ -16,7 +16,7 @@ namespace UnboundReverie.Content.Items.Ammo.Archetypal
         }
 
 
-        public static readonly int baseDamage = 60;
+        public static readonly int baseDamage = 30;
         public static readonly int baseCrit = 150; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

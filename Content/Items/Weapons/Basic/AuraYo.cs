@@ -34,7 +34,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
             Item.noUseGraphic = true; // Makes the item invisible while using it (the projectile is the visible part).
             Item.UseSound = SoundID.Item1; // The sound that will play when the item is used.
 
-            Item.SetWeaponValues(15, 2f, 16); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+            Item.SetWeaponValues(7, 2f, 16); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // The type of damage the weapon does. MeleeNoSpeed means the item will not scale with attack speed.
 
 

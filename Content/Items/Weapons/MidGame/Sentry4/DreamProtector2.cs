@@ -65,7 +65,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame.Sentry4
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(10, 9, 55); // Daño, knockback y crítico.
+            Item.SetWeaponValues(9, 9, 55); // Daño, knockback y crítico.
             Item.mana = 90;
             Item.width = 32;
             Item.height = 32;

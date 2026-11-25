@@ -22,7 +22,8 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 			Item.height = 11; // Hitbox height of the item.
 			Item.scale = 1.8f;
 			Item.rare = ItemRarityID.Pink; // The color that the item's name will be in-game.
-			Item.masterOnly = true;
+			Item.value = 60000; // The value of the item in copper coins.
+            Item.masterOnly = true;
 
 			// Use Properties
 			Item.useTime = 7; // The item's use time in ticks (60 ticks == 1 second.)
@@ -43,7 +44,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
 			// Weapon Properties
 			Item.DamageType = ModContent.GetInstance<ReverieDamageClass>(); // Sets the damage type to custom.
-			Item.SetWeaponValues(19, 1, 39); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
+			Item.SetWeaponValues(11, 1, 39); // Sets the damage, knockback, and bonus critical strike chance of the weapon.
 			Item.noMelee = true; // So the item's animation doesn't do damage.
 
 			// Gun Properties

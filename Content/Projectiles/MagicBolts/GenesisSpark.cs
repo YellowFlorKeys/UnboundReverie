@@ -227,16 +227,17 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
         public override void PrepareBombToBlow()
         {
             Projectile.tileCollide = false;
-            Projectile.alpha = 254;
-            Projectile.Resize(640, 640);
+            Projectile.alpha = 252;
+            Projectile.Resize(1020, 1020);
             Projectile.knockBack = 7.5f;
             Projectile.penetrate = -1;
             Projectile.usesLocalNPCImmunity = true; // Habilita inmunidad local para cada NPC
-            Projectile.localNPCHitCooldown = 3; // Tiempo de enfriamiento de daño en NPC individualmente
+            Projectile.localNPCHitCooldown = 2; // Tiempo de enfriamiento de daño en NPC individualmente
             Projectile.extraUpdates = 1;
         }
         public override void OnKill(int timeLeft)
         {
+            Projectile.Resize(1020, 1020);
             // Efectos visuales y sonoros de la explosión
             for (int i = 0; i < 2; i++)
             {

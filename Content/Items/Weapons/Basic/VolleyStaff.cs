@@ -39,7 +39,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack, crit, and other weapon properties
-            Item.SetWeaponValues(15, 4, 60);
+            Item.SetWeaponValues(7, 4, 60);
             Item.shootSpeed = 2;
             Item.useAnimation = 40;
             Item.useTime = 40;
@@ -52,13 +52,13 @@ namespace UnboundReverie.Content.Items.Weapons.Basic
 
         // Even Arc style: Multiple Projectile, Even Spread
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			float numberProjectiles = 15 + Main.rand.Next(4); // 15 to 18 shots
+			float numberProjectiles = 10 + Main.rand.Next(4); // 10 to 13 shots
 			float rotation = MathHelper.ToRadians(180);
 
 			position += Vector2.Normalize(velocity) * 2f;
 
 			for (int i = 0; i < numberProjectiles; i++) {
-				Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1))); // Watch out for dividing by 0 if there is only 1 projectile.
+				Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1f))); // Watch out for dividing by 0 if there is only 1 projectile.
 				Projectile.NewProjectile(source, position, perturbedSpeed, type, damage, knockback, player.whoAmI);
 			}
 

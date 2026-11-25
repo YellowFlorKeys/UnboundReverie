@@ -34,7 +34,7 @@ namespace UnboundReverie.Content.Items.Ammo.Composite
             // The Celebration and Electrosphere Launcher will always use their own projectiles no matter which rocket you use as ammo.
         }
 
-        public static readonly int baseDamage = 540;
+        public static readonly int baseDamage = 225;
         public static readonly int baseCrit = 180; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

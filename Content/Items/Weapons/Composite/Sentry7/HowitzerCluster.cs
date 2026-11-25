@@ -9,7 +9,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2;
 using UnboundReverie.Content.Projectiles.MagicBolts;
 
 namespace UnboundReverie.Content.Items.Weapons.Composite.Sentry7
@@ -56,7 +55,7 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Sentry7
             // Permite apuntar en pantalla completa con gamepad y omite colisiones en el lock-on.
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true;
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 3f; // Ocupa n slots de invocación.
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 2f; // Ocupa n slots de invocación.
         }
 
         // Estadísticas mejoradas:
@@ -101,8 +100,8 @@ namespace UnboundReverie.Content.Items.Weapons.Composite.Sentry7
 
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<HowitzerRounded>()] >= player.maxTurrets / 3)
-                return false; // Consume 3 ranuras de invocación, así que limita al tercio del máximo permitido.
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<HowitzerRounded>()] >= player.maxTurrets / 2)
+                return false; // Consume n ranuras de invocación, así que limita al cuarto del máximo permitido.
 
             return base.CanUseItem(player);
         }

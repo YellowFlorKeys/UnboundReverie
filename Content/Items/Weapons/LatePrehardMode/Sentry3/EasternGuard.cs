@@ -67,7 +67,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode.Sentry3
         public override void SetDefaults()
         {
             // Aumento de poder en general.
-            Item.SetWeaponValues(8, 5, 54);
+            Item.SetWeaponValues(7, 5, 54);
             Item.mana = 80;
             Item.width = 32;
             Item.height = 32;
@@ -102,7 +102,7 @@ namespace UnboundReverie.Content.Items.Weapons.LatePrehardMode.Sentry3
 
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<EasternBolt>()] >= player.maxMinions / 2)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<EasternBolt>()] >= player.maxTurrets / 2)
                 return false; // Consume 2 ranuras de invocación, así que limita a la mitad del máximo permitido.
 
             return base.CanUseItem(player);

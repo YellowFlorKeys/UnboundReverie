@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
-            Item.DefaultToStaff(ModContent.ProjectileType<DreamBomb>(), 5, 15, 36);
+            Item.DefaultToStaff(ModContent.ProjectileType<DreamBomb>(), 5, 15, 48);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.scale = 2f;
 
@@ -31,7 +31,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
             Item.UseSound = SoundID.Item20;
 
             // Set damage and knockBack
-            Item.SetWeaponValues(57, 13, 175);
+            Item.SetWeaponValues(33, 13, 187);
 
             // Set rarity and value
             Item.SetShopValues(ItemRarityColor.Pink5, 60000);

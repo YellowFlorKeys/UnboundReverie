@@ -35,7 +35,7 @@ namespace UnboundReverie.Content.Items.Ammo.Basic
 
 
 
-        public static readonly int baseDamage = 6;
+        public static readonly int baseDamage = 4;
         public static readonly int baseCrit = 0;
 
 

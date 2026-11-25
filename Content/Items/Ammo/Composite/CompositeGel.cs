@@ -11,7 +11,7 @@ namespace UnboundReverie.Content.Items.Ammo.Composite
     public class CompositeGel : ReverieItem
     {
 
-        public static readonly int baseDamage = 450;
+        public static readonly int baseDamage = 200;
         public static readonly int baseCrit = 167; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

@@ -213,12 +213,15 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
         {
             Projectile.tileCollide = false;
             Projectile.alpha = 255;
-            Projectile.Resize(333, 333);
+            Projectile.Resize(666, 666);
             Projectile.knockBack = 7f;
             Projectile.penetrate = -1;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 4;
         }
         public override void OnKill(int timeLeft)
         {
+            Projectile.Resize(666, 666);
             // Efectos visuales y sonoros de la explosión
             for (int i = 0; i < 2; i++)
             {

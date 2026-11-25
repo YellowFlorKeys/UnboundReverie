@@ -213,16 +213,19 @@ namespace UnboundReverie.Content.Projectiles.MagicBolts
             base.OnHitNPC(target, hit, damageDone);
         }
 
-        public override void PrepareBombToBlow()//explosion stats (tier 5)
+        public override void PrepareBombToBlow() //explosion stats (tier 5)
         {
             Projectile.tileCollide = false;
             Projectile.alpha = 254;
-            Projectile.Resize(135, 135);
+            Projectile.Resize(405, 405);
             Projectile.knockBack = 10f;
             Projectile.penetrate = -1;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 5;
         }
         public override void OnKill(int timeLeft)
         {
+            Projectile.Resize(405, 405);
             // Efectos visuales y sonoros de la explosión
             for (int i = 0; i < 2; i++)
             {

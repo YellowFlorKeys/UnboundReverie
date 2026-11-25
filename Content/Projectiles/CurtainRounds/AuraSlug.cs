@@ -1,15 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using SteelSeries.GameSense.DeviceZone;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Dusts;
 
 namespace UnboundReverie.Content.Projectiles.CurtainRounds
 {
@@ -36,7 +32,7 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
         public override void AI()
         {
             Projectile.velocity.Y += Projectile.ai[0];
-            if (Main.rand.NextBool(3))
+            if (Main.rand.NextBool(2))
             {
                 Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.BlueTorch, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f);
             }
@@ -64,7 +60,7 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
 
         public override void OnKill(int timeLeft)
         {
-            for (int k = 0; k < 2; k++)
+            for (int k = 0; k < 4; k++)
             {
                 Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.WaterCandle, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f, 0, new Color(32, 108, 255), 1.1f);
             }
@@ -73,7 +69,7 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Projectile.ai[0] += 0.01f;
+            Projectile.ai[0] += 0.03f;
         }
     }
 }

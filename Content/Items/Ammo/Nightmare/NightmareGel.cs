@@ -11,7 +11,7 @@ namespace UnboundReverie.Content.Items.Ammo.Nightmare
     public class NightmareGel : ReverieItem
     {
 
-        public static readonly int baseDamage = 49;
+        public static readonly int baseDamage = 27;
         public static readonly int baseCrit = 90; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

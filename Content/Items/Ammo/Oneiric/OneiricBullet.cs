@@ -16,7 +16,7 @@ namespace UnboundReverie.Content.Items.Ammo.Oneiric
             Item.ResearchUnlockCount = 9;
         }
 
-        public static readonly int baseDamage = 19;
+        public static readonly int baseDamage = 9;
         public static readonly int baseCrit = 0;
 
 

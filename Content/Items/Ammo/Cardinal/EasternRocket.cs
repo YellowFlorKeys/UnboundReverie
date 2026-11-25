@@ -34,7 +34,7 @@ namespace UnboundReverie.Content.Items.Ammo.Cardinal
             AmmoID.Sets.SpecificLauncherAmmoProjectileMatches[ItemID.Celeb2].Add(Type, ProjectileID.Celeb2Rocket);
             // The Celebration and Electrosphere Launcher will always use their own projectiles no matter which rocket you use as ammo.
         }
-        public static readonly int baseDamage = 19;
+        public static readonly int baseDamage = 11;
         public static readonly int baseCrit = 0;
 
 

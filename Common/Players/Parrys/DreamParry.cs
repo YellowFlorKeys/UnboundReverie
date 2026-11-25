@@ -26,6 +26,7 @@ namespace UnboundReverie.Common.Players.Parrys
         private const int QuickBaseParryCooldown = 5;
         private const float QuickBonusDurationMultiplier = 0.20f; // el bonus solo aporta 20% en quick mode
         private const float QuickBonusCooldownMultiplier = 0.25f; // el bonus solo aporta 25% en quick mode
+        private int parryDamageSoftCap = 0; // Cap de daño reflejado para evitar que sea demasiado alto
 
         public int ParryDuration
         {
@@ -135,7 +136,10 @@ namespace UnboundReverie.Common.Players.Parrys
                int contactDamage = npc.damage;
 
                 // reflejar, etc.
-                int reflectDamage = ReflectDamage / 2000 + contactDamage;
+                int softCap = npc.lifeMax / 10000; // Cap de daño basado en el 0.01% de la vida máxima del NPC, o 0.6% por segundo
+                int excedente = ReflectDamage/1000 - softCap;
+                int excedenteRegulado = Math.Sqrt(excedente) > 0 ? (int)Math.Sqrt(excedente) : 0; // Regula el excedente para que no sea demasiado alto 
+                int reflectDamage = softCap + excedenteRegulado;
                 int direction = npc.Hitbox.X > Player.Hitbox.X ? 1 : -1;
                 var retaliate = npc.CalculateHitInfo(reflectDamage, direction, true, 10, ModContent.GetInstance<ReverieDamageClass>(), true, 1.1f);
                 Player.StrikeNPCDirect(npc, retaliate);
@@ -168,7 +172,11 @@ namespace UnboundReverie.Common.Players.Parrys
                     proj.friendly = true;
                     proj.tileCollide = false;
 
-                    int reflectDamage = ReflectDamage;
+                    NPC npc = Main.npc[proj.owner];
+                    int softCap = npc.lifeMax / 1000; // Cap de daño basado en el 0.1% de la vida máxima del NPC
+                    int excedente = ReflectDamage - softCap;
+                    int excedenteRegulado = Math.Sqrt(excedente) > 0 ? (int)Math.Sqrt(excedente) : 0; // Regula el excedente para que no sea demasiado alto 
+                    int reflectDamage = softCap + excedenteRegulado;
                     proj.damage += reflectDamage;
                 }
 

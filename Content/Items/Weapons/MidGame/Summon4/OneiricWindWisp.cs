@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame.Summon4
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(13, 3, 80);
+            Item.SetWeaponValues(11, 3, 80);
             Item.mana = 80;
             Item.width = 32;
             Item.height = 32;

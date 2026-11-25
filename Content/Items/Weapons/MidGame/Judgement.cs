@@ -10,20 +10,20 @@ namespace UnboundReverie.Content.Items.Weapons.MidGame
 
     public class Judgement : ReverieItem
     {
-        public override long ReverieCost => 18800; //94000 per s
+        public override long ReverieCost => 18200; //91000 per s
         public override void SetDefaults()
         {
             // DefaultToStaff handles setting various Item values that magic staff weapons use.
             // Hover over DefaultToStaff in Visual Studio to read the documentation!
             // Shoot a black bolt, also known as the projectile shot from the onyx blaster.
-            Item.DefaultToStaff(ProjectileID.LightBeam, 13.5f, 12, 26);
+            Item.DefaultToStaff(ProjectileID.LightBeam, 10f, 12, 57);
             Item.width = 34;
             Item.height = 40;
             Item.UseSound = SoundID.Item72;
 
             // A special method that sets the damage, knockback, and bonus critical strike chance.
             // This weapon has a crit of 32% which is added to the players default crit chance of 4%
-            Item.SetWeaponValues(55, 11, 169);
+            Item.SetWeaponValues(26, 11, 192);
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Item.SetShopValues(ItemRarityColor.Pink5, 60000);
         }

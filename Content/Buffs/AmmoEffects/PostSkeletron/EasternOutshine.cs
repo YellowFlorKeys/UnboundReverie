@@ -40,8 +40,13 @@ namespace UnboundReverie.Content.Buffs.AmmoEffects.PostSkeletron
                 easternOutshone = true;
                 npc.honeyWet = true; // reduces movement speed by 80%
                 npc.honeyMovementSpeed = 0.2f;
-                npc.defense -= 20; // impairs defense stat
+                
                 npc.confused = true; // causes the NPC to be confused
+
+                if (npc.defense > 20)
+                {
+                    npc.defense -= 20; // impairs defense stat
+                }
             }
         }
     }

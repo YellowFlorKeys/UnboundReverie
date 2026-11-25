@@ -51,7 +51,7 @@ namespace UnboundReverie.Content.Items.Weapons.Basic.Summon
         public override void SetDefaults()
         {
             // Valores básicos del arma.
-            Item.SetWeaponValues(5, 1, 25);
+            Item.SetWeaponValues(4, 1, 25);
             Item.mana = 40;
             Item.width = 32;
             Item.height = 32;

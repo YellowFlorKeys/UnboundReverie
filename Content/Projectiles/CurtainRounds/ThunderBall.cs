@@ -23,7 +23,7 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
             Projectile.friendly = true;
             Projectile.DamageType = ModContent.GetInstance<ReverieDamageClass>();
             Projectile.penetrate = 3;
-            Projectile.timeLeft = 330;
+            Projectile.timeLeft = 300;
 
             Projectile.extraUpdates = 1;
 
@@ -59,6 +59,11 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
             }
         }
 
+        /// <summary>
+        /// Manejo de colisión con tiles: rebota en las paredes y aumenta la velocidad ligeramente. Si se agotan los rebotes, el proyectil se destruye.
+        /// </summary>
+        /// <param name="oldVelocity"></param>
+        /// <returns></returns>
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             Projectile.penetrate--;
@@ -105,16 +110,16 @@ namespace UnboundReverie.Content.Projectiles.CurtainRounds
 
         public override void OnKill(int timeLeft)
         {
-            for (int k = 0; k < 2; k++)
+            for (int k = 0; k < 4; k++)
             {
-                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.AmberBolt, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f, 0, new Color(32, 108, 255), 1.1f);
+                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.AmberBolt, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f, 0, default, 1.1f);
             }
             SoundEngine.PlaySound(SoundID.Item21, Projectile.position);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Projectile.ai[0] += 0.01f;
+            Projectile.ai[0] += 0.04f;
         }
     }
 }

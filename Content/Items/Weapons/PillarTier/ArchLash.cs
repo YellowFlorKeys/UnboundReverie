@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(1600, 9, 267);
+            Item.SetWeaponValues(1200, 9, 267);
 
             Item.SetShopValues(ItemRarityColor.StrongRed10, 750000);
 

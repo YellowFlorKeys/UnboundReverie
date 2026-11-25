@@ -10,7 +10,7 @@ namespace UnboundReverie.Content.Items.Ammo.Oneiric
 {
     public class OneiricGel : ReverieItem
     {
-        public static readonly int baseDamage = 21;
+        public static readonly int baseDamage = 15;
         public static readonly int baseCrit = 33; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 

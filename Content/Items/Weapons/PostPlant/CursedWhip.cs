@@ -26,7 +26,7 @@ namespace UnboundReverie.Content.Items.Weapons.PostPlant
 
             Item.DamageType = ModContent.GetInstance<ReverieDamageClass>();
 
-            Item.SetWeaponValues(167, 12, 192);
+            Item.SetWeaponValues(81, 12, 192);
 
             Item.SetShopValues(ItemRarityColor.Yellow8, 250000);
 

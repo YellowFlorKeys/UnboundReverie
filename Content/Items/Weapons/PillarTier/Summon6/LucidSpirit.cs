@@ -7,7 +7,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using UnboundReverie.Common.Items;
 using UnboundReverie.Common.Players;
-using UnboundReverie.Content.Items.Weapons.PreSkeletron.Summon2;
 
 namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
 {
@@ -43,7 +42,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true; // Permite apuntar en pantalla completa con gamepad.
             ItemID.Sets.LockOnIgnoresCollision[Item.type] = true;
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 4f; // Ocupa n slots de invocación.
+            ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2f;
         }
 
         public override long ReverieCost => 900000;
@@ -51,7 +50,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
         public override void SetDefaults()
         {
             // Configuración básica del arma.
-            Item.SetWeaponValues(75, 5, 255);
+            Item.SetWeaponValues(54, 5, 255);
             Item.mana = 200;
             Item.width = 32;
             Item.height = 32;
@@ -86,8 +85,8 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
 
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<LucidSpiritMinion>()] >= player.maxMinions / 4)
-                return false; // Consume 4 ranuras de invocación, así que limita al cuarto del máximo permitido.
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<LucidSpiritMinion>()] >= player.maxTurrets / 2)
+                return false; // Consume n ranuras de invocación, así que limita al cuarto del máximo permitido.
 
             return base.CanUseItem(player);
         }
@@ -131,7 +130,7 @@ namespace UnboundReverie.Content.Items.Weapons.PillarTier.Summon6
             Projectile.light = 1f;
             Projectile.extraUpdates = 3;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 15;
+            Projectile.localNPCHitCooldown = 10;
         }
 
         // Permite que el minion interactúe con elementos (ej. césped o macetas).

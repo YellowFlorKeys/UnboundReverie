@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.DataStructures;
@@ -123,14 +124,17 @@ namespace UnboundReverie.Common.Players.Parrys
             CombatText.NewText(Player.getRect(), Color.DarkRed, "Super Counter!");
 
             int contactDamage = npc.damage;
-            int dmg = contactDamage + SuperReflectDamage / 500;
+            int softCap = npc.lifeMax / 333; // Cap de daño basado en el 0.3% de la vida máxima del NPC
+            int excedente = SuperReflectDamage / 500 + contactDamage - softCap;
+            int excedenteRegulado = Math.Sqrt(excedente) > 0 ? (int)Math.Sqrt(excedente) : 0; // Regula el excedente para que no sea demasiado alto 
+            int superReflectDamage = softCap + excedenteRegulado;
 
             // Golpear directamente al NPC. Tier 2
             npc.SuperArmor = false; 
             // Anular Superarmadura; para obtener la BoneKey del Guardián de la Mazmorra | Cross-mod: si el NPC tiene Superarmadura, el golpe se reducirá a 1, pero al anularla, el golpe se calcula normalmente. No afecta al Guardián de la Mazmorra en modo Eternity, del Fargo's Mod
 
             Player.StrikeNPCDirect(npc,
-            npc.CalculateHitInfo(dmg, direction, true, 0, ModContent.GetInstance<ReverieDamageClass>(), true));
+            npc.CalculateHitInfo(superReflectDamage, direction, true, 0, ModContent.GetInstance<ReverieDamageClass>(), true));
 
             // Registrar el super parry
 
@@ -159,7 +163,14 @@ namespace UnboundReverie.Common.Players.Parrys
                 proj.friendly = true;
                 proj.tileCollide = false;
                 proj.velocity = -proj.velocity * 8 - Vector2.One * 8;
-                proj.damage += SuperReflectDamage;
+
+                NPC npc = Main.npc[proj.owner];
+                int softCap = npc.lifeMax / 200; // Cap de daño basado en el 0.5% de la vida máxima del NPC
+                int excedente = SuperReflectDamage*2 - softCap;
+                int excedenteRegulado = Math.Sqrt(excedente) > 0 ? (int)Math.Sqrt(excedente) : 0; // Regula el excedente para que no sea demasiado alto 
+                int superReflectDamage = softCap + excedenteRegulado;
+                proj.damage += superReflectDamage;
+
                 proj.netUpdate = true;
             }
 

@@ -18,7 +18,7 @@ namespace UnboundReverie.Content.Items.Accessories.LatePrehardMode
             Item.rare = ItemRarityID.Pink;
             Item.accessory = true;
 
-            Item.defense = 45;
+            Item.defense = 22;
             Item.lifeRegen = 1;
             Item.masterOnly = true;
         }

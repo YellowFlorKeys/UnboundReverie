@@ -14,7 +14,7 @@ namespace UnboundReverie.Content.Items.Ammo.Archetypal
             Item.ResearchUnlockCount = 2;
         }
 
-        public static readonly int baseDamage = 50;
+        public static readonly int baseDamage = 25;
         public static readonly int baseCrit = 110; // este está en la clase del proyectil, lo pongo aquí para que se muestre en el tooltip.
 
 
