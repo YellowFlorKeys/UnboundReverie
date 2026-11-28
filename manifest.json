@@ -1,0 +1,9 @@
+{
+  "id": "UnboundReverie",
+  "name": "Unbound Reverie",
+  "author": "YellowFlorKeys",
+  "version": "1.0.0",
+  "description": "General Content Mod focused on Master Mode with Parry and True Hitbox mechanics.",
+  "entry": "UnboundReverie.cs",
+  "icon": "icon.png"
+}
